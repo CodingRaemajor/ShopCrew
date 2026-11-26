@@ -1,0 +1,234 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   // "CUSTOMER" or "ADMIN"
+  name         String
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  storeProfile    StoreProfile?
+  providerProfile ServiceProviderProfile?
+  jobs            Job[]
+  invoices        Invoice[]
+  reviews         Review[]
+  comments        JobComment[]
+  agreements      ServiceAgreement[]
+}
+
+model StoreProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName String
+  storeType   String   // e.g., "Retail", "Grocery", "Restaurant", "Medical", "Warehouse", "Office"
+  taxId       String?
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  phone       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  locations   StoreLocation[]
+}
+
+model StoreLocation {
+  id             String       @id @default(cuid())
+  storeProfileId String
+  storeProfile   StoreProfile @relation(fields: [storeProfileId], references: [id], onDelete: Cascade)
+  name           String       // e.g. "Downtown Flagship", "Westside Supercenter"
+  address        String
+  city           String
+  state          String
+  zipCode        String
+  contactPerson  String
+  contactPhone   String
+  accessNotes    String?
+  createdAt      DateTime     @default(now())
+
+  jobs           Job[]
+  agreements     ServiceAgreement[]
+}
+
+model ServiceProviderProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName        String
+  licenseNumber      String
+  insuranceCarrier   String
+  insurancePolicyNum String?
+  emergencyAvailable Boolean  @default(true)
+  serviceRadiusMiles Int      @default(35)
+  city               String
+  state              String
+  zipCode            String
+  bio                String?
+  rating             Float    @default(5.0)
+  totalReviews       Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  trades             ProviderTrade[]
+  technicians        Technician[]
+  quotes             Quote[]
+  invoices           Invoice[]
+  reviews            Review[]
+  agreements         ServiceAgreement[]
+  directJobs         Job[]                   @relation("DirectProviderJobs")
+}
+
+model ProviderTrade {
+  id            String                 @id @default(cuid())
+  providerId    String
+  provider      ServiceProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  tradeCategory String                 // e.g. "Plumbing", "HVAC & Refrigeration", etc.
+  hourlyRate    Float?
+}
+
+model Technician {
+  id             String                 @id @default(cuid())
+  providerId     String
+  provider       ServiceProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  name           String
+  phone          String
+  email          String?
+  tradeSpecialty String
+  status         String                 @default("ACTIVE") // "ACTIVE", "ON_CALL", "OFF_DUTY"
+  createdAt      DateTime               @default(now())
+}
+
+model Job {
+  id                  String                  @id @default(cuid())
+  title               String
+  tradeCategory       String                  // "Plumbing", "Electrical", "HVAC & Refrigeration", etc.
+  urgency             String                  // "EMERGENCY", "URGENT", "STANDARD"
+  status              String                  @default("OPEN") // "OPEN", "QUOTED", "SCHEDULED", "IN_PROGRESS", "COMPLETED", "CANCELLED"
+  customerId          String
+  customer            User                    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  storeLocationId     String?
+  storeLocation       StoreLocation?          @relation(fields: [storeLocationId], references: [id], onDelete: SetNull)
+  targetProviderId    String?
+  targetProvider      ServiceProviderProfile? @relation("DirectProviderJobs", fields: [targetProviderId], references: [id], onDelete: SetNull)
+  description         String
+  preferredTimeWindow String?
+  budgetMin           Float?
+  budgetMax           Float?
+  accessNotes         String?
+  photoUrl            String?
+  scheduledDate       DateTime?
+  completedAt         DateTime?
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @updatedAt
+
+  quotes              Quote[]
+  comments            JobComment[]
+  invoice             Invoice?
+  review              Review?
+  agreement           ServiceAgreement?
+}
+
+model Quote {
+  id            String                 @id @default(cuid())
+  jobId         String
+  job           Job                    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  providerId    String
+  provider      ServiceProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  laborCost     Float
+  partsEstimate Float
+  totalAmount   Float
+  earliestEta   String
+  warrantyNotes String?
+  notes         String?
+  status        String                 @default("PENDING") // "PENDING", "ACCEPTED", "DECLINED"
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+}
+
+model Invoice {
+  id            String                 @id @default(cuid())
+  invoiceNumber String                 @unique
+  jobId         String                 @unique
+  job           Job                    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  providerId    String
+  provider      ServiceProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  customerId    String
+  customer      User                   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  laborTotal    Float
+  partsTotal    Float
+  taxRate       Float                  @default(0.08)
+  taxAmount     Float
+  totalAmount   Float
+  status        String                 @default("ISSUED") // "DRAFT", "ISSUED", "PAID"
+  lineItemsJson String                 // JSON string of itemized lines
+  issuedAt      DateTime               @default(now())
+  paidAt        DateTime?
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+}
+
+model ServiceAgreement {
+  id                         String                 @id @default(cuid())
+  agreementNumber            String                 @unique
+  jobId                      String?                @unique
+  job                        Job?                   @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  providerId                 String
+  provider                   ServiceProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  customerId                 String
+  customer                   User                   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  storeLocationId            String?
+  storeLocation              StoreLocation?         @relation(fields: [storeLocationId], references: [id], onDelete: SetNull)
+  title                      String
+  tradeCategory              String
+  billingCadence             String                 // "MONTHLY", "QUARTERLY", "SEMI_ANNUAL", "ANNUAL"
+  recurringAmount            Float
+  annualTotal                Float
+  scopeOfWork                String                 // Detailed checklist of included services
+  priorityResponseGuarantee Boolean                @default(true) // Guaranteed < 2h dispatch & 15% discount
+  status                     String                 @default("PROPOSED") // "PROPOSED", "ACTIVE", "DECLINED", "CANCELLED"
+  proposedAt                 DateTime               @default(now())
+  acceptedAt                 DateTime?
+  signedByName               String?
+  startsAt                   DateTime?
+  expiresAt                  DateTime?
+  createdAt                  DateTime               @default(now())
+  updatedAt                  DateTime               @updatedAt
+}
+
+model JobComment {
+  id         String   @id @default(cuid())
+  jobId      String
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorName String
+  authorRole String   // "CUSTOMER" or "ADMIN"
+  content    String
+  createdAt  DateTime @default(now())
+}
+
+model Review {
+  id         String                 @id @default(cuid())
+  jobId      String                 @unique
+  job        Job                    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  providerId String
+  provider   ServiceProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   User                   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  rating     Int                    // 1-5
+  comment    String
+  response   String?
+  createdAt  DateTime               @default(now())
+}
