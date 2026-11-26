@@ -10,10 +10,12 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
 
   body {
     @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white min-h-screen flex flex-col font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   /* Universal snappy, smooth click feel for interactive controls */
@@ -27,8 +29,50 @@
 
   button:active:not(:disabled),
   a[role="button"]:active {
-    transform: scale(0.975);
+    transform: scale(0.98);
   }
+}
+
+/* Background Patterns for Enterprise Look */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+}
+
+.bg-grid-pattern-dark {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(51, 65, 85, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.4) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.4) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glassmorphism & Enterprise Surface Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+/* Enterprise Card Elevation */
+.enterprise-card {
+  @apply bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200;
+}
+
+.enterprise-card:hover {
+  @apply border-slate-300 shadow-[0_4px_12px_rgba(0,0,0,0.06),0_2px_4px_rgba(0,0,0,0.04)];
 }
 
 /* Custom smooth scrollbar */
@@ -71,23 +115,12 @@
   }
 }
 
-@keyframes fadeInFast {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
+@keyframes pulseSlow {
+  0%, 100% {
     opacity: 1;
-    transform: translateY(0);
   }
-}
-
-@keyframes backdropFade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+  50% {
+    opacity: 0.4;
   }
 }
 
@@ -95,10 +128,6 @@
   animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-fade-in-fast {
-  animation: fadeInFast 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-backdrop {
-  animation: backdropFade 180ms ease-out forwards;
+.animate-pulse-slow {
+  animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

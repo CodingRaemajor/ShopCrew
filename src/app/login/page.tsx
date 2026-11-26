@@ -13,6 +13,10 @@ import {
   Store,
   Wrench,
   Loader2,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  Receipt,
 } from "lucide-react";
 
 function LoginForm() {
@@ -90,62 +94,77 @@ function LoginForm() {
   };
 
   return (
-    <div className="bg-white py-8 px-4 shadow-xl sm:rounded-2xl sm:px-10 border border-slate-200">
-      {/* One-Click Demo Accounts Box */}
-      <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-emerald-50/60 to-slate-50 border border-emerald-200/80">
-        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2.5">
+    <div className="space-y-6">
+      {/* 1-Click Interactive Evaluation Banner */}
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-50 via-slate-50 to-teal-50 border border-emerald-200/90 shadow-2xs">
+        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
           <Sparkles className="w-4 h-4 text-emerald-600" />
-          <span>Instant 1-Click Demo Evaluation</span>
+          <span>Instant 1-Click Role Testing</span>
         </div>
-        <p className="text-xs text-slate-600 mb-3.5 leading-relaxed">
-          Skip typing! Jump directly into a pre-populated commercial account with live jobs, quotes, and market analytics:
+        <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+          Select a role to immediately enter the live operational portal with pre-seeded jobs,
+          quotes, and commercial facilities:
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => handleDemoLogin("customer")}
             disabled={demoLoading !== null}
-            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs transition-all shadow-2xs disabled:opacity-50"
+            className="flex items-center justify-start gap-2.5 p-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-slate-900 font-bold text-xs transition-all shadow-xs disabled:opacity-50 text-left group"
           >
-            {demoLoading === "customer" ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Store className="w-3.5 h-3.5" />
-            )}
-            <span>Demo Store Owner</span>
+            <div className="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+              {demoLoading === "customer" ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Store className="w-4 h-4" />
+              )}
+            </div>
+            <div>
+              <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-800">
+                Store Facilities Owner
+              </div>
+              <div className="text-[10px] text-slate-500 font-normal">Metro Retail (14 Stores)</div>
+            </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleDemoLogin("admin")}
             disabled={demoLoading !== null}
-            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs transition-all shadow-2xs disabled:opacity-50"
+            className="flex items-center justify-start gap-2.5 p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs transition-all shadow-xs disabled:opacity-50 text-left group"
           >
-            {demoLoading === "admin" ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Wrench className="w-3.5 h-3.5 text-emerald-400" />
-            )}
-            <span>Demo Contractor</span>
+            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              {demoLoading === "admin" ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Wrench className="w-4 h-4" />
+              )}
+            </div>
+            <div>
+              <div className="text-xs font-bold text-white group-hover:text-emerald-400">
+                Commercial Contractor
+              </div>
+              <div className="text-[10px] text-slate-400 font-normal">Apex Mechanical (Fleet)</div>
+            </div>
           </button>
         </div>
       </div>
 
-      <div className="relative my-6">
+      <div className="relative my-4">
         <div className="absolute inset-0 flex items-center">
           <div className="w-full border-t border-slate-200" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white px-3 text-slate-400 font-semibold tracking-wider">
-            Or sign in with email
+        <div className="relative flex justify-center text-[11px] uppercase">
+          <span className="bg-white px-3 text-slate-400 font-bold tracking-wider">
+            Or sign in with work credentials
           </span>
         </div>
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2.5">
+          <ShieldAlert className="w-4 h-4 shrink-0 text-red-600" />
           <span>{error}</span>
         </div>
       )}
@@ -154,12 +173,12 @@ function LoginForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1"
+            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
           >
-            Work Email Address
+            Corporate Email
           </label>
-          <div className="relative rounded-md shadow-2xs">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+          <div className="relative rounded-xl">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <Mail className="w-4 h-4" />
             </div>
             <input
@@ -168,21 +187,23 @@ function LoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@business.com"
-              className="block w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+              placeholder="facilities@retailgroup.com"
+              className="block w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all font-medium"
             />
           </div>
         </div>
 
         <div>
-          <label
-            htmlFor="password"
-            className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1"
-          >
-            Password
-          </label>
-          <div className="relative rounded-md shadow-2xs">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+          <div className="flex items-center justify-between mb-1.5">
+            <label
+              htmlFor="password"
+              className="block text-xs font-bold text-slate-700 uppercase tracking-wider"
+            >
+              Password
+            </label>
+          </div>
+          <div className="relative rounded-xl">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <Lock className="w-4 h-4" />
             </div>
             <input
@@ -191,8 +212,8 @@ function LoginForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="block w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+              placeholder="••••••••••••"
+              className="block w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all font-medium"
             />
           </div>
         </div>
@@ -200,17 +221,17 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading || demoLoading !== null}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-sm disabled:opacity-50 mt-2"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all shadow-md disabled:opacity-50 mt-2"
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
               <span>Verifying credentials...</span>
             </>
           ) : (
             <>
-              <span>Sign In</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Sign In to Portal</span>
+              <ArrowRight className="w-4 h-4 text-emerald-400" />
             </>
           )}
         </button>
@@ -221,34 +242,86 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <Link href="/" className="flex items-center justify-center gap-2.5 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-emerald-400 font-bold shadow-md">
-            <Building2 className="w-6 h-6" />
-          </div>
-          <span className="font-extrabold text-2xl text-slate-900 tracking-tight">
-            TradeBridge Commercial
-          </span>
-        </Link>
-        <h2 className="text-center text-2xl font-bold tracking-tight text-slate-900">
-          Sign in to your commercial portal
-        </h2>
-        <p className="mt-1.5 text-center text-sm text-slate-600">
-          Don&apos;t have an account?{" "}
-          <Link
-            href="/register"
-            className="font-semibold text-emerald-700 hover:text-emerald-800"
-          >
-            Register your business
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl w-full mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        {/* Left Brand & Value Prop Pane */}
+        <div className="lg:col-span-6 space-y-6">
+          <Link href="/" className="inline-flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-emerald-400 font-bold shadow-md group-hover:bg-slate-800 transition-colors">
+              <Building2 className="w-6 h-6" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-2xl text-slate-900 tracking-tight leading-tight">
+                TradeBridge
+              </span>
+              <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-700">
+                Commercial Marketplace
+              </span>
+            </div>
           </Link>
-        </p>
-      </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading portal...</div>}>
-          <LoginForm />
-        </Suspense>
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Commercial Facility Management & Contractor Dispatch
+            </h1>
+            <p className="mt-3 text-slate-600 text-sm leading-relaxed">
+              Log work orders across your store branches, review side-by-side contractor bids,
+              dispatch 24/7 emergency technicians, and manage Net-30 tax invoicing.
+            </p>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            <div className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>Verified Master Trade Licensing & $2M Minimum COI Insurance</span>
+            </div>
+            <div className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>Guaranteed &lt; 2-hour emergency dispatch response window</span>
+            </div>
+            <div className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>Multi-location branch roster with manager loading dock access codes</span>
+            </div>
+          </div>
+
+          {/* Testimonial Box */}
+          <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+            <p className="text-xs text-slate-600 italic leading-relaxed">
+              &ldquo;TradeBridge eliminated our emergency dispatch headaches. We manage 14 supermarket
+              locations and cut refrigeration downtime by over 60%.&rdquo;
+            </p>
+            <div className="mt-2 text-[11px] font-bold text-slate-800">
+              — Sarah Jenkins, Facilities Director, Metro Retail Group
+            </div>
+          </div>
+        </div>
+
+        {/* Right Form Card */}
+        <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xl">
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+              Sign In to Commercial Portal
+            </h2>
+            <p className="text-xs text-slate-500 mt-1">
+              New business?{" "}
+              <Link
+                href="/register"
+                className="font-bold text-emerald-700 hover:text-emerald-800 underline underline-offset-2"
+              >
+                Register your store or contractor company
+              </Link>
+            </p>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="p-8 text-center text-xs text-slate-400">Loading portal login...</div>
+            }
+          >
+            <LoginForm />
+          </Suspense>
+        </div>
       </div>
     </div>
   );

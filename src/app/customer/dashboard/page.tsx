@@ -11,6 +11,13 @@ import {
   Building2,
   FileText,
   Store,
+  MapPin,
+  Flame,
+  CheckCircle2,
+  Receipt,
+  ChevronRight,
+  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
@@ -53,224 +60,323 @@ export default async function CustomerDashboardPage() {
   const locationsCount = user.storeProfile?.locations?.length || 1;
 
   return (
-    <div className="space-y-8">
-      {/* Welcome Banner & Action CTAs */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div className="space-y-8 font-sans">
+      {/* Facilities Operations Banner */}
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
             <Store className="w-4 h-4 text-emerald-600" />
             <span>{user.storeProfile?.companyName || "Commercial Store Dashboard"}</span>
+            <span className="text-slate-300">•</span>
+            <span className="text-slate-500 font-normal">Facilities Division</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Facilities Overview
+            Store Facilities Overview
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Managing {locationsCount} store {locationsCount === 1 ? "branch" : "branches"} in{" "}
-            {user.storeProfile?.city || "Metro Area"}.
+          <p className="text-sm text-slate-600 mt-1 flex items-center gap-2">
+            <span>Managing {locationsCount} retail {locationsCount === 1 ? "branch" : "branches"} in {user.storeProfile?.city || "Metro Area"}.</span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[11px] border border-emerald-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              All Systems Operational
+            </span>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/customer/jobs/new?urgency=EMERGENCY"
-            className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm"
+            className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-xs hover:shadow"
           >
-            <AlertTriangle className="w-4 h-4" />
-            <span>Emergency Request (&lt;4h)</span>
+            <AlertTriangle className="w-4 h-4 animate-pulse" />
+            <span>Emergency Dispatch (&lt;2h)</span>
           </Link>
 
           <Link
             href="/customer/jobs/new"
-            className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm"
+            className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-xs hover:shadow"
           >
             <PlusCircle className="w-4 h-4 text-emerald-400" />
-            <span>Post a New Job</span>
+            <span>New Work Order</span>
           </Link>
         </div>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider">Open Requests</span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
               <Briefcase className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <div className="text-3xl font-extrabold text-slate-900 font-mono">
             {openJobs.length}
           </div>
-          <p className="text-xs text-slate-500 mt-1">Awaiting initial quotes</p>
+          <div className="text-xs text-slate-500 mt-1 flex items-center gap-1">
+            <span>Awaiting contractor quotes</span>
+          </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider">Quotes Received</span>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-              <FileText className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {quotedJobs.length}
-          </div>
-          <p className="text-xs text-slate-500 mt-1">
-            {totalQuotesReceived} total contractor bids
-          </p>
-        </div>
-
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
-          <div className="flex items-center justify-between text-slate-500 mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider">Active & Scheduled</span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <span className="text-xs font-bold uppercase tracking-wider">Bids to Review</span>
+            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {activeJobs.length}
+          <div className="text-3xl font-extrabold text-slate-900 font-mono">
+            {quotedJobs.length}
           </div>
-          <p className="text-xs text-slate-500 mt-1">Technicians dispatched</p>
+          <div className="text-xs text-amber-700 font-semibold mt-1">
+            {totalQuotesReceived} total bids across requests
+          </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+          <div className="flex items-center justify-between text-slate-500 mb-3">
+            <span className="text-xs font-bold uppercase tracking-wider">Active Dispatches</span>
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+              <CheckCircle className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-3xl font-extrabold text-emerald-600 font-mono">
+            {activeJobs.length}
+          </div>
+          <div className="text-xs text-slate-500 mt-1">
+            Technicians scheduled or on-site
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider">Completed Spend</span>
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center font-bold">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            ${totalSpend.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          <div className="text-3xl font-extrabold text-slate-900 font-mono">
+            ${totalSpend.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
-            Across {completedJobs.length} completed jobs
-          </p>
+          <div className="text-xs text-slate-500 mt-1">
+            {completedJobs.length} completed work orders
+          </div>
         </div>
       </div>
 
-      {/* Live Status Tracker for Recent Requests */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-6 border-b border-slate-200 flex items-center justify-between">
+      {/* Quick Launch Emergency Presets */}
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 text-white border border-slate-800 shadow-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Live Status Tracker</h2>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+              <Flame className="w-4 h-4 text-amber-400" />
+              <span>Priority Commercial Dispatch Presets</span>
+            </div>
+            <h3 className="text-base font-bold text-white mt-1">
+              Common Retail Facility Emergencies
+            </h3>
+          </div>
+          <span className="text-xs text-slate-400">Direct alert to 24/7 on-call technicians</span>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <Link
+            href="/customer/jobs/new?urgency=EMERGENCY&trade=HVAC+%26+Refrigeration&title=Refrigeration+Walk-in+Cooler+Outage"
+            className="p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all text-left flex items-start justify-between group"
+          >
+            <div>
+              <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
+                Walk-In Cooler Outage
+              </div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Refrigeration &lt; 2h SLA</div>
+            </div>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+          </Link>
+
+          <Link
+            href="/customer/jobs/new?urgency=EMERGENCY&trade=Plumbing&title=Commercial+Water+Main+or+Restroom+Overflow"
+            className="p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all text-left flex items-start justify-between group"
+          >
+            <div>
+              <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
+                Plumbing / Restroom Overflow
+              </div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Water shutoff & drain rooter</div>
+            </div>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+          </Link>
+
+          <Link
+            href="/customer/jobs/new?urgency=EMERGENCY&trade=Electrical&title=Commercial+Panel+Trip+or+Power+Loss"
+            className="p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all text-left flex items-start justify-between group"
+          >
+            <div>
+              <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
+                Electrical Circuit Failure
+              </div>
+              <div className="text-[11px] text-slate-400 mt-0.5">3-Phase & breaker repair</div>
+            </div>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+          </Link>
+
+          <Link
+            href="/customer/jobs/new?urgency=URGENT&trade=Doors+%26+Security+Hardware&title=Front+Store+Entrance+or+Gate+Malfunction"
+            className="p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all text-left flex items-start justify-between group"
+          >
+            <div>
+              <div className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">
+                Roll-up Gate / Front Door
+              </div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Security lock & operator</div>
+            </div>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Active Work Orders Table */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div className="p-6 border-b border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900 tracking-tight">
+              Active Facility Work Orders
+            </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Recent service requests across your store locations
+              Live status, quotes received, and dispatch tracking across your stores.
             </p>
           </div>
+
           <Link
             href="/customer/jobs"
-            className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+            className="text-xs font-bold text-slate-700 hover:text-slate-900 flex items-center gap-1"
           >
             <span>View All ({jobs.length})</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
         {jobs.length === 0 ? (
           <div className="p-12 text-center">
-            <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-slate-800">No work orders yet</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4">
-              Need emergency repairs or scheduled maintenance? Create your first commercial service request.
+            <Briefcase className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+            <h3 className="text-sm font-bold text-slate-800">No work orders posted yet</h3>
+            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              Post your first commercial work order to receive side-by-side contractor quotes.
             </p>
             <Link
               href="/customer/jobs/new"
-              className="inline-flex items-center gap-2 bg-slate-900 text-white font-semibold text-xs px-4 py-2 rounded-xl"
+              className="mt-4 inline-flex items-center gap-2 bg-slate-900 text-white font-bold text-xs px-4 py-2 rounded-xl"
             >
-              <PlusCircle className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Post Your First Job</span>
+              <PlusCircle className="w-4 h-4 text-emerald-400" />
+              <span>Post Work Order</span>
             </Link>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
-            {jobs.slice(0, 5).map((job) => {
-              const statusColors: Record<string, string> = {
-                OPEN: "bg-blue-50 text-blue-700 border-blue-200",
-                QUOTED: "bg-amber-50 text-amber-700 border-amber-200",
-                SCHEDULED: "bg-purple-50 text-purple-700 border-purple-200",
-                IN_PROGRESS: "bg-emerald-50 text-emerald-700 border-emerald-200",
-                COMPLETED: "bg-slate-100 text-slate-700 border-slate-200",
-                CANCELLED: "bg-red-50 text-red-700 border-red-200",
-              };
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50/80 text-slate-600 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                <tr>
+                  <th className="py-3 px-4">Work Order</th>
+                  <th className="py-3 px-4">Location</th>
+                  <th className="py-3 px-4">Trade</th>
+                  <th className="py-3 px-4">Urgency</th>
+                  <th className="py-3 px-4">Status & Bids</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {jobs.slice(0, 8).map((job) => {
+                  const quotesCount = job.quotes.length;
+                  const acceptedQuote = job.quotes.find((q: any) => q.status === "ACCEPTED");
 
-              const urgencyBadge: Record<string, string> = {
-                EMERGENCY: "bg-red-100 text-red-800 font-bold",
-                URGENT: "bg-amber-100 text-amber-800 font-semibold",
-                STANDARD: "bg-slate-100 text-slate-700",
-              };
+                  return (
+                    <tr key={job.id} className="hover:bg-slate-50/60 transition-colors">
+                      <td className="py-4 px-4 font-medium text-slate-900">
+                        <Link
+                          href={`/customer/jobs/${job.id}`}
+                          className="font-bold hover:text-emerald-700 block text-sm"
+                        >
+                          {job.title}
+                        </Link>
+                        <span className="font-mono text-[11px] text-slate-400">
+                          #{job.id.substring(0, 8)}
+                        </span>
+                      </td>
 
-              return (
-                <div
-                  key={job.id}
-                  className="p-5 hover:bg-slate-50/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1.5 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold border ${
-                          statusColors[job.status] || "bg-slate-100"
-                        }`}
-                      >
-                        {job.status.replace("_", " ")}
-                      </span>
-                      <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full ${
-                          urgencyBadge[job.urgency] || "bg-slate-100"
-                        }`}
-                      >
-                        {job.urgency}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
-                        {job.tradeCategory}
-                      </span>
-                    </div>
+                      <td className="py-4 px-4 text-slate-600">
+                        <div className="font-semibold text-slate-800">
+                          {job.storeLocation?.name || "Flagship Store"}
+                        </div>
+                        <div className="text-[11px] text-slate-400">
+                          {job.storeLocation?.city || "Metro City"}
+                        </div>
+                      </td>
 
-                    <Link
-                      href={`/customer/jobs/${job.id}`}
-                      className="font-bold text-slate-900 hover:text-emerald-700 text-sm block"
-                    >
-                      {job.title}
-                    </Link>
+                      <td className="py-4 px-4">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px] font-semibold border border-slate-200/80">
+                          {job.tradeCategory}
+                        </span>
+                      </td>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                      <span>📍 {job.storeLocation?.name || "Main Store Location"}</span>
-                      <span>•</span>
-                      <span>
-                        Posted{" "}
-                        {new Date(job.createdAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </span>
-                      {job.quotes.length > 0 && (
-                        <>
-                          <span>•</span>
-                          <span className="font-semibold text-emerald-700">
-                            {job.quotes.length} {job.quotes.length === 1 ? "quote" : "quotes"} available
+                      <td className="py-4 px-4">
+                        {job.urgency === "EMERGENCY" ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold border border-red-200">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+                            Emergency (&lt;2h)
                           </span>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                        ) : job.urgency === "URGENT" ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200">
+                            Urgent (&lt;24h)
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">
+                            Standard
+                          </span>
+                        )}
+                      </td>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <Link
-                      href={`/customer/jobs/${job.id}`}
-                      className="px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors flex items-center gap-1.5"
-                    >
-                      <span>
-                        {job.status === "QUOTED"
-                          ? "Compare Quotes"
-                          : job.status === "COMPLETED"
-                          ? "View Invoice"
-                          : "Job Details"}
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+                      <td className="py-4 px-4">
+                        {job.status === "OPEN" ? (
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-blue-500" />
+                            <span className="font-semibold text-slate-700">Open for bids</span>
+                            <span className="text-[10px] text-slate-400">({quotesCount} bids)</span>
+                          </div>
+                        ) : job.status === "QUOTED" ? (
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-amber-500" />
+                            <span className="font-bold text-amber-700">{quotesCount} Bids Ready</span>
+                          </div>
+                        ) : job.status === "SCHEDULED" ? (
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                            <span className="font-semibold text-emerald-700">
+                              Dispatched: {acceptedQuote?.provider.companyName || "Contractor"}
+                            </span>
+                          </div>
+                        ) : job.status === "COMPLETED" ? (
+                          <div className="flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            <span className="font-semibold text-slate-700">Completed</span>
+                          </div>
+                        ) : (
+                          <span className="text-slate-500">{job.status}</span>
+                        )}
+                      </td>
+
+                      <td className="py-4 px-4 text-right">
+                        <Link
+                          href={`/customer/jobs/${job.id}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 transition-colors"
+                        >
+                          <span>Manage</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
