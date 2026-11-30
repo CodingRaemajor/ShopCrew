@@ -15,8 +15,6 @@ import {
 } from "lucide-react";
 
 export default function PublicNav() {
-  const [demoMenuOpen, setDemoMenuOpen] = useState(false);
-
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,61 +69,8 @@ export default function PublicNav() {
             </Link>
           </nav>
 
-          {/* Action CTAs & Demo Selector */}
+          {/* Action CTAs */}
           <div className="flex items-center gap-3">
-            {/* Live Demo Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setDemoMenuOpen(!demoMenuOpen)}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-2 rounded-lg transition-all border border-slate-200"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>1-Click Live Demos</span>
-                <ChevronDown className="w-3 h-3 text-slate-500" />
-              </button>
-
-              {demoMenuOpen && (
-                <div
-                  onMouseLeave={() => setDemoMenuOpen(false)}
-                  className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 text-left animate-pop-in"
-                >
-                  <div className="px-3 py-1.5 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Instant Interactive Evaluation
-                  </div>
-                  <Link
-                    href="/login?demo=customer"
-                    onClick={() => setDemoMenuOpen(false)}
-                    className="flex items-start gap-2.5 px-3 py-2.5 hover:bg-emerald-50/60 transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
-                      <Store className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Store Customer Portal</div>
-                      <div className="text-[11px] text-slate-500">
-                        Metro Retail (14 Store Locations)
-                      </div>
-                    </div>
-                  </Link>
-                  <Link
-                    href="/login?demo=admin"
-                    onClick={() => setDemoMenuOpen(false)}
-                    className="flex items-start gap-2.5 px-3 py-2.5 hover:bg-slate-100 transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <Wrench className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">Contractor Hub</div>
-                      <div className="text-[11px] text-slate-500">
-                        Apex Commercial Mechanical
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              )}
-            </div>
-
             <Link
               href="/login"
               className="text-sm font-bold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-lg hover:bg-slate-100 transition-colors"

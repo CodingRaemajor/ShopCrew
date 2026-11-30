@@ -186,23 +186,8 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* 1-Click Interactive Demo Access Bar */}
-            <div className="mt-8 pt-5 border-t border-slate-200/80 inline-flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600">
-              <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                Interactive Evaluation:
-              </span>
-              <span>Test the live software instantly with pre-seeded commercial accounts on the</span>
-              <Link
-                href="/login"
-                className="font-extrabold text-emerald-700 hover:text-emerald-800 underline underline-offset-4"
-              >
-                1-Click Login Screen →
-              </Link>
-            </div>
-
             {/* Live Marketplace Activity Stream */}
-            <div className="mt-8 max-w-4xl mx-auto">
+            <div className="mt-10 max-w-4xl mx-auto">
               <LiveActivityTicker />
             </div>
           </div>
