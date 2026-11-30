@@ -54,8 +54,62 @@ export default async function HomePage() {
     console.warn("Using default stats due to database connection:", error);
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://shopcrew-tradebridge.vercel.app/#website",
+        url: "https://shopcrew-tradebridge.vercel.app",
+        name: "TradeBridge Commercial",
+        description:
+          "B2B Commercial Services Marketplace connecting retail store owners with verified local trade contractors.",
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://shopcrew-tradebridge.vercel.app/#software",
+        name: "TradeBridge Commercial Platform",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web browser",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        featureList: [
+          "Commercial Work Order Dispatch",
+          "Itemized Side-by-Side Quote Comparison",
+          "Contractor License & COI Verification",
+          "Automated Net-30 Invoicing",
+          "Facilities & Equipment Asset Health Tracker",
+          "Preventative Maintenance Service Agreements",
+        ],
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://shopcrew-tradebridge.vercel.app/#organization",
+        name: "TradeBridge Commercial",
+        url: "https://shopcrew-tradebridge.vercel.app",
+        knowsAbout: [
+          "Commercial HVAC Repair",
+          "Commercial Plumbing & Grease Traps",
+          "Commercial Electrical Services",
+          "Retail Facility Maintenance",
+          "Commercial Refrigeration Maintenance",
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+      {/* Schema.org Structured Data for Google Rich Snippets */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <PublicNav />
 
       {/* Top Ticker Ribbon */}
