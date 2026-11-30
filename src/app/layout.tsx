@@ -53,6 +53,9 @@ export const metadata: Metadata = {
     description:
       "Streamlined commercial facilities repair, multi-location store dispatch, verified contractor trust badges, and automated Net-30 invoicing.",
   },
+  verification: {
+    google: "oSs9PeYKSw95HUSoKuL-eHzn5YVhSaZJY3YwM3PfBnU",
+  },
 };
 
 export default function RootLayout({
