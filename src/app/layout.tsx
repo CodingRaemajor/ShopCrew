@@ -53,6 +53,14 @@ export const metadata: Metadata = {
     description:
       "Streamlined commercial facilities repair, multi-location store dispatch, verified contractor trust badges, and automated Net-30 invoicing.",
   },
+  icons: {
+    icon: [
+      { url: "/icon.png", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
   verification: {
     google: "oSs9PeYKSw95HUSoKuL-eHzn5YVhSaZJY3YwM3PfBnU",
   },

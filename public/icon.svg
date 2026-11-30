@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="emeraldGlow" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="bridgeAccent" x1="0" y1="0" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Base with Rounded Corners -->
+  <rect width="32" height="32" rx="7" fill="url(#bg)" />
+  <rect width="32" height="32" rx="7" fill="none" stroke="#10B981" stroke-opacity="0.3" stroke-width="1" />
+
+  <!-- Commercial Building Pillars -->
+  <!-- Left Pillar (Commercial Store) -->
+  <rect x="6.5" y="11" width="4" height="13" rx="1" fill="url(#emeraldGlow)" />
+  <rect x="7.5" y="13" width="2" height="2" rx="0.4" fill="#0F172A" fill-opacity="0.7" />
+  <rect x="7.5" y="16.5" width="2" height="2" rx="0.4" fill="#0F172A" fill-opacity="0.7" />
+  <rect x="7.5" y="20" width="2" height="2" rx="0.4" fill="#0F172A" fill-opacity="0.7" />
+
+  <!-- Right Pillar (Contractor Hub) -->
+  <rect x="21.5" y="11" width="4" height="13" rx="1" fill="url(#emeraldGlow)" />
+  <rect x="22.5" y="13" width="2" height="2" rx="0.4" fill="#0F172A" fill-opacity="0.7" />
+  <rect x="22.5" y="16.5" width="2" height="2" rx="0.4" fill="#0F172A" fill-opacity="0.7" />
+  <rect x="22.5" y="20" width="2" height="2" rx="0.4" fill="#0F172A" fill-opacity="0.7" />
+
+  <!-- Connecting Bridge Arch (The TradeBridge) -->
+  <path d="M 6.5 11 C 12 7.5, 20 7.5, 25.5 11" fill="none" stroke="url(#bridgeAccent)" stroke-width="2.5" stroke-linecap="round" />
+  
+  <!-- Central Tech Nexus & Keystone (T monogram) -->
+  <path d="M 13 8.5 L 19 8.5 M 16 8.5 L 16 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="16" cy="19" r="1.5" fill="#34D399" />
+  
+  <!-- Subtle Base Foundation Beam -->
+  <rect x="5.5" y="23.5" width="21" height="1.8" rx="0.9" fill="#1E293B" />
+</svg>

@@ -288,9 +288,11 @@ export default function LoginPage() {
         {/* Left Brand & Value Prop Pane */}
         <div className="lg:col-span-6 space-y-6">
           <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-emerald-400 font-bold shadow-md group-hover:bg-slate-800 transition-colors">
-              <Building2 className="w-6 h-6" />
-            </div>
+            <img
+              src="/icon.svg"
+              alt="TradeBridge Logo"
+              className="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition-transform"
+            />
             <div className="flex flex-col">
               <span className="font-extrabold text-2xl text-slate-900 tracking-tight leading-tight">
                 TradeBridge

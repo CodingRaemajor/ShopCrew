@@ -27,9 +27,11 @@ export default function PublicNav({ isDev = false }: PublicNavProps) {
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
           <Link href={isDev ? "/dev" : "/"} className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-emerald-400 font-bold shadow-sm group-hover:bg-slate-800 transition-colors">
-              <Building2 className="w-5 h-5" />
-            </div>
+            <img
+              src="/icon.svg"
+              alt="TradeBridge Logo"
+              className="w-9 h-9 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
+            />
             <div className="flex flex-col">
               <span className="font-extrabold text-slate-900 text-lg leading-tight tracking-tight">
                 TradeBridge

@@ -93,9 +93,11 @@ export default function CustomerNav({ user }: CustomerNavProps) {
           {/* Left: Brand Identity */}
           <div className="flex items-center gap-3 shrink-0">
             <Link href="/customer/dashboard" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-emerald-400 font-bold shadow-xs group-hover:bg-slate-800 transition-colors">
-                <Building2 className="w-5 h-5" />
-              </div>
+              <img
+                src="/icon.svg"
+                alt="TradeBridge Logo"
+                className="w-9 h-9 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
+              />
               <div className="flex flex-col">
                 <span className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">
                   TradeBridge
