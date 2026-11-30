@@ -93,7 +93,7 @@ export default function PublicNav() {
                     Instant Interactive Evaluation
                   </div>
                   <Link
-                    href="/login"
+                    href="/login?demo=customer"
                     onClick={() => setDemoMenuOpen(false)}
                     className="flex items-start gap-2.5 px-3 py-2.5 hover:bg-emerald-50/60 transition-colors"
                   >
@@ -101,14 +101,14 @@ export default function PublicNav() {
                       <Store className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-slate-900">Store Owner Portal</div>
+                      <div className="text-xs font-bold text-slate-900">Store Customer Portal</div>
                       <div className="text-[11px] text-slate-500">
                         Metro Retail (14 Store Locations)
                       </div>
                     </div>
                   </Link>
                   <Link
-                    href="/login"
+                    href="/login?demo=admin"
                     onClick={() => setDemoMenuOpen(false)}
                     className="flex items-start gap-2.5 px-3 py-2.5 hover:bg-slate-100 transition-colors"
                   >
@@ -116,7 +116,7 @@ export default function PublicNav() {
                       <Wrench className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-slate-900">Contractor Admin</div>
+                      <div className="text-xs font-bold text-slate-900">Contractor Hub</div>
                       <div className="text-[11px] text-slate-500">
                         Apex Commercial Mechanical
                       </div>

@@ -12,3 +12,18 @@ export async function POST() {
   });
   return response;
 }
+
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const callbackUrl = url.searchParams.get("callbackUrl") || "/login";
+  const redirectTarget = callbackUrl.startsWith("/") ? callbackUrl : "/login";
+  const response = NextResponse.redirect(new URL(redirectTarget, request.url));
+  response.cookies.set({
+    name: COOKIE_NAME,
+    value: "",
+    httpOnly: true,
+    expires: new Date(0),
+    path: "/",
+  });
+  return response;
+}

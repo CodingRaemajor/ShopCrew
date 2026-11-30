@@ -10,7 +10,7 @@ export default async function CustomerLayout({
   const user = await getCurrentUser();
 
   if (!user || user.role !== "CUSTOMER") {
-    redirect("/login");
+    redirect("/api/auth/logout");
   }
 
   return (

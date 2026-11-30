@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   Briefcase,
   PlusCircle,
@@ -21,7 +22,9 @@ export default async function CustomerJobsPage({
   searchParams: { status?: string };
 }) {
   const user = await getCurrentUser();
-  if (!user) return null;
+  if (!user) {
+    redirect("/api/auth/logout");
+  }
 
   const currentStatus = searchParams.status?.toUpperCase() || "ALL";
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   Receipt,
   Download,
@@ -15,7 +16,9 @@ export const dynamic = "force-dynamic";
 
 export default async function CustomerInvoicesPage() {
   const user = await getCurrentUser();
-  if (!user) return null;
+  if (!user) {
+    redirect("/api/auth/logout");
+  }
 
   const invoices = await prisma.invoice.findMany({
     where: { customerId: user.id },

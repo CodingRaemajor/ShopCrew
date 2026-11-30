@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   PlusCircle,
   Briefcase,
@@ -26,7 +27,9 @@ export const dynamic = "force-dynamic";
 
 export default async function CustomerDashboardPage() {
   const user = await getCurrentUser();
-  if (!user) return null;
+  if (!user) {
+    redirect("/api/auth/logout");
+  }
 
   // Fetch customer's jobs, quotes, and completed invoices
   const jobs = await prisma.job.findMany({

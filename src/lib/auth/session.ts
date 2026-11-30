@@ -43,22 +43,27 @@ export async function getCurrentUser() {
   const session = await getSession();
   if (!session) return null;
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.userId },
-    include: {
-      storeProfile: {
-        include: {
-          locations: true,
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      include: {
+        storeProfile: {
+          include: {
+            locations: true,
+          },
+        },
+        providerProfile: {
+          include: {
+            trades: true,
+            technicians: true,
+          },
         },
       },
-      providerProfile: {
-        include: {
-          trades: true,
-          technicians: true,
-        },
-      },
-    },
-  });
+    });
 
-  return user;
+    return user;
+  } catch (error) {
+    console.error("getCurrentUser error:", error);
+    return null;
+  }
 }

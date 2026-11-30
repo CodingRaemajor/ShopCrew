@@ -22,16 +22,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Auth pages redirect if already logged in
-  if (session && (pathname === "/login" || pathname === "/register")) {
-    if (session.role === "CUSTOMER") {
-      return NextResponse.redirect(new URL("/customer/dashboard", request.url));
-    } else if (session.role === "ADMIN") {
-      return NextResponse.redirect(new URL("/admin/dashboard", request.url));
-    }
-  }
-
-  // Customer routes protection
+  // Protected Customer routes
   if (pathname.startsWith("/customer")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
@@ -43,7 +34,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Admin routes protection
+  // Protected Admin routes
   if (pathname.startsWith("/admin")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
@@ -59,5 +50,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/customer/:path*", "/admin/:path*", "/login", "/register"],
+  matcher: ["/customer/:path*", "/admin/:path*"],
 };
