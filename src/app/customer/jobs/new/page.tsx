@@ -40,11 +40,21 @@ function NewJobForm() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
-  // Read prefilled query parameters (e.g. from Assistant walkthrough or Direct Quote)
+  // Read prefilled query parameters (e.g. from Assistant walkthrough, Cost Estimator, or Equipment Health)
   useEffect(() => {
-    const cat = searchParams.get("category");
-    if (cat && TRADE_CATEGORIES.includes(cat as any)) {
-      setTradeCategory(cat);
+    const cat = searchParams.get("category") || searchParams.get("trade");
+    if (cat) {
+      const match = TRADE_CATEGORIES.find(
+        (t) => t.toLowerCase() === cat.toLowerCase()
+      );
+      if (match) {
+        setTradeCategory(match);
+      }
+    }
+
+    const prefilledTitle = searchParams.get("title");
+    if (prefilledTitle) {
+      setTitle(prefilledTitle);
     }
 
     const urg = searchParams.get("urgency")?.toUpperCase();

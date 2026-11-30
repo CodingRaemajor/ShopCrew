@@ -172,6 +172,36 @@ export default async function CustomerDashboardPage() {
         </div>
       </div>
 
+      {/* Equipment Preventive Health Banner */}
+      <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800 shrink-0">
+            <Building2 className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-slate-900 text-sm">
+                Equipment Registry & Preventive Health
+              </span>
+              <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                Active Tracking
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Monitor rooftop HVAC units, walk-in coolers, and grease interceptors to prevent costly emergency breakdowns.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/customer/facilities"
+          className="shrink-0 flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all"
+        >
+          <span>View Facility Assets</span>
+          <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
+        </Link>
+      </div>
+
       {/* Quick Launch Emergency Presets */}
       <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 text-white border border-slate-800 shadow-md">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
