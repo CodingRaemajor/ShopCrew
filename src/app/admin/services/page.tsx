@@ -19,6 +19,7 @@ import {
   ExternalLink,
   Info,
   Check,
+  AlertTriangle,
 } from "lucide-react";
 import { TRADE_CATEGORIES } from "@/lib/constants";
 
@@ -35,6 +36,7 @@ export default function AdminServicesPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
   // Form Fields
   const [companyName, setCompanyName] = useState("");
@@ -164,6 +166,7 @@ export default function AdminServicesPage() {
     e.preventDefault();
     setSaving(true);
     setSaveSuccess(false);
+    setSaveError("");
 
     try {
       const payload: any = {
@@ -199,7 +202,7 @@ export default function AdminServicesPage() {
       await loadProfile();
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err: any) {
-      alert(err.message || "Failed to save changes.");
+      setSaveError(err.message || "Failed to save changes.");
     } finally {
       setSaving(false);
     }
@@ -235,6 +238,22 @@ export default function AdminServicesPage() {
         <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>Contractor profile and trade offerings updated successfully! Demand intelligence recalibrated.</span>
+        </div>
+      )}
+
+      {saveError && (
+        <div className="p-4 rounded-xl bg-red-950/60 border border-red-500/50 text-red-200 text-xs flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+            <span>{saveError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSaveError("")}
+            className="text-xs text-red-400 hover:text-white"
+          >
+            ✕
+          </button>
         </div>
       )}
 

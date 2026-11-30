@@ -30,6 +30,7 @@ export default function CustomerSettingsPage() {
   const [accessNotes, setAccessNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const loadData = async () => {
     try {
@@ -54,6 +55,7 @@ export default function CustomerSettingsPage() {
     e.preventDefault();
     setSubmitting(true);
     setSuccessMsg("");
+    setErrorMsg("");
 
     try {
       const res = await fetch("/api/customer/locations", {
@@ -84,7 +86,7 @@ export default function CustomerSettingsPage() {
       setSuccessMsg("New store branch location added successfully!");
       await loadData();
     } catch (err: any) {
-      alert(err.message || "Error adding branch.");
+      setErrorMsg(err.message || "Error adding branch.");
     } finally {
       setSubmitting(false);
     }
@@ -113,6 +115,22 @@ export default function CustomerSettingsPage() {
         <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           <span>{successMsg}</span>
+        </div>
+      )}
+
+      {errorMsg && (
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setErrorMsg("")}
+            className="text-xs text-red-600 hover:text-red-900 font-bold"
+          >
+            ✕
+          </button>
         </div>
       )}
 

@@ -74,15 +74,19 @@ export async function POST(
       });
 
       // 4. Add system confirmation comment in the thread
-      await tx.jobComment.create({
-        data: {
-          jobId: quote.jobId,
-          authorId: session.userId,
-          authorName: session.name || "Store Owner",
-          authorRole: "CUSTOMER",
-          content: `Accepted quote from service provider ($${quote.totalAmount.toFixed(2)} - ${quote.earliestEta}). Job scheduled!`,
-        },
-      });
+      try {
+        await tx.jobComment.create({
+          data: {
+            jobId: quote.jobId,
+            authorId: session.userId,
+            authorName: session.name || "Customer",
+            authorRole: "CUSTOMER",
+            content: `Accepted quote from contractor ($${quote.totalAmount.toFixed(2)} - ${quote.earliestEta}). Job scheduled!`,
+          },
+        });
+      } catch (commentErr) {
+        console.warn("Could not append accept comment:", commentErr);
+      }
 
       return { acceptedQuote, updatedJob };
     });
@@ -90,8 +94,15 @@ export async function POST(
     return NextResponse.json({ success: true, ...result });
   } catch (error: any) {
     console.error("Accept quote error:", error);
+    const rawMsg = error?.message || "";
+    let friendlyError = "Failed to accept quote.";
+    if (rawMsg.includes("readonly database")) {
+      friendlyError = "The server database is currently in read-only mode. Please push the latest deployment or connect a production database.";
+    } else if (rawMsg) {
+      friendlyError = rawMsg;
+    }
     return NextResponse.json(
-      { error: "Failed to accept quote." },
+      { error: friendlyError },
       { status: 500 }
     );
   }

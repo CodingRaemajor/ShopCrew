@@ -34,6 +34,7 @@ export default function AdminLeadsPage() {
   const [notes, setNotes] = useState("");
   const [submittingQuote, setSubmittingQuote] = useState(false);
   const [quoteSuccess, setQuoteSuccess] = useState("");
+  const [quoteError, setQuoteError] = useState("");
 
   const loadLeads = async () => {
     try {
@@ -68,6 +69,7 @@ export default function AdminLeadsPage() {
       `Includes on-site diagnostic, commercial code compliance inspection, and repairs for ${job.tradeCategory}.`
     );
     setQuoteSuccess("");
+    setQuoteError("");
   };
 
   const handleQuoteSubmit = async (e: React.FormEvent) => {
@@ -75,6 +77,7 @@ export default function AdminLeadsPage() {
     if (!selectedJobForQuote) return;
 
     setSubmittingQuote(true);
+    setQuoteError("");
     try {
       const res = await fetch("/api/quotes", {
         method: "POST",
@@ -100,7 +103,7 @@ export default function AdminLeadsPage() {
         loadLeads();
       }, 400);
     } catch (err: any) {
-      alert(err.message || "Failed to submit quote.");
+      setQuoteError(err.message || "Failed to submit quote.");
     } finally {
       setSubmittingQuote(false);
     }
@@ -355,6 +358,11 @@ export default function AdminLeadsPage() {
               </div>
             ) : (
               <form onSubmit={handleQuoteSubmit} className="space-y-4">
+                {quoteError && (
+                  <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/50 text-red-200 text-xs font-semibold">
+                    {quoteError}
+                  </div>
+                )}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1">

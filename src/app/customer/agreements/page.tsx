@@ -27,6 +27,7 @@ export default function CustomerAgreementsPage() {
   const [signingId, setSigningId] = useState<string | null>(null);
   const [signatureName, setSignatureName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [confirmDeclineId, setConfirmDeclineId] = useState<string | null>(null);
   const [actionError, setActionError] = useState("");
   const [actionSuccess, setActionSuccess] = useState("");
 
@@ -103,12 +104,9 @@ export default function CustomerAgreementsPage() {
   };
 
   const handleDeclineAgreement = async (agreementId: string) => {
-    if (!confirm("Are you sure you want to decline this service agreement proposal?")) {
-      return;
-    }
-
     setIsSubmitting(true);
     setActionError("");
+    setConfirmDeclineId(null);
 
     try {
       const res = await fetch(`/api/agreements/${agreementId}`, {
@@ -446,14 +444,35 @@ export default function CustomerAgreementsPage() {
                                 </div>
 
                                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeclineAgreement(agr.id)}
-                                    disabled={isSubmitting}
-                                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
-                                  >
-                                    Decline Proposal
-                                  </button>
+                                  {confirmDeclineId === agr.id ? (
+                                    <div className="flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">
+                                      <span className="text-xs text-rose-800 font-semibold">Decline proposal?</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDeclineAgreement(agr.id)}
+                                        disabled={isSubmitting}
+                                        className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors disabled:opacity-50"
+                                      >
+                                        Yes, Decline
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => setConfirmDeclineId(null)}
+                                        className="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 text-xs font-medium"
+                                      >
+                                        Cancel
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={() => setConfirmDeclineId(agr.id)}
+                                      disabled={isSubmitting}
+                                      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+                                    >
+                                      Decline Proposal
+                                    </button>
+                                  )}
 
                                   <button
                                     type="button"

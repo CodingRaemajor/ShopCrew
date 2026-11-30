@@ -26,6 +26,7 @@ export default function AdminJobsPage() {
 
   // Status transition state
   const [updatingJobId, setUpdatingJobId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState("");
 
   // Invoice Generation Modal State
   const [invoiceJob, setInvoiceJob] = useState<any>(null);
@@ -34,6 +35,7 @@ export default function AdminJobsPage() {
   const [lineItemDesc, setLineItemDesc] = useState("Commercial Service & Code Rectification");
   const [generatingInvoice, setGeneratingInvoice] = useState(false);
   const [invoiceSuccess, setInvoiceSuccess] = useState("");
+  const [invoiceError, setInvoiceError] = useState("");
 
   // PM Agreement Proposal Modal State
   const [agrJob, setAgrJob] = useState<any>(null);
@@ -50,6 +52,7 @@ export default function AdminJobsPage() {
   const [activeCommentJobId, setActiveCommentJobId] = useState<string | null>(null);
   const [commentText, setCommentText] = useState("");
   const [submittingComment, setSubmittingComment] = useState(false);
+  const [commentError, setCommentError] = useState("");
 
   const loadJobs = async () => {
     try {
@@ -76,6 +79,7 @@ export default function AdminJobsPage() {
 
   const handleStatusUpdate = async (jobId: string, nextStatus: string) => {
     setUpdatingJobId(jobId);
+    setActionError("");
     try {
       const res = await fetch(`/api/jobs/${jobId}`, {
         method: "PATCH",
@@ -86,7 +90,7 @@ export default function AdminJobsPage() {
       if (!res.ok) throw new Error("Failed to update status.");
       await loadJobs();
     } catch (err: any) {
-      alert(err.message || "Failed to update status.");
+      setActionError(err.message || "Failed to update status.");
     } finally {
       setUpdatingJobId(null);
     }
@@ -98,6 +102,7 @@ export default function AdminJobsPage() {
     setLaborTotal(acceptedQuote ? String(acceptedQuote.laborCost) : "450");
     setPartsTotal(acceptedQuote ? String(acceptedQuote.partsEstimate) : "200");
     setInvoiceSuccess("");
+    setInvoiceError("");
   };
 
   const handleGenerateInvoice = async (e: React.FormEvent) => {
@@ -105,6 +110,7 @@ export default function AdminJobsPage() {
     if (!invoiceJob) return;
 
     setGeneratingInvoice(true);
+    setInvoiceError("");
     try {
       const res = await fetch("/api/invoices", {
         method: "POST",
@@ -138,7 +144,7 @@ export default function AdminJobsPage() {
         loadJobs();
       }, 400);
     } catch (err: any) {
-      alert(err.message || "Failed to create invoice.");
+      setInvoiceError(err.message || "Failed to create invoice.");
     } finally {
       setGeneratingInvoice(false);
     }
@@ -228,6 +234,7 @@ export default function AdminJobsPage() {
     if (!commentText.trim()) return;
 
     setSubmittingComment(true);
+    setCommentError("");
     try {
       const res = await fetch("/api/comments", {
         method: "POST",
@@ -243,7 +250,7 @@ export default function AdminJobsPage() {
       setCommentText("");
       await loadJobs();
     } catch (err: any) {
-      alert(err.message || "Failed to post comment.");
+      setCommentError(err.message || "Failed to post comment.");
     } finally {
       setSubmittingComment(false);
     }
@@ -264,6 +271,22 @@ export default function AdminJobsPage() {
           Manage technician dispatch, communicate with store customers, and generate commercial invoices.
         </p>
       </div>
+
+      {actionError && (
+        <div className="p-4 rounded-xl bg-red-950/60 border border-red-500/50 text-red-200 text-xs font-semibold flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+            <span>{actionError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActionError("")}
+            className="text-xs text-red-400 hover:text-white"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <div className="flex items-center justify-center min-h-[40vh]">
@@ -440,7 +463,10 @@ export default function AdminJobsPage() {
                     <input
                       type="text"
                       value={activeCommentJobId === job.id ? commentText : ""}
-                      onFocus={() => setActiveCommentJobId(job.id)}
+                      onFocus={() => {
+                        setActiveCommentJobId(job.id);
+                        setCommentError("");
+                      }}
                       onChange={(e) => {
                         setActiveCommentJobId(job.id);
                         setCommentText(e.target.value);
@@ -457,6 +483,9 @@ export default function AdminJobsPage() {
                       <Send className="w-3.5 h-3.5" />
                     </button>
                   </div>
+                  {commentError && activeCommentJobId === job.id && (
+                    <p className="text-[11px] text-red-400 mt-1 font-medium">{commentError}</p>
+                  )}
                 </div>
               </div>
             );
@@ -495,6 +524,11 @@ export default function AdminJobsPage() {
               </div>
             ) : (
               <form onSubmit={handleGenerateInvoice} className="space-y-4">
+                {invoiceError && (
+                  <div className="p-3 rounded-lg bg-red-950/60 border border-red-500/50 text-red-200 text-xs font-semibold">
+                    {invoiceError}
+                  </div>
+                )}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1">

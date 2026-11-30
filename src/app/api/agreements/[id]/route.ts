@@ -174,8 +174,15 @@ export async function PATCH(
     );
   } catch (error: any) {
     console.error("Update agreement error:", error);
+    const rawMsg = error?.message || "";
+    let friendlyError = "Failed to update service agreement.";
+    if (rawMsg.includes("readonly database")) {
+      friendlyError = "The server database is currently in read-only mode. Please push the latest deployment or connect a production database.";
+    } else if (rawMsg) {
+      friendlyError = rawMsg;
+    }
     return NextResponse.json(
-      { error: error?.message || "Failed to update service agreement." },
+      { error: friendlyError },
       { status: 500 }
     );
   }
