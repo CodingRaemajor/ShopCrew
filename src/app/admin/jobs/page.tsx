@@ -18,6 +18,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Sparkles,
+  Lock,
 } from "lucide-react";
 
 export default function AdminJobsPage() {
@@ -344,6 +345,19 @@ export default function AdminJobsPage() {
                     <h2 className="text-lg font-bold text-white tracking-tight">
                       {job.title}
                     </h2>
+
+                    {job.escrowStatus === "HELD" && (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold">
+                        <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                        <span>${(job.escrowAmount || acceptedQuote?.totalAmount || 0).toFixed(2)} Secured in TradeBridge Escrow (releases upon customer sign-off)</span>
+                      </div>
+                    )}
+                    {job.escrowStatus === "RELEASED" && (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Escrow Funds Released & Cleared</span>
+                      </div>
+                    )}
 
                     <div className="text-xs text-slate-400 flex flex-wrap items-center gap-3">
                       <span>Store: <strong className="text-slate-200">{job.customer?.storeProfile?.companyName || "Store Owner"}</strong></span>

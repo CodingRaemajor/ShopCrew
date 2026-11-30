@@ -32,8 +32,9 @@ model StoreProfile {
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   companyName String
   storeType   String   // e.g., "Retail", "Grocery", "Restaurant", "Medical", "Warehouse", "Office"
-  taxId       String?
-  address     String
+  taxId             String?
+  approvalThreshold Float    @default(500.0) // Automatic manager sign-off threshold; above this requires corporate approval
+  address           String
   city        String
   state       String
   zipCode     String
@@ -60,6 +61,7 @@ model StoreLocation {
 
   jobs           Job[]
   agreements     ServiceAgreement[]
+  equipment      Equipment[]
 }
 
 model ServiceProviderProfile {
@@ -134,6 +136,13 @@ model Job {
   budgetMax           Float?
   accessNotes         String?
   photoUrl            String?
+  escrowStatus        String                  @default("PENDING") // "PENDING", "HELD", "RELEASED", "REFUNDED"
+  escrowAmount        Float?
+  beforePhotoUrl      String?
+  completionPhotoUrl  String?
+  completionNotes     String?
+  customerSignOff     Boolean                 @default(false)
+  customerSignOffAt   DateTime?
   scheduledDate       DateTime?
   completedAt         DateTime?
   createdAt           DateTime                @default(now())
@@ -237,4 +246,21 @@ model Review {
   comment    String
   response   String?
   createdAt  DateTime               @default(now())
+}
+
+model Equipment {
+  id              String        @id @default(cuid())
+  storeLocationId String
+  storeLocation   StoreLocation @relation(fields: [storeLocationId], references: [id], onDelete: Cascade)
+  name            String        // e.g. "Rooftop HVAC RTU #1", "Walk-In Blast Freezer", "1000-Gal Grease Trap"
+  category        String        // "HVAC & Refrigeration", "Plumbing", "Electrical", etc.
+  modelNumber     String?
+  serialNumber    String?
+  installYear     Int           @default(2019)
+  healthScore     Int           @default(85) // 0-100%
+  lastServicedAt  DateTime?
+  nextServiceDue  DateTime?
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 }

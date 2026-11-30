@@ -63,7 +63,18 @@ export async function PATCH(
     }
 
     const data = await request.json();
-    const { status, scheduledDate, completedAt, accessNotes, description, title } = data;
+    const {
+      status,
+      scheduledDate,
+      completedAt,
+      accessNotes,
+      description,
+      title,
+      completionNotes,
+      beforePhotoUrl,
+      completionPhotoUrl,
+      customerSignOff,
+    } = data;
 
     const existingJob = await prisma.job.findUnique({
       where: { id: params.id },
@@ -80,6 +91,15 @@ export async function PATCH(
     if (accessNotes !== undefined) updateData.accessNotes = accessNotes;
     if (description) updateData.description = description;
     if (title) updateData.title = title;
+    if (completionNotes !== undefined) updateData.completionNotes = completionNotes;
+    if (beforePhotoUrl !== undefined) updateData.beforePhotoUrl = beforePhotoUrl;
+    if (completionPhotoUrl !== undefined) updateData.completionPhotoUrl = completionPhotoUrl;
+
+    if (customerSignOff) {
+      updateData.customerSignOff = true;
+      updateData.customerSignOffAt = new Date();
+      updateData.escrowStatus = "RELEASED";
+    }
 
     if (status === "COMPLETED" && !completedAt) {
       updateData.completedAt = new Date();
@@ -95,6 +115,22 @@ export async function PATCH(
         },
       },
     });
+
+    if (customerSignOff) {
+      try {
+        await prisma.jobComment.create({
+          data: {
+            jobId: params.id,
+            authorId: session.userId,
+            authorName: session.name || "Customer",
+            authorRole: session.role || "CUSTOMER",
+            content: "✅ WORK INSPECTED & SIGNED OFF: Digital customer inspection approved. TradeBridge Escrow funds have been officially released to the contractor!",
+          },
+        });
+      } catch (commentErr) {
+        console.warn("Could not append signoff comment:", commentErr);
+      }
+    }
 
     return NextResponse.json({ success: true, job: updatedJob });
   } catch (error: any) {

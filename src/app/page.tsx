@@ -24,6 +24,9 @@ import {
   Sliders,
 } from "lucide-react";
 import PublicNav from "@/components/navigation/PublicNav";
+import CostEstimator from "@/components/home/CostEstimator";
+import BeforeAfterShowcase from "@/components/home/BeforeAfterShowcase";
+import LiveActivityTicker from "@/components/home/LiveActivityTicker";
 import { TRADE_CATEGORIES, TRADE_DETAILS } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -142,6 +145,11 @@ export default async function HomePage() {
               >
                 1-Click Login Screen →
               </Link>
+            </div>
+
+            {/* Live Marketplace Activity Stream */}
+            <div className="mt-8 max-w-4xl mx-auto">
+              <LiveActivityTicker />
             </div>
           </div>
 
@@ -342,6 +350,26 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Interactive Fair-Market Cost & SLA Calculator */}
+      <section id="cost-calculator" className="py-20 lg:py-28 bg-slate-950 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/30">
+              Interactive B2B Pricing Benchmark
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-3">
+              Commercial Service Cost & SLA Estimator
+            </h2>
+            <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+              Never get overcharged on emergency dispatches again. Compare fair commercial labor rates,
+              parts ranges, and guaranteed technician arrival times across all major trades.
+            </p>
+          </div>
+
+          <CostEstimator />
+        </div>
+      </section>
+
       {/* HOW IT WORKS: Where Store Owners and Services Meet */}
       <section id="how-it-works" className="py-20 lg:py-28 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -427,6 +455,53 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* THE $5,000 TRADEBRIDGE PEACE OF MIND GUARANTEE & ESCROW RIBBON */}
+      <section className="py-12 bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white border-y border-emerald-800/40 shadow-inner">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-8 space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/30">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>Zero-Risk Commercial Protection</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                The $5,000 TradeBridge Peace of Mind Guarantee
+              </h3>
+              <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                Every commercial job awarded through TradeBridge is backed by our $5,000 Workmanship Guarantee.
+                Authorized payments are held safely in escrow and only released to the contractor once the store
+                manager conducts before-and-after photo inspection and digital sign-off.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+              <div className="flex items-center gap-3 bg-slate-900/90 px-4 py-3 rounded-2xl border border-emerald-500/30 text-xs">
+                <Award className="w-6 h-6 text-emerald-400 shrink-0" />
+                <div>
+                  <span className="font-extrabold text-white block">$2,000,000 COI Insurance</span>
+                  <span className="text-[11px] text-slate-400">Carrier-verified before bidding</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 bg-slate-900/90 px-4 py-3 rounded-2xl border border-teal-500/30 text-xs">
+                <ShieldCheck className="w-6 h-6 text-teal-400 shrink-0" />
+                <div>
+                  <span className="font-extrabold text-white block">Escrow Milestone Protection</span>
+                  <span className="text-[11px] text-slate-400">Funds release upon photo sign-off</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BEFORE & AFTER SHOWCASE */}
+      <section className="py-20 lg:py-28 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BeforeAfterShowcase />
         </div>
       </section>
 

@@ -64,6 +64,8 @@ export async function POST(
         data: {
           status: "SCHEDULED",
           scheduledDate,
+          escrowStatus: "HELD",
+          escrowAmount: quote.totalAmount,
         },
         include: {
           storeLocation: true,
