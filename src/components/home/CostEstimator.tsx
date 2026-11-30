@@ -269,8 +269,8 @@ export default function CostEstimator() {
         <div className="hidden lg:flex items-center gap-2 bg-slate-950 px-4 py-2 rounded-2xl border border-slate-800 text-xs">
           <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
           <div>
-            <span className="font-bold text-white block">$5,000 TradeBridge Guarantee</span>
-            <span className="text-[11px] text-slate-400">Backed on all completed jobs</span>
+            <span className="font-bold text-white block">Verified Quality Assurance</span>
+            <span className="text-[11px] text-slate-400">Contractor warranty & photo sign-off</span>
           </div>
         </div>
       </div>

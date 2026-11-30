@@ -497,21 +497,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* THE $5,000 TRADEBRIDGE PEACE OF MIND GUARANTEE & ESCROW RIBBON */}
+      {/* COMMERCIAL QUALITY ASSURANCE & ESCROW RIBBON */}
       <section className="py-12 bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white border-y border-emerald-800/40 shadow-inner">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-8 space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/30">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Zero-Risk Commercial Protection</span>
+                <span>Commercial Quality Protection</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                The $5,000 TradeBridge Peace of Mind Guarantee
+                TradeBridge Peace of Mind & Quality Assurance
               </h3>
               <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-                Every commercial job awarded through TradeBridge is backed by our $5,000 Workmanship Guarantee.
-                Authorized payments are held safely in escrow and only released to the contractor once the store
+                Every commercial job awarded through TradeBridge is backed by verified contractor workmanship warranties
+                and escrow milestone protection. Payments are secured and only released to the contractor once the store
                 manager conducts before-and-after photo inspection and digital sign-off.
               </p>
             </div>

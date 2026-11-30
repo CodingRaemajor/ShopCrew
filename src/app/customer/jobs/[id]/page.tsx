@@ -234,7 +234,7 @@ export default function JobDetailPage() {
           </div>
         )}
 
-        {/* $5,000 Guarantee & Commercial Escrow Status Header */}
+        {/* Commercial Quality & Escrow Status Header */}
         <div className="mb-4 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950 rounded-2xl p-4 border border-emerald-500/30 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0">
@@ -243,7 +243,7 @@ export default function JobDetailPage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-white text-xs sm:text-sm">
-                  $5,000 TradeBridge Peace of Mind Guarantee Active
+                  TradeBridge Quality & Escrow Protection Active
                 </span>
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full font-bold">
                   Escrow Protected
@@ -488,7 +488,7 @@ export default function JobDetailPage() {
               <div className="text-xs text-emerald-950">
                 <p className="font-extrabold text-sm">Release Escrow Payment to Contractor</p>
                 <p className="text-emerald-800 text-xs mt-0.5">
-                  Confirming satisfaction authorizes release of ${(job.escrowAmount || 0).toFixed(2)} from TradeBridge Escrow. Backed by the $5,000 Quality Guarantee.
+                  Confirming satisfaction authorizes release of ${(job.escrowAmount || 0).toFixed(2)} from TradeBridge Escrow. Backed by contractor warranty and photo sign-off.
                 </p>
               </div>
 
