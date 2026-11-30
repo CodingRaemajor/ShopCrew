@@ -111,6 +111,8 @@ function LoginForm() {
     }
   };
 
+  const isDevMode = searchParams.get("dev") === "true";
+
   return (
     <div className="space-y-6">
       {/* Existing Active Session Banner */}
@@ -139,6 +141,64 @@ function LoginForm() {
             >
               Sign Out
             </a>
+          </div>
+        </div>
+      )}
+
+      {/* 1-Click Interactive Evaluation Banner (ONLY when accessed via ?dev=true) */}
+      {isDevMode && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-50 via-slate-50 to-teal-50 border border-emerald-200/90 shadow-2xs">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <span>Developer / Live Demo Testing</span>
+          </div>
+          <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+            Select a role to immediately enter the live operational portal with pre-seeded jobs,
+            quotes, and commercial facilities:
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => handleDemoLogin("customer")}
+              disabled={demoLoading !== null}
+              className="flex items-center justify-start gap-2.5 p-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-slate-900 font-bold text-xs transition-all shadow-xs disabled:opacity-50 text-left group cursor-pointer"
+            >
+              <div className="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                {demoLoading === "customer" ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Store className="w-4 h-4" />
+                )}
+              </div>
+              <div>
+                <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-800">
+                  Customer Portal
+                </div>
+                <div className="text-[10px] text-slate-500 font-normal">Metro Retail (Store Owner)</div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleDemoLogin("admin")}
+              disabled={demoLoading !== null}
+              className="flex items-center justify-start gap-2.5 p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs transition-all shadow-xs disabled:opacity-50 text-left group cursor-pointer"
+            >
+              <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                {demoLoading === "admin" ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Wrench className="w-4 h-4" />
+                )}
+              </div>
+              <div>
+                <div className="text-xs font-bold text-white group-hover:text-emerald-400">
+                  Contractor Hub
+                </div>
+                <div className="text-[10px] text-slate-400 font-normal">Apex Mechanical (Verified)</div>
+              </div>
+            </button>
           </div>
         </div>
       )}
