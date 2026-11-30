@@ -72,7 +72,7 @@ export async function POST(request: Request) {
         },
       });
     } else {
-      // ADMIN / Service Provider
+      // ADMIN / Contractor
       const {
         companyName,
         licenseNumber,
@@ -83,9 +83,21 @@ export async function POST(request: Request) {
         trades,
         emergencyAvailable,
         serviceRadiusMiles,
+        hasNoDocuments,
+        verificationDocUrl,
+        verificationDocName,
+        documentType,
       } = data;
 
       const selectedTrades = Array.isArray(trades) && trades.length > 0 ? trades : ["Plumbing"];
+
+      // Verification logic:
+      // If contractor explicitly chose "no documents" (small business) -> unverified
+      // If contractor uploaded a document / certificate -> verified
+      const isVerified = !hasNoDocuments && Boolean(verificationDocUrl);
+      const verificationStatus = isVerified
+        ? "VERIFIED"
+        : "UNVERIFIED";
 
       newUser = await prisma.user.create({
         data: {
@@ -97,13 +109,19 @@ export async function POST(request: Request) {
           providerProfile: {
             create: {
               companyName: companyName || `${name}'s Commercial Trades`,
-              licenseNumber: licenseNumber || "LIC-PENDING-COMMERCIAL",
-              insuranceCarrier: insuranceCarrier || "Commercial General Liability ($1M)",
+              licenseNumber: licenseNumber || (isVerified ? "LIC-COMMERCIAL-VERIFIED" : "UNVERIFIED-INDEPENDENT"),
+              insuranceCarrier: insuranceCarrier || (isVerified ? "Commercial General Liability ($1M)" : "Standard Business Operations"),
               city: city || "Metro City",
               state: state || "IL",
               zipCode: zipCode || "60601",
               emergencyAvailable: emergencyAvailable !== undefined ? emergencyAvailable : true,
               serviceRadiusMiles: serviceRadiusMiles ? parseInt(serviceRadiusMiles) : 35,
+              isVerified,
+              verificationStatus,
+              verificationDocUrl: verificationDocUrl || null,
+              verificationDocName: verificationDocName || null,
+              documentType: documentType || (isVerified ? "Commercial Trade Credential" : null),
+              hasNoDocuments: Boolean(hasNoDocuments),
               trades: {
                 create: selectedTrades.map((t: string) => ({
                   tradeCategory: t,

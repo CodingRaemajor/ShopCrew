@@ -70,11 +70,64 @@ export default function AdminDashboardPage() {
     );
   }
 
-  const { primaryMetrics, conversionFunnel, allTradesBreakdown, trendData, providerTrades } =
+  const { primaryMetrics, conversionFunnel, allTradesBreakdown, trendData, providerTrades, contractor } =
     data;
 
   return (
     <div className="space-y-8">
+      {/* Verification Status Alert Banner */}
+      {contractor && !contractor.isVerified && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/40 border border-amber-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center shrink-0">
+              <ShieldAlert className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold text-white">Unverified Contractor Profile</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-900/60 text-amber-300 border border-amber-600/60 px-2 py-0.5 rounded-full">
+                  Small / Independent
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 mt-0.5">
+                You can quote and complete jobs immediately. Upload your state trade license, master certificate, or COI to earn the Verified Contractor trust badge.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/admin/services"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all shrink-0"
+          >
+            <span>Upload Document & Get Verified →</span>
+          </Link>
+        </div>
+      )}
+
+      {contractor && contractor.isVerified && (
+        <div className="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="font-bold text-white">Verified Contractor Active</span>
+              <span className="text-slate-400 text-[11px] ml-2">
+                Credential: <strong className="text-emerald-400">{contractor.documentType || "Trade License / COI"}</strong>
+              </span>
+            </div>
+          </div>
+
+          <Link
+            href="/admin/services"
+            className="text-emerald-400 hover:text-emerald-300 font-semibold text-xs flex items-center gap-1"
+          >
+            <span>Manage Credentials</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      )}
+
       {/* Top Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-800">
         <div>

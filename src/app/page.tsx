@@ -498,7 +498,7 @@ export default async function HomePage() {
                   href="/register?role=customer"
                   className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl text-sm shadow-md transition-all"
                 >
-                  <span>Register Store Organization</span>
+                  <span>Register Customer Account</span>
                   <ArrowRight className="w-4 h-4 text-emerald-400" />
                 </Link>
               </div>

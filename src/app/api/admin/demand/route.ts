@@ -166,6 +166,16 @@ export async function GET() {
       allTradesBreakdown,
       trendData,
       providerTrades: providerTradeNames,
+      contractor: {
+        id: provider.id,
+        companyName: provider.companyName,
+        isVerified: provider.isVerified,
+        verificationStatus: provider.verificationStatus,
+        verificationDocUrl: provider.verificationDocUrl,
+        verificationDocName: provider.verificationDocName,
+        documentType: provider.documentType,
+        hasNoDocuments: provider.hasNoDocuments,
+      },
     });
   } catch (error: any) {
     console.error("Demand intelligence API error:", error);

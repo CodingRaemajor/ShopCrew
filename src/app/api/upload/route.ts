@@ -3,7 +3,13 @@ import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const ALLOWED_MIME_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "application/pdf",
+];
 
 export async function POST(request: Request) {
   try {
@@ -16,7 +22,7 @@ export async function POST(request: Request) {
 
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
       return NextResponse.json(
-        { error: "Invalid file type. Only JPEG, PNG, WEBP, and GIF images are permitted." },
+        { error: "Invalid file type. Only PDF documents and JPEG, PNG, WEBP, and GIF images are permitted." },
         { status: 400 }
       );
     }
@@ -44,6 +50,7 @@ export async function POST(request: Request) {
       success: true,
       url: `/uploads/${filename}`,
       filename,
+      originalName: file.name,
       size: file.size,
     });
   } catch (error: any) {

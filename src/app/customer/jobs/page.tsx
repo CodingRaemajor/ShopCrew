@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   Receipt,
+  ShieldCheck,
 } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
@@ -181,8 +182,13 @@ export default async function CustomerJobsPage({
                       {job.quotes.length > 0 && (
                         <>
                           <span>•</span>
-                          <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
-                            {job.quotes.length} {job.quotes.length === 1 ? "quote" : "quotes"} submitted
+                          <span className="font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80 inline-flex items-center gap-1">
+                            {job.quotes.some((q) => q.provider?.isVerified) && (
+                              <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                            )}
+                            <span>
+                              {job.quotes.length} {job.quotes.length === 1 ? "quote" : "quotes"} received
+                            </span>
                           </span>
                         </>
                       )}

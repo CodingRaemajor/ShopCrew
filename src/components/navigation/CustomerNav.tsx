@@ -46,7 +46,7 @@ export default function CustomerNav({ user }: CustomerNavProps) {
     { href: "/customer/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/customer/jobs", label: "Work Orders", icon: Briefcase },
     { href: "/customer/agreements", label: "Service Agreements", icon: ShieldCheck },
-    { href: "/customer/providers", label: "Trade Directory", icon: Store },
+    { href: "/customer/providers", label: "Contractors Directory", icon: Store },
     { href: "/customer/invoices", label: "Commercial Invoices", icon: Receipt },
     { href: "/customer/settings", label: "Locations & Settings", icon: Settings },
   ];
@@ -70,7 +70,7 @@ export default function CustomerNav({ user }: CustomerNavProps) {
                   TradeBridge
                 </span>
                 <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-700">
-                  Facilities Portal
+                  Customer Portal
                 </span>
               </div>
             </Link>

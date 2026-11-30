@@ -261,7 +261,7 @@ export default function AdminJobsPage() {
           Active Jobs & Dispatch Manager
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Manage technician dispatch, communicate with store owners, and generate commercial invoices.
+          Manage technician dispatch, communicate with store customers, and generate commercial invoices.
         </p>
       </div>
 
@@ -274,7 +274,7 @@ export default function AdminJobsPage() {
           <Clock className="w-12 h-12 text-slate-700 mx-auto mb-3" />
           <h3 className="text-base font-semibold text-white">No active jobs in dispatch</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-4">
-            Jobs will appear here once store owners accept your quotes.
+            Jobs will appear here once customers accept your quotes.
           </p>
           <Link
             href="/admin/leads"

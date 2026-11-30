@@ -163,6 +163,12 @@ async function main() {
           bio: "Premier commercial mechanical contractor specializing in 24/7 emergency HVAC/refrigeration, industrial plumbing, and electrical service for retail chains and commercial facilities.",
           rating: 4.9,
           totalReviews: 38,
+          isVerified: true,
+          verificationStatus: "VERIFIED",
+          documentType: "State Master Mechanical & Trade License",
+          verificationDocName: "Apex_Mechanical_Illinois_Master_Contractor_Certificate.pdf",
+          verificationDocUrl: "/uploads/apex-license-verified.pdf",
+          hasNoDocuments: false,
           trades: {
             create: [
               { tradeCategory: "Plumbing", hourlyRate: 135.0 },
@@ -225,6 +231,9 @@ async function main() {
           bio: "Specialists in commercial access control, emergency panic bar repairs, mortise locksets, and general maintenance for commercial properties.",
           rating: 4.8,
           totalReviews: 24,
+          isVerified: false,
+          verificationStatus: "UNVERIFIED",
+          hasNoDocuments: true,
           trades: {
             create: [
               { tradeCategory: "Locks & Security", hourlyRate: 125.0 },

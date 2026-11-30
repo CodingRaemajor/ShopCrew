@@ -121,10 +121,10 @@ export default function AdminLeadsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Customer Leads & Job Board
+            Customer Leads & Work Orders
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Real-time commercial requests from retail store owners and facility managers.
+            Real-time commercial requests and work orders from commercial customers and store owners.
           </p>
         </div>
 

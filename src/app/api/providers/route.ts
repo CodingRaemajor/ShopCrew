@@ -9,13 +9,18 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const trade = searchParams.get("trade");
     const emergencyOnly = searchParams.get("emergency") === "true";
+    const verifiedOnly = searchParams.get("verified") === "true";
 
     const where: any = {};
     if (emergencyOnly) {
       where.emergencyAvailable = true;
     }
 
-    if (trade) {
+    if (verifiedOnly) {
+      where.isVerified = true;
+    }
+
+    if (trade && trade !== "ALL") {
       where.trades = {
         some: {
           tradeCategory: trade,
@@ -68,6 +73,12 @@ export async function PATCH(request: Request) {
       bio,
       trades,
       technicians,
+      isVerified,
+      verificationStatus,
+      verificationDocUrl,
+      verificationDocName,
+      documentType,
+      hasNoDocuments,
     } = data;
 
     const user = await prisma.user.findUnique({
@@ -92,6 +103,12 @@ export async function PATCH(request: Request) {
           emergencyAvailable: emergencyAvailable !== undefined ? emergencyAvailable : undefined,
           serviceRadiusMiles: serviceRadiusMiles !== undefined ? parseInt(serviceRadiusMiles) : undefined,
           bio: bio !== undefined ? bio : undefined,
+          isVerified: isVerified !== undefined ? isVerified : undefined,
+          verificationStatus: verificationStatus !== undefined ? verificationStatus : undefined,
+          verificationDocUrl: verificationDocUrl !== undefined ? verificationDocUrl : undefined,
+          verificationDocName: verificationDocName !== undefined ? verificationDocName : undefined,
+          documentType: documentType !== undefined ? documentType : undefined,
+          hasNoDocuments: hasNoDocuments !== undefined ? hasNoDocuments : undefined,
         },
       });
 

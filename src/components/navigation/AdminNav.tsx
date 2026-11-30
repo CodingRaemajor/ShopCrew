@@ -24,6 +24,10 @@ interface AdminNavProps {
       companyName: string;
       rating: number;
       licenseNumber?: string;
+      isVerified?: boolean;
+      verificationStatus?: string;
+      verificationDocUrl?: string | null;
+      verificationDocName?: string | null;
     } | null;
   };
 }
@@ -42,9 +46,9 @@ export default function AdminNav({ user }: AdminNavProps) {
     { href: "/admin/dashboard", label: "Demand Center", icon: TrendingUp },
     { href: "/admin/leads", label: "Leads Board", icon: Inbox },
     { href: "/admin/jobs", label: "Active Dispatches", icon: Clock },
-    { href: "/admin/agreements", label: "Service Agreements (ARR)", icon: ShieldCheck },
-    { href: "/admin/customers", label: "Store Clients", icon: Users },
-    { href: "/admin/services", label: "Trade Specialties", icon: Sliders },
+    { href: "/admin/agreements", label: "Service Agreements", icon: ShieldCheck },
+    { href: "/admin/customers", label: "Store Customers", icon: Users },
+    { href: "/admin/services", label: "Trade Specialties & Verification", icon: Sliders },
   ];
 
   const companyName = user.providerProfile?.companyName || user.name;
@@ -72,12 +76,29 @@ export default function AdminNav({ user }: AdminNavProps) {
 
             {/* License & Verification Badge */}
             <div className="hidden lg:flex items-center border-l border-slate-800 pl-4">
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-semibold text-white">{companyName}</span>
-                <span className="text-slate-500">•</span>
-                <span className="text-emerald-400 font-mono text-[11px]">COI Verified</span>
-              </div>
+              {user.providerProfile?.isVerified ? (
+                <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/50 text-xs text-emerald-300">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-white">{companyName}</span>
+                  <span className="text-slate-500">•</span>
+                  <span className="text-emerald-400 font-bold text-[11px] tracking-wide">
+                    Verified Contractor
+                  </span>
+                </div>
+              ) : (
+                <Link
+                  href="/admin/services"
+                  className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-300 hover:bg-amber-950/60 transition-colors"
+                  title="Upload credentials to get verified"
+                >
+                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="font-semibold text-white">{companyName}</span>
+                  <span className="text-slate-500">•</span>
+                  <span className="text-amber-400 font-medium text-[11px]">
+                    Unverified • Get Verified →
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
 

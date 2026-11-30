@@ -78,6 +78,12 @@ model ServiceProviderProfile {
   bio                String?
   rating             Float    @default(5.0)
   totalReviews       Int      @default(0)
+  isVerified         Boolean  @default(false)
+  verificationStatus String   @default("UNVERIFIED") // "VERIFIED", "PENDING", "UNVERIFIED"
+  verificationDocUrl String?
+  verificationDocName String?
+  documentType       String?
+  hasNoDocuments     Boolean  @default(false)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 

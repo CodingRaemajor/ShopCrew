@@ -122,9 +122,9 @@ function LoginForm() {
             </div>
             <div>
               <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-800">
-                Store Facilities Owner
+                Customer Portal
               </div>
-              <div className="text-[10px] text-slate-500 font-normal">Metro Retail (14 Stores)</div>
+              <div className="text-[10px] text-slate-500 font-normal">Metro Retail (Store Owner)</div>
             </div>
           </button>
 
@@ -143,9 +143,9 @@ function LoginForm() {
             </div>
             <div>
               <div className="text-xs font-bold text-white group-hover:text-emerald-400">
-                Commercial Contractor
+                Contractor Hub
               </div>
-              <div className="text-[10px] text-slate-400 font-normal">Apex Mechanical (Fleet)</div>
+              <div className="text-[10px] text-slate-400 font-normal">Apex Mechanical (Verified)</div>
             </div>
           </button>
         </div>

@@ -84,6 +84,14 @@ export default async function CustomerDashboardPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <Link
+            href="/customer/providers"
+            className="flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-xl transition-all border border-slate-300 shadow-xs hover:shadow"
+          >
+            <Store className="w-4 h-4 text-emerald-600" />
+            <span>Contractors Directory</span>
+          </Link>
+
+          <Link
             href="/customer/jobs/new?urgency=EMERGENCY"
             className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-xs hover:shadow"
           >

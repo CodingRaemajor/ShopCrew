@@ -51,17 +51,17 @@ export default function AdminCustomersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Commercial Store Directory
+            Commercial Customers Directory
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Retail stores, restaurant chains, and commercial clients in your regional market.
+            Retail stores, restaurant chains, and commercial business customers in your regional market.
           </p>
         </div>
 
         <div className="flex items-center gap-4">
           <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-right">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-              Direct Client Spend
+              Direct Customer Spend
             </span>
             <span className="text-base font-extrabold text-emerald-400">
               ${totalLTV.toLocaleString("en-US", { minimumFractionDigits: 2 })}
