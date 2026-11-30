@@ -573,9 +573,11 @@ export default function DevSoftwarePage() {
       <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center font-bold">
-              <Building2 className="w-4 h-4" />
-            </div>
+            <img
+              src="/icon.svg"
+              alt="TradeBridge Logo"
+              className="w-8 h-8 rounded-lg shadow-xs"
+            />
             <span className="font-bold text-white text-sm">TradeBridge Commercial (Dev Demo Active)</span>
           </div>
           <div className="text-xs text-slate-500">

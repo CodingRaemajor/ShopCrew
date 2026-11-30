@@ -818,9 +818,11 @@ export default async function HomePage() {
       <footer className="mt-auto bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 flex items-center justify-center font-bold">
-              <Building2 className="w-5 h-5" />
-            </div>
+            <img
+              src="/icon.svg"
+              alt="TradeBridge Logo"
+              className="w-9 h-9 rounded-xl shadow-xs"
+            />
             <div>
               <span className="font-extrabold text-white tracking-tight text-base">
                 TradeBridge Commercial
