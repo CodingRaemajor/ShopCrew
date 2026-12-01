@@ -282,9 +282,9 @@ export default function AssistantWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-5 right-5 z-50">
       {/* =========================================================================
-          1. FLOATING LAUNCHER BUTTON (CLOSED STATE)
+          1. FLOATING LAUNCHER BUTTON (COMPACT CIRCLE + HOVER TOOLTIP)
          ========================================================================= */}
       <div
         className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -295,34 +295,26 @@ export default function AssistantWidget() {
       >
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-3 bg-slate-950 hover:bg-slate-900 text-white pl-4 pr-3.5 py-3 rounded-full shadow-[0_12px_32px_rgba(15,23,42,0.35)] border border-slate-800/90 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer ring-1 ring-white/10"
+          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-slate-950 hover:bg-slate-900 text-white shadow-[0_12px_32px_rgba(15,23,42,0.38)] border border-slate-800/90 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ring-1 ring-white/10"
           aria-label="Open SaskCrew Assistant"
+          title="SaskCrew AI (Ctrl + /)"
         >
-          {/* Animated Glowing Beacon */}
-          <div className="relative flex items-center justify-center w-6 h-6">
-            <Bot className="w-5 h-5 text-emerald-400 group-hover:rotate-6 transition-transform" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping opacity-75" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-slate-950" />
-          </div>
-
-          <div className="flex flex-col text-left">
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-sm tracking-tight text-white">
-                SaskCrew AI
-              </span>
-              <span className="bg-emerald-500/20 text-emerald-300 text-[10px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 font-medium">
-                0-API
-              </span>
-            </div>
-            <span className="text-[10px] text-slate-400">
-              Commercial Operations Guide
+          {/* Hover Pill Tooltip */}
+          <div className="pointer-events-none absolute right-16 top-1/2 -translate-y-1/2 flex items-center gap-2 whitespace-nowrap rounded-full bg-slate-950/95 px-3.5 py-2 text-xs text-white shadow-xl border border-slate-800 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200">
+            <span className="font-semibold tracking-tight">SaskCrew AI</span>
+            <span className="bg-emerald-500/20 text-emerald-300 text-[10px] font-mono px-1.5 py-0.5 rounded-full border border-emerald-500/30">
+              0-API
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-0.5 bg-slate-800/90 border border-slate-700 text-slate-300 text-[10px] font-mono px-1.5 py-0.5 rounded">
+              Ctrl /
             </span>
           </div>
 
-          {/* Shortcut hint badge */}
-          <div className="ml-1 hidden sm:flex items-center gap-1 bg-slate-800/80 border border-slate-700/80 text-slate-300 text-[10px] font-mono px-1.5 py-0.5 rounded">
-            <span>Ctrl</span>
-            <span>/</span>
+          {/* Animated Glowing Beacon */}
+          <div className="relative flex items-center justify-center w-6 h-6">
+            <Bot className="w-6 h-6 text-emerald-400 group-hover:rotate-6 transition-transform" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping opacity-75" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-slate-950" />
           </div>
         </button>
       </div>
