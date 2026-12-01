@@ -97,12 +97,12 @@ export default function AdminNav({ user }: AdminNavProps) {
             <Link href="/admin/dashboard" className="flex items-center gap-2.5 group">
               <img
                 src="/icon.svg"
-                alt="TradeBridge Logo"
+                alt="SaskCrew Logo"
                 className="w-9 h-9 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
               />
               <div className="flex flex-col">
                 <span className="font-extrabold text-white text-sm sm:text-base leading-tight tracking-tight">
-                  TradeBridge
+                  SaskCrew
                 </span>
                 <span className="text-[10px] font-bold tracking-widest uppercase text-emerald-400">
                   Contractor Hub

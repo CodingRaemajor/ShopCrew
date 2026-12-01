@@ -29,12 +29,12 @@ export default function PublicNav({ isDev = false }: PublicNavProps) {
           <Link href={isDev ? "/dev" : "/"} className="flex items-center gap-3 group">
             <img
               src="/icon.svg"
-              alt="TradeBridge Logo"
+              alt="SaskCrew Logo"
               className="w-9 h-9 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
             />
             <div className="flex flex-col">
               <span className="font-extrabold text-slate-900 text-lg leading-tight tracking-tight">
-                TradeBridge
+                SaskCrew
               </span>
               <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-700">
                 {isDev ? "Commercial (Dev Demo Active)" : "Commercial Marketplace"}

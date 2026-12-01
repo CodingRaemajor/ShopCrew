@@ -349,7 +349,7 @@ export default function AdminJobsPage() {
                     {job.escrowStatus === "HELD" && (
                       <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold">
                         <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                        <span>${(job.escrowAmount || acceptedQuote?.totalAmount || 0).toFixed(2)} Secured in TradeBridge Escrow (releases upon customer sign-off)</span>
+                        <span>${(job.escrowAmount || acceptedQuote?.totalAmount || 0).toFixed(2)} Secured in SaskCrew Escrow (releases upon customer sign-off)</span>
                       </div>
                     )}
                     {job.escrowStatus === "RELEASED" && (

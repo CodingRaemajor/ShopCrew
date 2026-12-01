@@ -61,7 +61,7 @@ export default async function HomePage() {
         "@type": "WebSite",
         "@id": "https://shopcrew-tradebridge.vercel.app/#website",
         url: "https://shopcrew-tradebridge.vercel.app",
-        name: "TradeBridge Commercial",
+        name: "SaskCrew Commercial",
         description:
           "B2B Commercial Services Marketplace connecting retail store owners with verified local trade contractors.",
         inLanguage: "en-US",
@@ -69,7 +69,7 @@ export default async function HomePage() {
       {
         "@type": "SoftwareApplication",
         "@id": "https://shopcrew-tradebridge.vercel.app/#software",
-        name: "TradeBridge Commercial Platform",
+        name: "SaskCrew Commercial Platform",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web browser",
         offers: {
@@ -89,7 +89,7 @@ export default async function HomePage() {
       {
         "@type": "Organization",
         "@id": "https://shopcrew-tradebridge.vercel.app/#organization",
-        name: "TradeBridge Commercial",
+        name: "SaskCrew Commercial",
         url: "https://shopcrew-tradebridge.vercel.app",
         knowsAbout: [
           "Commercial HVAC Repair",
@@ -202,7 +202,7 @@ export default async function HomePage() {
                   <div className="w-3 h-3 rounded-full bg-amber-500/80" />
                   <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
                   <span className="ml-2 font-mono text-xs text-slate-400 font-semibold">
-                    TradeBridge Command • WO-1042 Live Dispatch
+                    SaskCrew Command • WO-1042 Live Dispatch
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
@@ -341,7 +341,7 @@ export default async function HomePage() {
                 </div>
                 <div className="text-emerald-400 font-sans font-medium flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>TradeBridge Verified Commercial Protocol</span>
+                  <span>SaskCrew Verified Commercial Protocol</span>
                 </div>
               </div>
             </div>
@@ -420,7 +420,7 @@ export default async function HomePage() {
               How Store Owners & Commercial Services Connect
             </h2>
             <p className="mt-4 text-slate-600 text-base leading-relaxed">
-              From the second equipment trips to the final digital invoice sign-off, TradeBridge
+              From the second equipment trips to the final digital invoice sign-off, SaskCrew
               manages every milestone with complete transparency.
             </p>
           </div>
@@ -507,10 +507,10 @@ export default async function HomePage() {
                 <span>Commercial Quality Protection</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                TradeBridge Peace of Mind & Quality Assurance
+                SaskCrew Peace of Mind & Quality Assurance
               </h3>
               <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-                Every commercial job awarded through TradeBridge is backed by verified contractor workmanship warranties
+                Every commercial job awarded through SaskCrew is backed by verified contractor workmanship warranties
                 and escrow milestone protection. Payments are secured and only released to the contractor once the store
                 manager conducts before-and-after photo inspection and digital sign-off.
               </p>
@@ -820,12 +820,12 @@ export default async function HomePage() {
           <div className="flex items-center gap-3">
             <img
               src="/icon.svg"
-              alt="TradeBridge Logo"
+              alt="SaskCrew Logo"
               className="w-9 h-9 rounded-xl shadow-xs"
             />
             <div>
               <span className="font-extrabold text-white tracking-tight text-base">
-                TradeBridge Commercial
+                SaskCrew Commercial
               </span>
               <p className="text-xs text-slate-500">B2B Commercial Services & Facilities Marketplace</p>
             </div>
@@ -844,7 +844,7 @@ export default async function HomePage() {
           </div>
 
           <div className="text-xs text-slate-500">
-            © 2026 TradeBridge Commercial Inc. All commercial rights reserved.
+            © 2026 SaskCrew Commercial Inc. All commercial rights reserved.
           </div>
         </div>
       </footer>

@@ -124,7 +124,7 @@ export async function PATCH(
             authorId: session.userId,
             authorName: session.name || "Customer",
             authorRole: session.role || "CUSTOMER",
-            content: "✅ WORK INSPECTED & SIGNED OFF: Digital customer inspection approved. TradeBridge Escrow funds have been officially released to the contractor!",
+            content: "✅ WORK INSPECTED & SIGNED OFF: Digital customer inspection approved. SaskCrew Escrow funds have been officially released to the contractor!",
           },
         });
       } catch (commentErr) {

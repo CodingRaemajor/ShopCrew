@@ -95,12 +95,12 @@ export default function CustomerNav({ user }: CustomerNavProps) {
             <Link href="/customer/dashboard" className="flex items-center gap-2.5 group">
               <img
                 src="/icon.svg"
-                alt="TradeBridge Logo"
+                alt="SaskCrew Logo"
                 className="w-9 h-9 rounded-xl shadow-xs group-hover:scale-105 transition-transform"
               />
               <div className="flex flex-col">
                 <span className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">
-                  TradeBridge
+                  SaskCrew
                 </span>
                 <span className="text-[10px] font-bold tracking-widest uppercase text-emerald-700">
                   Customer Portal

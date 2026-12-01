@@ -105,7 +105,7 @@ export default function InvoiceDetailPage() {
               <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center text-white">
                 <Building2 className="w-4 h-4" />
               </div>
-              <span className="font-bold text-slate-900 text-lg">TradeBridge Commercial</span>
+              <span className="font-bold text-slate-900 text-lg">SaskCrew Commercial</span>
             </div>
             <p className="text-xs text-slate-500">Commercial Services Billing Gateway</p>
           </div>
@@ -259,7 +259,7 @@ export default function InvoiceDetailPage() {
 
         {/* Footer Notes */}
         <div className="mt-12 pt-6 border-t border-slate-200 text-[11px] text-slate-400 text-center">
-          TradeBridge Commercial Marketplace Services • Electronic Record • Retain for Corporate Tax & Accounting Audits
+          SaskCrew Commercial Marketplace Services • Electronic Record • Retain for Corporate Tax & Accounting Audits
         </div>
       </div>
     </div>

@@ -210,11 +210,11 @@ function RegisterForm() {
         <Link href="/" className="flex items-center justify-center gap-2.5 mb-4 group">
           <img
             src="/icon.svg"
-            alt="TradeBridge Logo"
+            alt="SaskCrew Logo"
             className="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition-transform"
           />
           <span className="font-extrabold text-2xl text-slate-900 tracking-tight">
-            TradeBridge Commercial
+            SaskCrew Commercial
           </span>
         </Link>
         <h2 className="text-center text-2xl font-bold tracking-tight text-slate-900">

@@ -70,7 +70,7 @@ export class LocalAssistantEngine implements AssistantProvider {
         );
       } else {
         // Customer General / Dashboard
-        greetingText = `Hi ${displayName}${storeRef}! Welcome to **TradeBridge Commercial**. How can I help optimize your retail facility operations today?`;
+        greetingText = `Hi ${displayName}${storeRef}! Welcome to **SaskCrew Commercial**. How can I help optimize your retail facility operations today?`;
         followUps.push(
           { id: "walkthrough_start", label: "How to Post a Work Order" },
           { id: "cust_facilities_overview", label: "Facility Equipment Tracking" },
@@ -128,7 +128,7 @@ export class LocalAssistantEngine implements AssistantProvider {
     } else {
       // GUEST
       greetingText =
-        "👋 Welcome to **TradeBridge Commercial**! We connect retail stores and small businesses with verified local commercial contractors (Plumbing, HVAC, Electrical, and more). Are you a store owner or a service contractor?";
+        "👋 Welcome to **SaskCrew Commercial**! We connect retail stores and small businesses with verified local commercial contractors (Plumbing, HVAC, Electrical, and more). Are you a store owner or a service contractor?";
       followUps.push(
         { id: "walkthrough_start", label: "Store Owners: How It Works" },
         { id: "cust_facilities_overview", label: "Facilities & Asset Tracking" },

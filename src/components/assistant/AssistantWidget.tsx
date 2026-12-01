@@ -296,7 +296,7 @@ export default function AssistantWidget() {
         <button
           onClick={() => setIsOpen(true)}
           className="group relative flex items-center gap-3 bg-slate-950 hover:bg-slate-900 text-white pl-4 pr-3.5 py-3 rounded-full shadow-[0_12px_32px_rgba(15,23,42,0.35)] border border-slate-800/90 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer ring-1 ring-white/10"
-          aria-label="Open TradeBridge Assistant"
+          aria-label="Open SaskCrew Assistant"
         >
           {/* Animated Glowing Beacon */}
           <div className="relative flex items-center justify-center w-6 h-6">
@@ -308,7 +308,7 @@ export default function AssistantWidget() {
           <div className="flex flex-col text-left">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-sm tracking-tight text-white">
-                TradeBridge AI
+                SaskCrew AI
               </span>
               <span className="bg-emerald-500/20 text-emerald-300 text-[10px] font-mono px-2 py-0.5 rounded-full border border-emerald-500/30 font-medium">
                 0-API
@@ -356,7 +356,7 @@ export default function AssistantWidget() {
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="font-bold text-sm text-white tracking-tight truncate">
-                    TradeBridge Assistant
+                    SaskCrew Assistant
                   </h3>
                   <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-mono font-medium border border-emerald-500/30">
                     Local 0-API
@@ -500,7 +500,7 @@ export default function AssistantWidget() {
                     <Bot className="w-2.5 h-2.5" />
                   </div>
                   <span className="text-[11px] font-semibold text-slate-500">
-                    TradeBridge AI
+                    SaskCrew AI
                   </span>
                   {msg.categoryLabel && (
                     <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium border border-slate-200/60">
@@ -708,7 +708,7 @@ export default function AssistantWidget() {
           {/* Footer Subtitle */}
           <div className="flex items-center justify-between text-[10px] text-slate-400 mt-2 px-1">
             <span>Press Enter ↵ to send • Shift+Enter for new line</span>
-            <span className="hidden sm:inline">TradeBridge AI • 100% Private</span>
+            <span className="hidden sm:inline">SaskCrew AI • 100% Private</span>
           </div>
         </div>
       </div>
