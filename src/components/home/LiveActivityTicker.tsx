@@ -18,7 +18,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
     type: "DISPATCH",
     title: "Commercial Plumber Dispatched",
     detail: "4,000 PSI hydro-jet truck on-site for main sewer backup",
-    location: "Downtown Flagship • Store #104",
+    location: "Downtown Regina • Cornwall St",
     timeAgo: "6 mins ago",
   },
   {
@@ -26,7 +26,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
     type: "ACCEPTED",
     title: "Quote Accepted ($580.00)",
     detail: "Emergency walk-in cooler compressor capacitor replacement",
-    location: "Metro Retail West Town",
+    location: "Harbour Landing • Regina, SK",
     timeAgo: "14 mins ago",
   },
   {
@@ -34,7 +34,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
     type: "VERIFIED",
     title: "Master Contractor Trust Badge Issued",
     detail: "Apex Mechanical verified with $2M Travelers COI & State License",
-    location: "Midwest Region",
+    location: "Warehouse District • Regina, SK",
     timeAgo: "22 mins ago",
   },
   {
@@ -42,7 +42,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
     type: "AGREEMENT",
     title: "Annual Preventive Maintenance Activated",
     detail: "Quarterly HVAC filter & coil wash agreement signed for 3 stores",
-    location: "Urban Retail Centers",
+    location: "Victoria Ave East • Regina, SK",
     timeAgo: "39 mins ago",
   },
   {
@@ -50,7 +50,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
     type: "DISPATCH",
     title: "Master Electrician Dispatched",
     detail: "Thermal imaging inspection for 480V commercial distribution panel",
-    location: "Midtown Express Mart",
+    location: "Rochdale Blvd • North Regina",
     timeAgo: "51 mins ago",
   },
 ];
