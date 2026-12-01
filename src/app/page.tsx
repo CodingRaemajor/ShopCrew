@@ -75,7 +75,7 @@ export default async function HomePage() {
         offers: {
           "@type": "Offer",
           price: "0",
-          priceCurrency: "USD",
+          priceCurrency: "CAD",
         },
         featureList: [
           "Commercial Work Order Dispatch",
@@ -737,9 +737,9 @@ export default async function HomePage() {
                   </div>
 
                   <div className="mt-6 pt-3.5 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 font-medium">Avg Commercial Rate:</span>
+                    <span className="text-slate-500 font-medium">Avg Regina Rate:</span>
                     <span className="font-mono font-bold text-slate-900">
-                      ${details.avgHourlyRate}/hr
+                      ${details.avgHourlyRate} CAD/hr
                     </span>
                   </div>
                 </div>

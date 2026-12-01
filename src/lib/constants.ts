@@ -23,25 +23,25 @@ export const TRADE_DETAILS: Record<
   Plumbing: {
     description: "Grease traps, commercial backflow prevention, high-pressure jetting, main drain clogs & restrooms.",
     commonIssues: ["Restroom backflow", "Grease interceptor backup", "Water heater failure", "RPZ valve compliance"],
-    avgHourlyRate: 135,
+    avgHourlyRate: 115,
     icon: "Wrench",
   },
   "HVAC & Refrigeration": {
     description: "Walk-in freezers/coolers, rooftop package units (RTUs), chillers, make-up air & ventilation.",
     commonIssues: ["Walk-in temperature spike", "RTU compressor failure", "Thermostat lockouts", "Kitchen hood ventilation"],
-    avgHourlyRate: 145,
+    avgHourlyRate: 125,
     icon: "Snowflake",
   },
   Electrical: {
     description: "Commercial panels, 3-phase circuits, breaker replacements, transformer buzzing, and wiring code fixes.",
     commonIssues: ["Breaker trips & buzzing", "Power outage to registers/POS", "Aisle track lighting", "Emergency exit battery packs"],
-    avgHourlyRate: 140,
+    avgHourlyRate: 115,
     icon: "Zap",
   },
   "Commercial Cleaning": {
     description: "Commercial floor stripping/waxing, post-construction deep clean, NFPA 96 grease hood degreasing.",
     commonIssues: ["NFPA grease exhaust degreasing", "Store tile auto-scrubbing", "Restroom sanitation audit", "Glass & storefront cleaning"],
-    avgHourlyRate: 85,
+    avgHourlyRate: 55,
     icon: "Sparkles",
   },
   "Pest Control": {
@@ -59,13 +59,13 @@ export const TRADE_DETAILS: Record<
   "Locks & Security": {
     description: "Emergency crash bars, magnetic access locks, storefront mortise cylinders, keypads & safes.",
     commonIssues: ["Panic bar latch failure", "Master key re-pinning", "Keypad access reader outage", "Safes & cash drawers"],
-    avgHourlyRate: 125,
+    avgHourlyRate: 120,
     icon: "Lock",
   },
   "Signage & Commercial Lighting": {
     description: "Roadside pylon LED signage, neon letter power supplies, parking lot pole fixtures & boom truck work.",
     commonIssues: ["LED driver burnout", "Exterior channel letters dark", "Parking lot pole lights", "Time-clock lighting controller"],
-    avgHourlyRate: 130,
+    avgHourlyRate: 155,
     icon: "Lightbulb",
   },
 };

@@ -53,7 +53,7 @@ const TRADE_CONFIGS: TradeConfig[] = [
         partsMax: 320,
         eta: "30 - 45 Minutes (Emergency Tech)",
         urgency: "EMERGENCY",
-        recommendedLicense: "EPA Section 608 Universal / Master Mechanical",
+        recommendedLicense: "Red Seal Refrigeration / SK Halocarbon Cert",
         scopeHighlights: [
           "Refrigerant leak pinpoint electronic sniff test",
           "Compressor dual run capacitor & contactor replacement",
@@ -111,7 +111,7 @@ const TRADE_CONFIGS: TradeConfig[] = [
         partsMax: 250,
         eta: "30 - 45 Minutes (Jetter Truck Dispatched)",
         urgency: "EMERGENCY",
-        recommendedLicense: "Master Plumber (State Licensed & Bonded)",
+        recommendedLicense: "Red Seal Journeyperson Plumber (SK Licensed)",
         scopeHighlights: [
           "4,000 PSI high-pressure hydro-jet root removal",
           "360° optical sewer video camera inspection",
@@ -121,7 +121,7 @@ const TRADE_CONFIGS: TradeConfig[] = [
       {
         id: "grease-trap",
         label: "Grease Interceptor Overflow / Odor Health Warning",
-        description: "500–1,000 gal exterior interceptor full; kitchen three-compartment sink backing up.",
+        description: "2,000–4,000 L exterior interceptor full; kitchen three-compartment sink backing up.",
         laborMin: 420,
         laborMax: 620,
         partsMin: 180,
@@ -138,14 +138,14 @@ const TRADE_CONFIGS: TradeConfig[] = [
       {
         id: "backflow-preventer",
         label: "Annual Backflow Preventer Test & City Recertification",
-        description: "Annual municipal cross-connection inspection required by municipal water department.",
-        laborMin: 250,
-        laborMax: 380,
-        partsMin: 80,
-        partsMax: 150,
+        description: "Annual backflow test required by City of Regina Water & Sewer compliance.",
+        laborMin: 220,
+        laborMax: 340,
+        partsMin: 60,
+        partsMax: 130,
         eta: "Next-Day Scheduled",
         urgency: "STANDARD",
-        recommendedLicense: "Cross-Connection Control Device Inspector (CCCDI)",
+        recommendedLicense: "SaskWater / City of Regina Certified Backflow Tester",
         scopeHighlights: [
           "Digital differential pressure gauge verification",
           "Internal check valve disc replacement if required",
@@ -169,7 +169,7 @@ const TRADE_CONFIGS: TradeConfig[] = [
         partsMax: 320,
         eta: "35 - 50 Minutes (Emergency Electrician)",
         urgency: "EMERGENCY",
-        recommendedLicense: "Licensed Master Electrician",
+        recommendedLicense: "Red Seal Electrician (TSASK Licensed)",
         scopeHighlights: [
           "FLIR thermal imaging infrared hotspot scan",
           "Tandem commercial circuit breaker replacement",
@@ -186,7 +186,7 @@ const TRADE_CONFIGS: TradeConfig[] = [
         partsMax: 210,
         eta: "Within 3 Hours",
         urgency: "URGENT",
-        recommendedLicense: "Commercial Electrical Contractor",
+        recommendedLicense: "TSASK Licensed Commercial Electrical Contractor",
         scopeHighlights: [
           "Bucket truck pole fixture circuit test",
           "Digital astronomical timeclock / photocell repair",
@@ -259,10 +259,10 @@ export default function CostEstimator() {
             <span>Instant Commercial Cost & ETA Calculator</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            Fair-Market Benchmark for Store Operations
+            Regina & Southern SK Fair-Market Benchmark (CAD)
           </h3>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Calculate typical commercial labor rates, parts estimates, and guaranteed technician arrival SLA.
+            Calculate typical Regina commercial labor rates (CAD), parts estimates, and guaranteed technician arrival SLA.
           </p>
         </div>
 
@@ -338,7 +338,7 @@ export default function CostEstimator() {
                 </div>
 
                 <div className="shrink-0 text-right font-mono">
-                  <span className="text-xs text-slate-400 block">Est. Range</span>
+                  <span className="text-xs text-slate-400 block">Est. Range (CAD)</span>
                   <span className="text-sm font-bold text-emerald-400">
                     ${issue.laborMin + issue.partsMin} - ${issue.laborMax + issue.partsMax}
                   </span>
@@ -354,13 +354,13 @@ export default function CostEstimator() {
         {/* Left: Total Estimated Price Callout */}
         <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-slate-800 pb-5 lg:pb-0 lg:pr-6">
           <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
-            Commercial Fair-Market Benchmark
+            Regina Commercial Benchmark (CAD)
           </span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-3xl sm:text-4xl font-black text-white">
               ${totalMin} - ${totalMax}
             </span>
-            <span className="text-xs text-slate-400 font-semibold">(Avg: ${avgEstimate})</span>
+            <span className="text-xs text-slate-400 font-semibold">CAD (Avg: ${avgEstimate})</span>
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-400 bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/80">

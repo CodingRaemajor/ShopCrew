@@ -538,9 +538,9 @@ export default function DevSoftwarePage() {
                   </div>
 
                   <div className="mt-6 pt-3.5 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 font-medium">Avg Commercial Rate:</span>
+                    <span className="text-slate-500 font-medium">Avg Regina Rate:</span>
                     <span className="font-mono font-bold text-slate-900">
-                      ${details.avgHourlyRate}/hr
+                      ${details.avgHourlyRate} CAD/hr
                     </span>
                   </div>
                 </div>
