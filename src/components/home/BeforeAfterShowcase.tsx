@@ -42,42 +42,42 @@ const CASE_STUDIES: CaseStudy[] = [
     id: "refrigeration",
     trade: "HVAC & Commercial Refrigeration",
     title: "Walk-In Blast Cooler Compressor Short-Cycling & Perishable Protection",
-    facility: "Metro Retail Group • Downtown Flagship Store",
+    facility: "Metro Retail Group • Downtown Regina Flagship",
     contractor: "Apex Commercial Mechanical & Trades",
-    contractorBadge: "Verified Master Mechanical (IL-HVAC-99482)",
+    contractorBadge: "Red Seal Mechanical (SK-HVAC-99482)",
     turnaroundTime: "42 Minutes From Dispatch To On-Site",
     lossPrevented: "$12,400 In Perishable Cold Storage Inventory",
     before: {
       state: "Thermal Overload & Frozen Evaporator Coils",
       description:
-        "Condenser fan motor seized from lint blockage. Box temperature rose from -5°F to 39°F with inventory at risk of spoilage.",
-      codeRisk: "Critical FDA & City Health Dept Cold-Holding Temperature Violation",
-      temperatureOrPressure: "Box Temp: 39.4°F (Rising)",
+        "Condenser fan motor seized from lint blockage. Box temperature rose from -20°C to +4°C with inventory at risk of spoilage.",
+      codeRisk: "Critical Saskatchewan Health Authority (SHA) Cold-Holding Violation",
+      temperatureOrPressure: "Box Temp: +4.1°C (Rising)",
     },
     after: {
       state: "Hydro-Chemical Coil Flush & Dual Capacitor Upgrade",
       description:
         "Tech Carlos Mendes cleared obstructed airflow, replaced burnt contactor & dual run capacitor, and reset thermal safety cutout.",
-      codeCompliance: "Certified Compliant at -4.2°F with Digital Logbook Tag",
-      temperatureOrPressure: "Box Temp: -4.2°F (Stabilized)",
+      codeCompliance: "Certified Compliant at -20.1°C with Digital Logbook Tag",
+      temperatureOrPressure: "Box Temp: -20.1°C (Stabilized)",
     },
     keyQuote:
-      "Apex arrived in 35 minutes on a Friday evening. Their digital quote was $580.00 with zero hidden emergency markups. Saved our entire dairy inventory.",
+      "Apex arrived in 35 minutes on a Friday evening. Their digital quote was $580 CAD with zero hidden emergency markups. Saved our entire dairy inventory.",
   },
   {
     id: "plumbing",
     trade: "Commercial Plumbing & Jetting",
     title: "Retail Strip Mall Main Sewer Line Hydro-Jet & Optical Camera Certification",
-    facility: "West End Shopping Center • 8 Retail Tenants",
+    facility: "Harbour Landing Retail Centre • 8 Retail Tenants",
     contractor: "Apex Commercial Mechanical & Trades",
-    contractorBadge: "Master Plumber Bonded (IL-PLUMB-33821)",
+    contractorBadge: "Red Seal Plumber Bonded (SK-PLUMB-33821)",
     turnaroundTime: "55 Minutes Emergency Dispatch",
     lossPrevented: "Prevented Mall Forced Health Closure & Tenant Escrow Penalties",
     before: {
       state: "Grease & Tree Root Intrusion in 4-Inch Lateral",
       description:
         "Main sewer line backed up 45 feet down the lateral. Waste water backing into common tenant restrooms.",
-      codeRisk: "Immediate City Sanitation Closure & Environmental Protection Agency Warning",
+      codeRisk: "Immediate City of Regina Sanitation & Health Compliance Warning",
       temperatureOrPressure: "Line Blockage: 95% Occluded",
     },
     after: {
@@ -88,30 +88,30 @@ const CASE_STUDIES: CaseStudy[] = [
       temperatureOrPressure: "Line Blockage: 0% (Fully Cleared)",
     },
     keyQuote:
-      "Other plumbers gave us vague verbal estimates of $2,000+. SaskCrew gave us an itemized $650 quote with a live jetter truck on-site in under an hour.",
+      "Other plumbers gave us vague verbal estimates of $2,000+. SaskCrew gave us an itemized $650 CAD quote with a live jetter truck on-site in under an hour.",
   },
   {
     id: "electrical",
     trade: "Commercial Electrical Distribution",
     title: "480V 3-Phase Main Distribution Subpanel Code Rectification",
-    facility: "Midtown Express Mart • Convenience & Fuel",
+    facility: "Rochdale Express Mart • Convenience & Fuel",
     contractor: "Apex Commercial Mechanical & Trades",
-    contractorBadge: "Licensed Master Electrician",
+    contractorBadge: "TSASK Licensed Master Electrician",
     turnaroundTime: "Scheduled Pre-Opening Dispatch (7:00 AM)",
     lossPrevented: "Eliminated Fire Life-Safety Hazard & Avoided POS Downtime",
     before: {
-      state: "Tandem Commercial Breakers Overheating at 154°F",
+      state: "Tandem Commercial Breakers Overheating at 68°C",
       description:
         "Loose busbar connection caused electrical arcing and buzzing in stockroom panel. Breakers 14, 16, and 18 hot to the touch.",
-      codeRisk: "National Electrical Code (NEC Article 408) Arc-Flash Hazard",
-      temperatureOrPressure: "Terminal Temp: 154.2°F (Critical)",
+      codeRisk: "Canadian Electrical Code (CEC) & TSASK Arc-Flash Hazard",
+      temperatureOrPressure: "Terminal Temp: 68.0°C (Critical)",
     },
     after: {
       state: "Re-Torqued Busbars & Installed Square-D Tandem Breakers",
       description:
         "Scanned panel with FLIR infrared thermal imager, replaced degraded breakers, and balanced 3-phase circuits across phases A, B, and C.",
-      codeCompliance: "Passes NFPA 70E Standard for Electrical Safety in the Workplace",
-      temperatureOrPressure: "Terminal Temp: 76.8°F (Ambient)",
+      codeCompliance: "Passes CSA Z462 Standard for Electrical Safety in the Workplace",
+      temperatureOrPressure: "Terminal Temp: 24.8°C (Ambient)",
     },
     keyQuote:
       "Tech Derek had all replacement Square-D breakers on his truck. Done by 8:30 AM before customer foot traffic began. Outstanding professionalism.",

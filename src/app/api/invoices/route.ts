@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     }
 
     const data = await request.json();
-    const { jobId, laborTotal, partsTotal, taxRate = 0.08, lineItems } = data;
+    const { jobId, laborTotal, partsTotal, taxRate = 0.11, lineItems } = data;
 
     if (!jobId || laborTotal === undefined || partsTotal === undefined) {
       return NextResponse.json(

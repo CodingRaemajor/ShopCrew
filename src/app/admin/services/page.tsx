@@ -24,11 +24,11 @@ import {
 import { TRADE_CATEGORIES } from "@/lib/constants";
 
 const DOCUMENT_TYPES = [
-  "State Trade License Certificate (e.g. Master Plumber, HVAC, Electrical)",
-  "Certificate of Insurance (COI - Commercial General Liability $1M+)",
-  "Master Contractor Certificate / Journeyman Card",
-  "Municipal / County Business Contractor License",
-  "EPA Section 608 Universal Certification",
+  "Saskatchewan Trade License (TSASK / Red Seal Plumbing, HVAC, Electrical)",
+  "Certificate of Insurance (COI - Commercial General Liability $2M+)",
+  "WCB Saskatchewan Clearance Certificate",
+  "City of Regina Commercial Contractor / Business License",
+  "SK Halocarbon / Ozone Depleting Substances Certification",
 ];
 
 export default function AdminServicesPage() {

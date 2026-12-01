@@ -120,7 +120,7 @@ export default function AdminJobsPage() {
           jobId: invoiceJob.id,
           laborTotal: parseFloat(laborTotal) || 0,
           partsTotal: parseFloat(partsTotal) || 0,
-          taxRate: 0.08,
+          taxRate: 0.11,
           lineItems: [
             {
               description: lineItemDesc,
@@ -258,7 +258,7 @@ export default function AdminJobsPage() {
   };
 
   const invoiceSubtotal = (parseFloat(laborTotal) || 0) + (parseFloat(partsTotal) || 0);
-  const invoiceTax = Math.round(invoiceSubtotal * 0.08 * 100) / 100;
+  const invoiceTax = Math.round(invoiceSubtotal * 0.11 * 100) / 100;
   const invoiceTotal = invoiceSubtotal + invoiceTax;
 
   return (
@@ -590,7 +590,7 @@ export default function AdminJobsPage() {
                     <span className="font-semibold text-white">${invoiceSubtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Estimated Tax (8%):</span>
+                    <span>GST (5%) + SK PST (6%) (11%):</span>
                     <span className="font-semibold text-white">${invoiceTax.toFixed(2)}</span>
                   </div>
                   <div className="pt-2 border-t border-slate-800 flex justify-between text-sm font-bold text-white">

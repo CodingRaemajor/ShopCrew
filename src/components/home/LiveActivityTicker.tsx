@@ -12,7 +12,7 @@ interface ActivityItem {
   timeAgo: string;
 }
 
-const LIVE_ACTIVITIES: ActivityItem[] = [
+const DEFAULT_ACTIVITIES: ActivityItem[] = [
   {
     id: "1",
     type: "DISPATCH",
@@ -24,7 +24,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
   {
     id: "2",
     type: "ACCEPTED",
-    title: "Quote Accepted ($580.00)",
+    title: "Quote Accepted ($580.00 CAD)",
     detail: "Emergency walk-in cooler compressor capacitor replacement",
     location: "Harbour Landing • Regina, SK",
     timeAgo: "14 mins ago",
@@ -33,7 +33,7 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
     id: "3",
     type: "VERIFIED",
     title: "Master Contractor Trust Badge Issued",
-    detail: "Apex Mechanical verified with $2M Travelers COI & State License",
+    detail: "Apex Mechanical verified with $2M COI & SK Trade License",
     location: "Warehouse District • Regina, SK",
     timeAgo: "22 mins ago",
   },
@@ -56,16 +56,35 @@ const LIVE_ACTIVITIES: ActivityItem[] = [
 ];
 
 export default function LiveActivityTicker() {
+  const [activities, setActivities] = useState<ActivityItem[]>(DEFAULT_ACTIVITIES);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % LIVE_ACTIVITIES.length);
-    }, 4500);
-    return () => clearInterval(timer);
+    let active = true;
+    fetch("/api/stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.recentActivities?.length > 0) {
+          // Merge live DB activities with curated Regina defaults so ticker stays rich
+          setActivities([...data.recentActivities, ...DEFAULT_ACTIVITIES].slice(0, 8));
+        }
+      })
+      .catch(() => {
+        // Keep curated Regina defaults on network/DB fallback
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const active = LIVE_ACTIVITIES[currentIndex];
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % activities.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [activities.length]);
+
+  const active = activities[currentIndex] || DEFAULT_ACTIVITIES[0];
 
   const getBadgeIcon = (type: ActivityItem["type"]) => {
     switch (type) {

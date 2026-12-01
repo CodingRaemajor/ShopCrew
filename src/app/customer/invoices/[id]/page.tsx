@@ -242,7 +242,7 @@ export default function InvoiceDetailPage() {
               </span>
             </div>
             <div className="flex justify-between text-slate-600">
-              <span>State & Municipal Tax ({(invoice.taxRate * 100).toFixed(1)}%):</span>
+              <span>GST + SK PST ({(invoice.taxRate * 100).toFixed(1)}%):</span>
               <span className="font-semibold text-slate-900">
                 ${invoice.taxAmount.toFixed(2)}
               </span>

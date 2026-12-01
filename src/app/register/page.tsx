@@ -23,11 +23,11 @@ import {
 import { TRADE_CATEGORIES, STORE_TYPES } from "@/lib/constants";
 
 const DOCUMENT_TYPES = [
-  "State Trade License Certificate (e.g. Master Plumber, HVAC, Electrical)",
-  "Certificate of Insurance (COI - Commercial General Liability $1M+)",
-  "Master Contractor Certificate / Journeyman Card",
-  "Municipal / County Business Contractor License",
-  "EPA Section 608 Universal Certification",
+  "Saskatchewan Trade License (TSASK / Red Seal Plumbing, HVAC, Electrical)",
+  "Certificate of Insurance (COI - Commercial General Liability $2M+)",
+  "WCB Saskatchewan Clearance Certificate",
+  "City of Regina Commercial Contractor / Business License",
+  "SK Halocarbon / Ozone Depleting Substances Certification",
 ];
 
 function RegisterForm() {
@@ -56,9 +56,9 @@ function RegisterForm() {
   const [storeType, setStoreType] = useState<string>(STORE_TYPES[0]);
   const [locationName, setLocationName] = useState("Flagship Store Location");
   const [address, setAddress] = useState("");
-  const [city, setCity] = useState("Metro City");
-  const [state, setState] = useState("IL");
-  const [zipCode, setZipCode] = useState("60601");
+  const [city, setCity] = useState("Regina");
+  const [state, setState] = useState("SK");
+  const [zipCode, setZipCode] = useState("S4P 3Y2");
 
   // Contractor specific
   const [licenseNumber, setLicenseNumber] = useState("");

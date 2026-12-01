@@ -34,46 +34,58 @@ import PublicNav from "@/components/navigation/PublicNav";
 import CostEstimator from "@/components/home/CostEstimator";
 import BeforeAfterShowcase from "@/components/home/BeforeAfterShowcase";
 import LiveActivityTicker from "@/components/home/LiveActivityTicker";
+import DevOpsConsole from "@/components/dev/DevOpsConsole";
 import { TRADE_CATEGORIES, TRADE_DETAILS } from "@/lib/constants";
-
-const REQUIRED_PASSCODE = "4239";
 
 export default function DevSoftwarePage() {
   const [passcode, setPasscode] = useState("");
   const [isUnlocked, setIsUnlocked] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [showOpsConsole, setShowOpsConsole] = useState(true);
   const [error, setError] = useState("");
   const [loadingRole, setLoadingRole] = useState<"customer" | "admin" | null>(null);
 
-  // Check persistent unlock in current session
+  // Check persistent server-side HttpOnly dev session on mount
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = sessionStorage.getItem("tradebridge_dev_auth");
-      if (stored === REQUIRED_PASSCODE) {
-        setIsUnlocked(true);
-      }
-    }
+    fetch("/api/dev/auth")
+      .then((res) => (res.ok ? res.json() : { unlocked: false }))
+      .then((data) => {
+        setIsUnlocked(Boolean(data.unlocked));
+      })
+      .catch(() => {
+        setIsUnlocked(false);
+      })
+      .finally(() => {
+        setCheckingAuth(false);
+      });
   }, []);
 
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    if (passcode.trim() === REQUIRED_PASSCODE) {
-      setIsUnlocked(true);
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("tradebridge_dev_auth", REQUIRED_PASSCODE);
+    try {
+      const res = await fetch("/api/dev/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Invalid passcode. Please enter the correct authorization code.");
+        return;
       }
-    } else {
-      setError("Invalid passcode. Please enter the correct authorization code.");
+      setIsUnlocked(true);
+      setPasscode("");
+    } catch {
+      setError("Failed to verify developer passcode.");
     }
   };
 
-  const handleLock = () => {
+  const handleLock = async () => {
+    await fetch("/api/dev/auth", { method: "DELETE" }).catch(() => {});
     setIsUnlocked(false);
     setPasscode("");
-    if (typeof window !== "undefined") {
-      sessionStorage.removeItem("tradebridge_dev_auth");
-    }
   };
 
   const handle1ClickLogin = async (role: "customer" | "admin") => {
@@ -107,6 +119,16 @@ export default function DevSoftwarePage() {
       setLoadingRole(null);
     }
   };
+
+  // LOADING AUTH STATE
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center gap-2 text-xs font-mono">
+        <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
+        <span>Checking Developer Gateway session...</span>
+      </div>
+    );
+  }
 
   // PASSCODE LOCK SCREEN (PASSWORD IS KEPT SECRET / NOT DISPLAYED)
   if (!isUnlocked) {
@@ -228,6 +250,19 @@ export default function DevSoftwarePage() {
 
             <button
               type="button"
+              onClick={() => setShowOpsConsole((prev) => !prev)}
+              className={`px-3 py-1.5 rounded-lg font-bold text-xs border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                showOpsConsole
+                  ? "bg-emerald-950 text-emerald-300 border-emerald-700"
+                  : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"
+              }`}
+            >
+              <Sliders className="w-3.5 h-3.5" />
+              <span>{showOpsConsole ? "Hide Ops Console" : "Platform Ops Console"}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleLock}
               className="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 text-red-300 font-semibold text-xs border border-red-800/80 transition-colors flex items-center gap-1 cursor-pointer"
             >
@@ -237,6 +272,9 @@ export default function DevSoftwarePage() {
           </div>
         </div>
       </div>
+
+      {/* Collapsible Platform Ops & Database Console */}
+      {showOpsConsole && <DevOpsConsole />}
 
       {/* Navigation Header with Live Demo Dropdown Enabled */}
       <PublicNav isDev={true} />

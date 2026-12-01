@@ -331,7 +331,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["vetted", "insurance", "license", "liability", "commercial insurance", "safety", "trust badge"],
     synonyms: ["trust", "background check", "certification", "verified contractor", "coi"],
     answer:
-      "### Rigorous Verification & Trust Standards\n\nEvery contractor profile on SaskCrew displays verified credentials:\n\n* **State Trade Licenses:** Master Plumber, Master Electrician, EPA Section 608 Universal Refrigeration certifications verified with state boards.\n* **Commercial General Liability Insurance:** Minimum $1,000,000 to $2,000,000 active policies with Certificate of Insurance (COI) document verification.\n* **Technician Fleet Details:** Fleet vehicle counts, on-call dispatch capacity, and verified store reviews.\n\nBrowse provider credentials anytime in the **Commercial Directory** (`/customer/providers`).",
+      "### Rigorous Verification & Trust Standards\n\nEvery contractor profile on SaskCrew displays verified credentials:\n\n* **Saskatchewan Trade Licenses:** Red Seal Journeyperson Plumber, TSASK Licensed Electrician, and SK Halocarbon Refrigeration certifications.\n* **Commercial General Liability Insurance:** Minimum $1,000,000 to $2,000,000 active policies with Certificate of Insurance (COI) & WCB Saskatchewan verification.\n* **Technician Fleet Details:** Fleet vehicle counts, on-call dispatch capacity, and verified store reviews.\n\nBrowse provider credentials anytime in the **Commercial Directory** (`/customer/providers`).",
     followUpIds: ["cust_locations", "cust_how_to_post"],
     actionLink: {
       label: "Browse Verified Directory",
