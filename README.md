@@ -1,38 +1,36 @@
-# TradeBridge Commercial — B2B Facility Services Marketplace
+# SaskCrew Commercial — Regina & Saskatchewan B2B Facility Services Marketplace
 
-TradeBridge Commercial is a specialized B2B marketplace platform connecting retail store owners, grocery chains, restaurants, and commercial facilities (**Customers**) with licensed, local commercial trades and service providers (**Contractors**).
+**SaskCrew Commercial** (`ShopCrew`) is a B2B commercial facilities marketplace and dispatch platform built for **Regina and Saskatchewan**, connecting retail store owners, grocery stores, restaurants, and commercial facilities (**Customers**) with vetted local trade contractors (**Contractors**).
 
-The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store management, and automated Net-30 commercial invoicing.
+The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store and equipment asset tracking, **SaskCrew Escrow** sign-off protection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
 
 ---
 
 ## 🧭 How the Platform Works: Step-by-Step User Flows
 
-Here is an easy-to-follow, non-technical walkthrough of how both **Contractors** and **Customers** use TradeBridge:
-
-```
+```text
 +---------------------------------------------------------------------------------------------------------+
-|                                        TRADEBRIDGE WORKFLOW                                             |
+|                                         SASKCREW WORKFLOW                                               |
 +---------------------------------------------------------------------------------------------------------+
 |  CUSTOMER (Store Owner)                                            CONTRACTOR (Commercial Trades)       |
 |                                                                                                         |
-|  1. Register Store & Locations                                    1. Register & Verification Choice     |
-|     (Flagship store, westside branch, loading dock codes)            (Upload documents OR Small biz)    |
+|  1. Register Store, Branches & Equipment                           1. Register & Verification Choice    |
+|     (Regina locations, dock access codes, asset health)               (TSASK/Red Seal/COI OR Small biz) |
 |                          |                                                             |                |
-|  2. Post Commercial Work Order                                    2. Setup Trade Coverage & Radius      |
-|     (Trade category, urgency, issue photos, dock access)             (HVAC, Plumbing, 24/7 on-call)     |
+|  2. Post Commercial Work Order                                     2. Setup Trade Coverage & Radius     |
+|     (Trade category, urgency, issue photos, dock access)              (HVAC, Plumbing, 24/7 on-call)    |
 |                          |                                                             |                |
 |  3. Instant Broadcast to Radius ─────────────────────────────────> 3. Browse Open Leads Board           |
-|                                                                      (View issue details & photos)      |
+|                                                                       (View issue details & photos)     |
 |                                                                                        |                |
-|  4. Receive Side-by-Side Bids <─────────────────────────────────── 4. Submit Itemized Quote             |
-|     (Verified badge, labor, parts estimate, ETA)                     (Labor rate, parts estimate, ETA)  |
+|  4. Receive Side-by-Side Bids <─────────────────────────────────── 4. Submit Itemized Quote (CAD)       |
+|     (Verified badge, labor, parts estimate, ETA)                      (Labor, parts, ETA, warranty)     |
 |                          |                                                             |                |
-|  5. Accept Quote with 1-Click ───────────────────────────────────> 5. Dispatched to Store               |
-|     (Competing quotes declined automatically)                        (Coordinate via job messages)      |
+|  5. Accept Quote (1-Click + Escrow Hold) ────────────────────────> 5. Dispatched to Store               |
+|     (Competing quotes declined automatically)                         (Coordinate via job messages)     |
 |                          |                                                             |                |
-|  6. Technician Completes Work & Digital Sign-Off <──────────────── 6. Generate Commercial Tax Invoice   |
-|     (Net-30 tax invoice ready for Accounts Payable)                  (Propose optional Annual PM Plan)  |
+|  6. Digital Inspection Sign-Off & Escrow Release <──────────────── 6. Generate Net-30 SK Tax Invoice    |
+|     (GST + SK PST invoice ready for Accounts Payable)                 (Propose Annual PM Agreement)     |
 +---------------------------------------------------------------------------------------------------------+
 ```
 
@@ -41,98 +39,86 @@ Here is an easy-to-follow, non-technical walkthrough of how both **Contractors**
 ### 🛠️ 1. Contractor Flow (Commercial Service Business)
 
 #### Step 1: Sign Up & Choose Your Verification Path
-When registering as a Contractor, you have two clear options:
+When registering as a Contractor on `/register?role=admin`, you have two options:
 * **Option A: Upload Verification Documents (Earns "Verified Contractor" Badge)**
-  * Upload your state trade license certificate, Certificate of Insurance (COI - $1M+ liability), or master contractor credentials.
-  * You immediately receive a green **Verified Contractor** trust badge on your public profile and on every quote you submit to store owners.
+  * Upload your **Saskatchewan Trade License (TSASK / Red Seal)**, **Certificate of Insurance (COI — $2M+ CGL)**, **WCB Saskatchewan Clearance**, **City of Regina Business License**, or **SK Halocarbon Certification**.
+  * Earns the green **Verified Contractor** badge on your profile and every quote submitted to store owners.
 * **Option B: Small or Independent Contractor ("I don't have documents right now")**
-  * Perfect for independent trade pros or newer businesses who don't have formal certificates yet.
-  * You can still sign up and start bidding on jobs immediately! Your profile displays as an unverified/standard contractor.
-  * You can upload your credentials anytime later directly from your **Contractor Hub** to unlock the Verified badge.
+  * Allows independent trades and newer businesses to register and bid immediately as an unverified contractor, with the option to upload credentials anytime from the **Contractor Hub** (`/admin/services`).
 
-#### Step 2: Set Up Trade Specialties & Dispatch Radius
-* Select the commercial trades you specialize in (e.g., Plumbing, HVAC & Refrigeration, Electrical, Locks & Security, Roofing, Handyman).
-* Set your service radius (e.g., 35 miles from your home market) and toggle whether you provide **24/7 Emergency Dispatch (< 4h)**.
-* Add your technicians to your fleet roster so they can be assigned to dispatches.
+#### Step 2: Set Up Trade Specialties, Fleet & Dispatch Radius
+* Select commercial specialties across 8 Regina-benchmarked trades (`Plumbing`, `Electrical`, `HVAC & Refrigeration`, `Commercial Cleaning`, `Pest Control`, `Carpentry & Maintenance`, `Locks & Security`, `Signage & Commercial Lighting`).
+* Configure your service radius and toggle **24/7 Emergency Dispatch**.
+* Manage technicians on your fleet roster for work order assignment.
 
-#### Step 3: View Customer Demand & Leads
-* Open your **Leads Board** to see live work orders posted by retail stores and restaurants in your area.
-* View photos of malfunctioning equipment, problem descriptions, and loading dock access instructions before deciding to bid.
+#### Step 3: View Customer Demand & Open Leads
+* Track local commercial demand intelligence on `/admin/dashboard`.
+* Browse matched work orders on `/admin/leads` with issue descriptions, uploaded equipment photos, urgency levels, and store access notes.
 
-#### Step 4: Submit Transparent Quotes
-* Enter your estimated labor cost, parts & materials estimate, earliest arrival time (ETA), and warranty terms.
-* Zero bidding fees: you never pay for leads you don't win.
+#### Step 4: Submit Itemized Quotes (CAD)
+* Enter estimated labor, parts & materials, earliest technician ETA, and warranty coverage.
+* **Zero lead fees:** Bid without paying per-lead charges.
 
-#### Step 5: Get Dispatched & Complete the Job
-* When the customer accepts your quote, you are immediately awarded the job and scheduled.
-* Use the direct job messaging thread to coordinate with the store manager (alarm codes, freight elevator access, arrival time).
-* Once the work is done, update the job status to **COMPLETED**.
+#### Step 5: Dispatch, Complete & Release Escrow
+* Once accepted, the job transitions to `SCHEDULED` with **SaskCrew Escrow** protection active.
+* Coordinate gate/dock access in the job message thread, advance status (`SCHEDULED` → `IN_PROGRESS` → `COMPLETED`), and upload completion photos.
 
-#### Step 6: Invoicing & Year-Round Maintenance Contracts
-* Issue an itemized digital **Commercial Tax Invoice** with Net-30 payment terms for the customer's accounts payable.
-* Convert one-time repair emergencies into steady, predictable recurring revenue by proposing an **Annual Preventive Maintenance (PM) Agreement** (e.g., quarterly HVAC filter replacements or grease trap pumping).
+#### Step 6: Net-30 Invoicing & Recurring PM Agreements (ARR)
+* Generate an itemized digital **Commercial Tax Invoice** (auto-calculating **5% GST + 6% SK PST = 11%**) for the customer's Accounts Payable.
+* Propose **Preventive Maintenance (PM) Agreements** (`/admin/agreements`) on monthly, quarterly, semi-annual, or annual cadences to lock in recurring commercial revenue.
 
 ---
 
 ### 🏪 2. Customer Flow (Store & Facility Owners)
 
-#### Step 1: Set Up Your Store Organization
-* Sign up as a Customer and enter your company name (e.g., *Metro Retail Group*) and business type (Retail, Grocery, Restaurant, Hospitality, Medical, Office).
-* Add your physical store branches with on-site manager phone numbers, alarm codes, and delivery dock instructions.
+#### Step 1: Set Up Your Store Organization & Branches
+* Register your business on `/register?role=customer` (defaulting to Regina, SK) and manage multiple store branches on `/customer/settings` with local manager contacts, corporate approval thresholds, and dock/alarm access codes.
+* Track store mechanical assets (walk-in coolers, rooftop RTUs, grease interceptors, electrical panels) and health scores (`0–100`) on `/customer/facilities`.
 
 #### Step 2: Post a Commercial Work Order
-* Select the store location where the problem is located.
-* Pick the trade category and urgency level:
-  * 🚨 **Emergency (< 2 Hours):** For refrigeration failures risking perishable food, active flooding, or main power outages.
-  * ⚡ **Urgent (Same-Day):** For important equipment issues impacting store operations.
-  * 📅 **Standard Scheduled:** For routine maintenance or planned upgrades.
-* Add a description, equipment photos, and loading dock access notes. Local contractors in your radius are alerted immediately.
+* Launch `/customer/jobs/new` directly or from an equipment card:
+  * 🚨 **Emergency (`< 4h` / `< 2h` SLA):** Perishable refrigeration failure, active flooding, or power outages.
+  * ⚡ **Urgent (Same-Day):** Disruptive store equipment faults.
+  * 📅 **Standard Scheduled:** Routine maintenance or planned repairs.
 
-#### Step 3: Compare Contractor Quotes Side-by-Side
-* Review incoming bids in your work order details.
-* Instantly see each contractor's status:
-  * 🛡️ **Verified Contractor:** Has validated state trade licenses and commercial liability insurance on file.
-  * ℹ️ **Unverified Contractor:** Small or independent contractor without formal credentials.
-* Compare labor costs, parts estimates, technician arrival times, and customer reviews.
+#### Step 3: Compare Contractor Bids Side-by-Side
+* Review competing quotes in `/customer/jobs/[id]` with clear verification status (`VERIFIED` vs. `UNVERIFIED`), itemized labor/parts, arrival ETA, and warranty terms.
 
-#### Step 4: Award & Dispatch with One Click
-* Click **Accept Quote** on the contractor you choose.
-* The system automatically schedules the winning contractor, notifies their on-call technician, and declines competing bids with zero uncomfortable phone calls.
+#### Step 4: Award with 1-Click & Inspect Before Release
+* Accepting a quote atomically sets the job to `SCHEDULED` and marks competing quotes `DECLINED`.
+* Review completion photos and perform **Digital Sign-Off** to release **SaskCrew Escrow** funds.
 
-#### Step 5: Track Service & Communicate
-* Chat directly with the assigned technician through the job messaging board to share gate codes or check arrival progress.
-
-#### Step 6: Review, Digital Invoicing & Service Agreements
-* Once the technician finishes repairs, review the itemized **Commercial Tax Invoice** (complete with sales tax breakdown and line items) and print or export it for your accounting department.
-* Leave a star rating and review.
-* If the contractor offers an Annual PM Agreement, sign it with one click to lock in discounted rates and guaranteed priority emergency dispatch.
-
-#### Bonus: Commercial Contractors Directory
-* Need a contractor right now? Search the **Contractors Directory** by trade category or filter by **Verified Contractors Only** to request direct quotes on-demand.
+#### Step 5: Commercial Invoices, Reviews & Directory
+* Review and print audit-ready **Net-30 GST + SK PST Invoices** on `/customer/invoices/[id]`.
+* Browse vetted local providers anytime in `/customer/providers` and sign recurring **PM Agreements** on `/customer/agreements`.
 
 ---
 
-## ⚡ Instant 1-Click Interactive Demos
+## ⚡ Demo Accounts & Developer Hub
 
-The platform includes two fully pre-seeded accounts ready to test:
-
+### One-Click Demo Accounts (`/login` or `/login?dev=true`)
 | Role | Email | Password | What You Can Test |
 | :--- | :--- | :--- | :--- |
-| **Customer (Store Owner)** | `customer@metroretail.com` | `password123` | Post work orders, compare bids, accept quotes, view invoices, directory |
-| **Contractor (Verified Hub)** | `admin@apexservice.com` | `password123` | Demand center, bid on leads, dispatch techs, issue invoices, PM agreements |
+| **Customer (Store Owner)** | `customer@metroretail.com` | `password123` | Facilities & assets, work orders, quote comparison, escrow sign-off, invoices |
+| **Contractor (Verified Hub)** | `admin@apexservice.com` | `password123` | Demand intelligence, leads bidding, dispatch pipeline, invoicing, PM agreements |
 
-> You can also click the quick-login demo buttons directly on the `/login` page to enter either portal with 1 click!
+### Developer & Evaluation Gateway (`/dev`)
+* Protected by server-side `HttpOnly` cookie auth (`/api/dev/auth`, configured via `DEV_HUB_PASSCODE`, defaulting to `4239` locally).
+* Includes **1-Click Customer & Contractor Demos** and a collapsible **Platform Ops & Database Console** (`DevOpsConsole`):
+  * **DB & Jobs Inspector:** Live Prisma table counts and recent SQLite work orders.
+  * **Verification Queue:** Inspect uploaded contractor documents and toggle `VERIFIED` / `PENDING` / `UNVERIFIED`.
+  * **Account Switcher:** 1-click session switching into any seeded or registered user account.
 
 ---
 
 ## 💻 Tech Stack
 
 - **Framework:** Next.js 14 (App Router) with TypeScript (`strict: true`)
-- **Styling:** Tailwind CSS, Lucide React icons, Recharts
-- **Database:** SQLite via Prisma ORM (`prisma/schema.prisma`)
-- **Authentication:** Custom signed session cookies (`jose` HS256) & `bcryptjs`
-- **File Storage:** Local secure uploads with MIME-type validation for PDFs and images (`public/uploads/`)
-- **Assistant Bot:** 100% local deterministic intent engine (`src/lib/assistant/`)
+- **Styling & Charts:** Tailwind CSS, Lucide React icons, Recharts
+- **Database:** SQLite via Prisma ORM (`prisma/schema.prisma`, `prisma/dev.db`)
+- **Authentication:** Signed HTTP-only cookies (`jose` HS256) & `bcryptjs` password hashing
+- **File Storage:** Local secure uploads (`public/uploads/`) supporting PDF, JPEG, PNG, WebP, and GIF under 10MB
+- **Assistant Bot:** 100% local, zero-API deterministic intent engine (`SaskCrew AI` in `src/lib/assistant/`)
 
 ---
 
@@ -148,7 +134,7 @@ npm install
 # Push Prisma schema to SQLite dev.db
 npx prisma db push
 
-# Populate with realistic retail stores, contractor fleets, jobs, and invoices
+# Populate with retail stores, contractor fleets, jobs, and invoices
 npm run db:seed
 ```
 
@@ -156,7 +142,14 @@ npm run db:seed
 ```bash
 npm run dev
 ```
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+Open **[http://localhost:3000](http://localhost:3000)** (or **[http://localhost:3000/dev](http://localhost:3000/dev)** for the Developer Hub).
+
+### 4. Typecheck, Build & End-to-End Verification
+```bash
+npx tsc --noEmit
+npm run build
+npm run test:e2e
+```
 
 ---
 
@@ -164,5 +157,6 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 | Badge | Verification Status | Requirements | Displayed In |
 | :--- | :--- | :--- | :--- |
-| 🛡️ **Verified Contractor** | `VERIFIED` | Uploaded State Trade License, Master Certificate, or $1M+ COI | Contractor Hub, Quotes, Contractor Directory, Job Details |
-| ℹ️ **Unverified Contractor** | `UNVERIFIED` | Small / Independent contractor who selected "no documents" | Marked as Unverified with quick option to upload credentials anytime |
+| 🛡️ **Verified Contractor** | `VERIFIED` | TSASK / Red Seal License, $2M+ CGL COI, WCB SK, or verified credentials | Contractor Hub, Quotes, Directory, Job Details |
+| ⏳ **Pending Verification** | `PENDING` | Credentials submitted / awaiting platform review | Developer Ops Console, Contractor Hub |
+| ℹ️ **Unverified Contractor** | `UNVERIFIED` | Small / Independent contractor without uploaded credentials | Marked Unverified with option to upload anytime |
