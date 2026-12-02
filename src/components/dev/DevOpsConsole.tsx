@@ -20,7 +20,6 @@ interface DevOpsCounts {
   users: number;
   stores: number;
   locations: number;
-  equipment: number;
   providers: number;
   jobs: number;
   quotes: number;
@@ -171,7 +170,6 @@ export default function DevOpsConsole() {
         { label: "Users", value: data.counts.users },
         { label: "Stores", value: data.counts.stores },
         { label: "Locations", value: data.counts.locations },
-        { label: "Equipment", value: data.counts.equipment },
         { label: "Contractors", value: data.counts.providers },
         { label: "Work Orders", value: data.counts.jobs },
         { label: "Quotes", value: data.counts.quotes },
@@ -265,7 +263,7 @@ export default function DevOpsConsole() {
             {/* Tab 1: DB Overview & Recent Jobs */}
             {activeTab === "db" && (
               <div className="space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
                   {countCards.map((item) => (
                     <div
                       key={item.label}

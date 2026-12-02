@@ -61,7 +61,6 @@ model StoreLocation {
 
   jobs           Job[]
   agreements     ServiceAgreement[]
-  equipment      Equipment[]
 }
 
 model ServiceProviderProfile {
@@ -246,21 +245,4 @@ model Review {
   comment    String
   response   String?
   createdAt  DateTime               @default(now())
-}
-
-model Equipment {
-  id              String        @id @default(cuid())
-  storeLocationId String
-  storeLocation   StoreLocation @relation(fields: [storeLocationId], references: [id], onDelete: Cascade)
-  name            String        // e.g. "Rooftop HVAC RTU #1", "Walk-In Blast Freezer", "1000-Gal Grease Trap"
-  category        String        // "HVAC & Refrigeration", "Plumbing", "Electrical", etc.
-  modelNumber     String?
-  serialNumber    String?
-  installYear     Int           @default(2019)
-  healthScore     Int           @default(85) // 0-100%
-  lastServicedAt  DateTime?
-  nextServiceDue  DateTime?
-  notes           String?
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
 }

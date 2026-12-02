@@ -18,7 +18,6 @@ import {
   ThumbsDown,
   Lightbulb,
   ShieldCheck,
-  Building2,
   Wrench,
   Clock,
   ArrowUpRight,
@@ -40,7 +39,6 @@ import {
 
 const CATEGORY_TABS: Array<{ id: string; label: string; icon: React.ElementType }> = [
   { id: "ALL", label: "All Topics", icon: Compass },
-  { id: "FACILITIES_EQUIPMENT", label: "Facilities & Assets", icon: Building2 },
   { id: "SERVICE_AGREEMENTS", label: "PM Agreements (ARR)", icon: ShieldCheck },
   { id: "POST_JOB", label: "Work Orders & Dispatch", icon: Wrench },
   { id: "QUOTES_BILLING", label: "Quotes & Invoicing", icon: DollarSign },
@@ -268,7 +266,6 @@ export default function AssistantWidget() {
 
   // Helper for human-readable page name
   const getPageLabel = () => {
-    if (pathname.includes("/facilities")) return "Facilities & Assets";
     if (pathname.includes("/agreements")) return "PM Service Agreements";
     if (pathname.includes("/jobs/new")) return "New Work Order";
     if (pathname.includes("/jobs")) return "Active Work Orders";
@@ -673,7 +670,7 @@ export default function AssistantWidget() {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask about facilities, quotes, SLAs, or demand..."
+                placeholder="Ask about work orders, quotes, SLAs, or demand..."
                 className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-4 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
               />
               {inputValue && (

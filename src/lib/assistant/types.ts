@@ -6,7 +6,6 @@ export type BotCategory =
   | "QUOTES_BILLING"
   | "DEMAND_ANALYTICS"
   | "ACCOUNT"
-  | "FACILITIES_EQUIPMENT"
   | "SERVICE_AGREEMENTS"
   | "WALKTHROUGH";
 

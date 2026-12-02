@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Building2,
   LayoutDashboard,
   Plus,
   Briefcase,
@@ -67,7 +66,6 @@ export default function CustomerNav({ user }: CustomerNavProps) {
   ];
 
   const moreLinks = [
-    { href: "/customer/facilities", label: "Facilities & Equipment", icon: Building2, desc: "Asset health scores & spend limits" },
     { href: "/customer/agreements", label: "Service Agreements", icon: ShieldCheck, desc: "Annual PM & priority SLAs" },
     { href: "/customer/settings", label: "Locations & Settings", icon: Settings, desc: "Branch roster & dock access" },
   ];

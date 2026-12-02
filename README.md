@@ -2,7 +2,7 @@
 
 **SaskCrew Commercial** (`ShopCrew`) is a B2B commercial facilities marketplace and dispatch platform built for **Regina and Saskatchewan**, connecting retail store owners, grocery stores, restaurants, and commercial facilities (**Customers**) with vetted local trade contractors (**Contractors**).
 
-The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store and equipment asset tracking, **SaskCrew Escrow** sign-off protection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
+The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store management, **SaskCrew Escrow** sign-off protection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
 
 ---
 
@@ -14,8 +14,8 @@ The platform eliminates phone tag and emergency dispatch chaos by providing tran
 +---------------------------------------------------------------------------------------------------------+
 |  CUSTOMER (Store Owner)                                            CONTRACTOR (Commercial Trades)       |
 |                                                                                                         |
-|  1. Register Store, Branches & Equipment                           1. Register & Verification Choice    |
-|     (Regina locations, dock access codes, asset health)               (TSASK/Red Seal/COI OR Small biz) |
+|  1. Register Store & Branches                                        1. Register & Verification Choice    |
+|     (Regina locations, dock access codes)                               (TSASK/Red Seal/COI OR Small biz) |
 |                          |                                                             |                |
 |  2. Post Commercial Work Order                                     2. Setup Trade Coverage & Radius     |
 |     (Trade category, urgency, issue photos, dock access)              (HVAC, Plumbing, 24/7 on-call)    |
@@ -72,11 +72,10 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 ### 🏪 2. Customer Flow (Store & Facility Owners)
 
 #### Step 1: Set Up Your Store Organization & Branches
-* Register your business on `/register?role=customer` (defaulting to Regina, SK) and manage multiple store branches on `/customer/settings` with local manager contacts, corporate approval thresholds, and dock/alarm access codes.
-* Track store mechanical assets (walk-in coolers, rooftop RTUs, grease interceptors, electrical panels) and health scores (`0–100`) on `/customer/facilities`.
+* Register your business on `/register?role=customer` (defaulting to Regina, SK) and manage multiple store branches on `/customer/settings` with local manager contacts and dock/alarm access codes.
 
 #### Step 2: Post a Commercial Work Order
-* Launch `/customer/jobs/new` directly or from an equipment card:
+* Launch `/customer/jobs/new`:
   * 🚨 **Emergency (`< 4h` / `< 2h` SLA):** Perishable refrigeration failure, active flooding, or power outages.
   * ⚡ **Urgent (Same-Day):** Disruptive store equipment faults.
   * 📅 **Standard Scheduled:** Routine maintenance or planned repairs.
@@ -99,7 +98,7 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 ### One-Click Demo Accounts (`/login` or `/login?dev=true`)
 | Role | Email | Password | What You Can Test |
 | :--- | :--- | :--- | :--- |
-| **Customer (Store Owner)** | `customer@metroretail.com` | `password123` | Facilities & assets, work orders, quote comparison, escrow sign-off, invoices |
+| **Customer (Store Owner)** | `customer@metroretail.com` | `password123` | Work orders, quote comparison, escrow sign-off, PM agreements, invoices |
 | **Contractor (Verified Hub)** | `admin@apexservice.com` | `password123` | Demand intelligence, leads bidding, dispatch pipeline, invoicing, PM agreements |
 
 ### Developer & Evaluation Gateway (`/dev`)

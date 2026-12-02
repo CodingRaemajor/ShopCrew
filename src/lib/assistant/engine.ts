@@ -28,15 +28,7 @@ export class LocalAssistantEngine implements AssistantProvider {
       const displayName = name || "Store Manager";
       const storeRef = businessName ? ` (**${businessName}**)` : "";
 
-      if (pathname.includes("/facilities")) {
-        greetingText = `Hello ${displayName}${storeRef}! 🏢 You're in the **Facilities & Asset Health Center**. Need help registering store machinery, understanding equipment condition scores (0–100), or reviewing manager spend thresholds?`;
-        followUps.push(
-          { id: "cust_facilities_overview", label: "Facilities & Assets Overview" },
-          { id: "cust_facilities_add_asset", label: "How to Register New Equipment" },
-          { id: "cust_facilities_health_scores", label: "Health Score Tiers (0–100)" },
-          { id: "cust_facilities_spend_limit", label: "Store Spend Limits ($2,500)" }
-        );
-      } else if (pathname.includes("/agreements")) {
+      if (pathname.includes("/agreements")) {
         greetingText = `Hello ${displayName}! 🛡️ Reviewing your **Commercial Service Agreements**? Lock in guaranteed **under 2-hour emergency dispatch**, a **15% discount on repair labor**, and scheduled preventive maintenance.`;
         followUps.push(
           { id: "cust_service_agreements", label: "How Service Agreements Work" },
@@ -66,14 +58,14 @@ export class LocalAssistantEngine implements AssistantProvider {
         greetingText = `Hi ${displayName}! 📍 Managing your physical store branches? You can register multiple store addresses, assign local managers, and save recurring dock bay or gate access codes.`;
         followUps.push(
           { id: "cust_locations", label: "Multi-Location Store Management" },
-          { id: "cust_facilities_overview", label: "Equipment Asset Registry" }
+          { id: "cust_how_to_post", label: "Post a Work Order" }
         );
       } else {
         // Customer General / Dashboard
         greetingText = `Hi ${displayName}${storeRef}! Welcome to **SaskCrew Commercial**. How can I help optimize your retail facility operations today?`;
         followUps.push(
           { id: "walkthrough_start", label: "How to Post a Work Order" },
-          { id: "cust_facilities_overview", label: "Facility Equipment Tracking" },
+          { id: "cust_quote_comparison", label: "Comparing Contractor Bids" },
           { id: "cust_service_agreements", label: "Annual PM Service Agreements" },
           { id: "cust_emergency_response", label: "Emergency Dispatch SLAs" }
         );
@@ -131,7 +123,7 @@ export class LocalAssistantEngine implements AssistantProvider {
         "👋 Welcome to **SaskCrew Commercial**! We connect retail stores and small businesses with verified local commercial contractors (Plumbing, HVAC, Electrical, and more). Are you a store owner or a service contractor?";
       followUps.push(
         { id: "walkthrough_start", label: "Store Owners: How It Works" },
-        { id: "cust_facilities_overview", label: "Facilities & Asset Tracking" },
+        { id: "cust_vetted_insured", label: "Verified Contractors & COI" },
         { id: "admin_demand_calc", label: "Contractors: Market Intelligence" },
         { id: "gen_switch_accounts", label: "Try One-Click Demo Accounts" }
       );
@@ -173,7 +165,6 @@ export class LocalAssistantEngine implements AssistantProvider {
     if (role === "CUSTOMER") {
       return [
         { id: "walkthrough_start", label: "How to Post a Job" },
-        { id: "cust_facilities_overview", label: "Facilities & Equipment" },
         { id: "cust_service_agreements", label: "Service Agreements (PM)" },
         { id: "cust_emergency_response", label: "Emergency Response" },
         { id: "cust_quote_comparison", label: "Comparing Quotes" },
@@ -191,7 +182,6 @@ export class LocalAssistantEngine implements AssistantProvider {
     } else {
       return [
         { id: "walkthrough_start", label: "How Posting Works" },
-        { id: "cust_facilities_overview", label: "Facility Asset Health" },
         { id: "cust_vetted_insured", label: "Contractor Vetting" },
         { id: "gen_switch_accounts", label: "One-Click Demo Accounts" },
       ];
@@ -206,14 +196,6 @@ export class LocalAssistantEngine implements AssistantProvider {
   ): { title: string; tip: string; intentId: string; prompt: string } | null {
     const { pathname, role } = context;
 
-    if (pathname.includes("/facilities")) {
-      return {
-        title: "Facilities & Equipment",
-        tip: "Need help tracking health scores or registering new commercial assets?",
-        intentId: "cust_facilities_overview",
-        prompt: "How does facility equipment tracking and health scoring work?",
-      };
-    }
     if (pathname.includes("/agreements")) {
       return {
         title: "Commercial Agreements",
@@ -330,9 +312,6 @@ export class LocalAssistantEngine implements AssistantProvider {
 
       // 4. Page Context Boosting
       // If user is on a relevant page, give bonus score to relevant categories
-      if (context.pathname.includes("/facilities") && intent.category === "FACILITIES_EQUIPMENT") {
-        score += 25;
-      }
       if (context.pathname.includes("/agreements") && intent.category === "SERVICE_AGREEMENTS") {
         score += 25;
       }

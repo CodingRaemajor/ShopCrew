@@ -14,7 +14,7 @@ export const BOT_INTENTS: BotIntent[] = [
     synonyms: ["help me post", "instructions for job", "create a request", "start order"],
     answer:
       "### Step 1 of 4: Picking the Right Trade Category\n\nSaskCrew routes your work order directly to verified commercial trade specialists:\n\n* **Plumbing:** Grease interceptors, RPZ backflow certification, main line jetting, commercial restroom outages.\n* **HVAC & Refrigeration:** Walk-in freezers/coolers, rooftop package units (RTUs), chillers, make-up air & ventilation.\n* **Electrical:** Distribution panels, 3-phase circuits, register POS power, exterior lighting & code compliance.\n* **Locks & Security:** Emergency panic crash bars, magnetic card access, storefront mortise cylinders.\n* **Commercial Cleaning & Maintenance:** NFPA 96 grease hood degreasing, dock bay doors, drywall & fixtures.\n\nNext, let's explore setting the appropriate urgency level.",
-    followUpIds: ["walkthrough_step2_urgency", "cust_how_to_post", "cust_facilities_overview"],
+    followUpIds: ["walkthrough_step2_urgency", "cust_how_to_post"],
     actionLink: {
       label: "Open Work Order Creator",
       href: "/customer/jobs/new",
@@ -50,7 +50,7 @@ export const BOT_INTENTS: BotIntent[] = [
     synonyms: ["gate code", "freight elevator", "equipment tags", "loading dock"],
     answer:
       "### Step 3 of 4: Access Notes & Clear Photos\n\nCommercial facilities have specific access requirements that help contractors bring the right parts on the first trip:\n\n1. **Store Branch Selection:** Choose which branch requires service so the contractor receives the precise address.\n2. **Commercial Access Instructions:** Include loading dock bay numbers, keycard reader details, alley gate codes, after-hours manager direct numbers, and roof hatch access points.\n3. **Equipment Photos:** Upload photos of equipment nameplates (showing model & serial numbers), breaker panels, or leak origins for faster diagnosis!\n\nFinally, let's explore reviewing quotes and automated invoicing.",
-    followUpIds: ["walkthrough_step4_quotes_billing", "cust_facilities_add_asset"],
+    followUpIds: ["walkthrough_step4_quotes_billing"],
     actionLink: {
       label: "Create Work Order",
       href: "/customer/jobs/new",
@@ -78,83 +78,7 @@ export const BOT_INTENTS: BotIntent[] = [
   },
 
   // ==========================================
-  // 2. FACILITIES & ASSET HEALTH TRACKING (NEW)
-  // ==========================================
-  {
-    id: "cust_facilities_overview",
-    roles: ["CUSTOMER", "GUEST"],
-    category: "FACILITIES_EQUIPMENT",
-    categoryLabel: "Facilities & Assets",
-    title: "Facilities & Equipment Health Tracking Overview",
-    keywords: ["facilities", "equipment", "asset tracking", "health score", "appliances", "machinery", "store assets"],
-    synonyms: ["equipment registry", "asset management", "facility health", "equipment condition"],
-    answer:
-      "### Commercial Facilities & Asset Health Tracking\n\nSaskCrew includes a dedicated **Facilities & Equipment Center** (`/customer/facilities`) designed to eliminate unexpected store downtime:\n\n* **Asset Registry:** Track commercial HVAC RTUs, walk-in coolers/freezers, grease interceptors, water heaters, and electrical distribution panels.\n* **Condition & Health Scoring (0–100):** Every asset receives an intelligent health rating based on age, service history, and inspection logs.\n* **Fast Work Order Generation:** Launch pre-filled repair requests directly from any asset card—model and serial numbers are automatically attached!\n* **Manager Spend Threshold:** Set corporate approval limits (e.g., $2,500) to keep maintenance expenditures within store budget.",
-    followUpIds: ["cust_facilities_add_asset", "cust_facilities_health_scores", "cust_facilities_spend_limit"],
-    actionLink: {
-      label: "Open Facilities Center",
-      href: "/customer/facilities",
-      description: "Manage assets, health scores & warranties",
-      variant: "primary",
-    },
-  },
-  {
-    id: "cust_facilities_add_asset",
-    roles: ["CUSTOMER"],
-    category: "FACILITIES_EQUIPMENT",
-    categoryLabel: "Facilities & Assets",
-    title: "How to Register New Equipment or Store Assets",
-    keywords: ["add equipment", "register asset", "new appliance", "model number", "serial number", "install year"],
-    synonyms: ["new equipment", "register machine", "track unit", "add hvac unit"],
-    answer:
-      "### Adding Equipment to Your Store Asset Roster\n\n1. Navigate to **Facilities & Equipment** (`/customer/facilities`).\n2. Click the **Register Equipment** button in the top right.\n3. Select the target **Store Location** branch.\n4. Enter the **Equipment Name** (e.g., *Walk-In Freezer #2* or *Rooftop AC Unit #1*).\n5. Pick the trade category (e.g. *HVAC & Refrigeration*, *Commercial Plumbing*, *Electrical*).\n6. Provide **Model Number**, **Serial Number**, **Install Year**, and baseline health score.\n\nOnce added, technicians dispatched to this branch can immediately look up manufacturer specs and OEM parts lists!",
-    followUpIds: ["cust_facilities_overview", "cust_facilities_health_scores"],
-    actionLink: {
-      label: "Register New Asset",
-      href: "/customer/facilities",
-      description: "Add equipment to your facilities registry",
-      variant: "primary",
-    },
-  },
-  {
-    id: "cust_facilities_health_scores",
-    roles: ["CUSTOMER", "GUEST"],
-    category: "FACILITIES_EQUIPMENT",
-    categoryLabel: "Facilities & Assets",
-    title: "How Equipment Health Scores (0–100) Work",
-    keywords: ["health score", "equipment health", "score calculation", "critical score", "healthy", "attention needed"],
-    synonyms: ["condition score", "equipment rating", "score tiers"],
-    answer:
-      "### Equipment Health Score Tiers\n\nSaskCrew categorizes all store assets into three health bands:\n\n* 🟢 **Healthy (80–100):** Operating at peak performance. Standard routine preventive maintenance applies.\n* 🟡 **Attention Needed (50–79):** Showing signs of wear, older than 5 years, or overdue for scheduled filter/belt servicing. Ideal candidate for routine inspection.\n* 🔴 **Critical (< 50):** High risk of imminent failure or perishable inventory loss. We recommend requesting an urgent commercial inspection before peak shopping hours!\n\nYour dashboard aggregates these into an **Average Facility Health Score** across all retail locations.",
-    followUpIds: ["cust_facilities_overview", "cust_service_agreements"],
-    actionLink: {
-      label: "Inspect Equipment Scores",
-      href: "/customer/facilities",
-      description: "View equipment sorted by lowest health score",
-      variant: "primary",
-    },
-  },
-  {
-    id: "cust_facilities_spend_limit",
-    roles: ["CUSTOMER"],
-    category: "FACILITIES_EQUIPMENT",
-    categoryLabel: "Facilities & Assets",
-    title: "Store Manager Spend Approval Thresholds",
-    keywords: ["approval threshold", "spend limit", "budget", "manager limit", "authorization", "$2500"],
-    synonyms: ["spending cap", "purchase order limit", "cost threshold"],
-    answer:
-      "### Store Manager Spend Approval Threshold\n\nTo safeguard commercial operating budgets, store organizations configure an **Approval Threshold** (default: **$2,500**):\n\n* **Under Threshold:** Work orders and accepted quotes within the threshold can be authorized directly by the local store branch manager.\n* **Exceeding Threshold:** Quotes exceeding the preset limit display an advisory badge recommending corporate facility director review prior to dispatch.\n\nYou can view your company's threshold setting on the Facilities dashboard and in Store Settings.",
-    followUpIds: ["cust_facilities_overview", "cust_locations"],
-    actionLink: {
-      label: "View Facilities Dashboard",
-      href: "/customer/facilities",
-      description: "Check company spend threshold & assets",
-      variant: "secondary",
-    },
-  },
-
-  // ==========================================
-  // 3. ANNUAL SERVICE AGREEMENTS & ARR ENGINE (NEW)
+  // 2. ANNUAL SERVICE AGREEMENTS & ARR ENGINE (NEW)
   // ==========================================
   {
     id: "cust_service_agreements",
@@ -296,7 +220,7 @@ export const BOT_INTENTS: BotIntent[] = [
     synonyms: ["costs", "estimates", "rate", "quote breakdown"],
     answer:
       "### Transparent Side-by-Side Quoting\n\nOn SaskCrew, contractors submit structured **Itemized Quotes** instead of vague lump-sum numbers:\n\n* **Labor Cost:** Clear breakdown of estimated technician hours and commercial hourly rates.\n* **Parts & Materials:** Itemized hardware, refrigerant, filters, or pipe fittings.\n* **Earliest Arrival ETA:** Exact arrival window (e.g. *Within 45 Minutes* or *Tomorrow 7:30 AM*).\n* **Warranty Guarantee:** Coverage details (e.g. *90-Day Parts & Labor Guarantee*).\n\nReview competing bids side-by-side on `/customer/jobs/[id]`. Accepting one locks dispatch immediately and declines competing bids.",
-    followUpIds: ["cust_accept_quote", "cust_invoices_tax", "cust_facilities_overview"],
+    followUpIds: ["cust_accept_quote", "cust_invoices_tax"],
     actionLink: {
       label: "Review Quotes & Bids",
       href: "/customer/jobs",
@@ -368,7 +292,7 @@ export const BOT_INTENTS: BotIntent[] = [
     synonyms: ["store management", "multi-location", "new address", "branch roster"],
     answer:
       "### Multi-Location Store Management\n\nManage all your physical retail branches in **Store Settings** (`/customer/settings`):\n\n* **Unlimited Store Branches:** Add multiple locations with independent street addresses, city, and zip codes.\n* **Branch Managers & Direct Contact:** Assign specific store managers and cell numbers for on-site dispatch contact.\n* **Persistent Commercial Access Instructions:** Record dock door numbers, after-hours keycard protocols, and security gate codes once so every technician has access notes automatically.",
-    followUpIds: ["cust_facilities_overview", "cust_how_to_post"],
+    followUpIds: ["cust_how_to_post"],
     actionLink: {
       label: "Manage Store Locations",
       href: "/customer/settings",
@@ -525,8 +449,8 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["checklist", "first time", "getting started", "setup", "onboarding guide", "new user"],
     synonyms: ["new user checklist", "how do i begin", "first steps"],
     answer:
-      "### Quick Setup Checklist\n\n**For Store Owners:**\n1. Add your retail branches in **Settings** (`/customer/settings`) with dock and access codes.\n2. Register high-value equipment in **Facilities** (`/customer/facilities`) to track health scores.\n3. Post your first work order or browse vetted contractors in the Directory.\n\n**For Service Contractors:**\n1. Confirm your offered trade categories and dispatch radius in **Specialties** (`/admin/services`).\n2. Upload your trade license and Certificate of Insurance (COI) to earn the Verified Badge.\n3. Inspect your **Demand Intelligence** dashboard to view live store requests in your territory.",
-    followUpIds: ["walkthrough_start", "gen_switch_accounts", "cust_facilities_overview"],
+      "### Quick Setup Checklist\n\n**For Store Owners:**\n1. Add your retail branches in **Settings** (`/customer/settings`) with dock and access codes.\n2. Post your first work order or browse vetted contractors in the Directory.\n\n**For Service Contractors:**\n1. Confirm your offered trade categories and dispatch radius in **Specialties** (`/admin/services`).\n2. Upload your trade license and Certificate of Insurance (COI) to earn the Verified Badge.\n3. Inspect your **Demand Intelligence** dashboard to view live store requests in your territory.",
+    followUpIds: ["walkthrough_start", "gen_switch_accounts"],
   },
   {
     id: "gen_switch_accounts",
@@ -537,7 +461,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["demo account", "test account", "switch roles", "switch user", "demo buttons", "credentials"],
     synonyms: ["testing", "try admin", "try customer", "login as store", "login as contractor"],
     answer:
-      "### Instant One-Click Demo Role Switching\n\nExperience both sides of SaskCrew in seconds:\n\n1. Click **Log Out** in the navigation header.\n2. On the `/login` screen, use the ready-to-test **One-Click Demo Accounts**:\n   * **Store Owner (Metro Retail Group):** `customer@metroretail.com` | `password123` — Explore store facilities, post work orders, compare bids, and review Net-30 invoices.\n   * **Commercial Contractor (Apex Commercial Trades):** `admin@apexservice.com` | `password123` — View market demand intelligence, submit itemized quotes, and dispatch technicians.",
+      "### Instant One-Click Demo Role Switching\n\nExperience both sides of SaskCrew in seconds:\n\n1. Click **Log Out** in the navigation header.\n2. On the `/login` screen, use the ready-to-test **One-Click Demo Accounts**:\n   * **Store Owner (Metro Retail Group):** `customer@metroretail.com` | `password123` — Manage store branches, post work orders, compare bids, and review Net-30 invoices.\n   * **Commercial Contractor (Apex Commercial Trades):** `admin@apexservice.com` | `password123` — View market demand intelligence, submit itemized quotes, and dispatch technicians.",
     followUpIds: ["gen_security_privacy", "gen_first_time_setup"],
     actionLink: {
       label: "Go to Login Screen",

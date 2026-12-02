@@ -6,7 +6,6 @@ const prisma = new PrismaClient();
 
 async function main() {
   console.log("Cleaning database...");
-  await prisma.equipment.deleteMany();
   await prisma.serviceAgreement.deleteMany();
   await prisma.review.deleteMany();
   await prisma.jobComment.deleteMany();
@@ -263,72 +262,6 @@ async function main() {
   const bistroLocations = customerUser2.storeProfile!.locations;
   const apexProfile = adminUser.providerProfile!;
   const vanguardProfile = adminUser2.providerProfile!;
-
-  console.log("Seeding store equipment health registry...");
-  await prisma.equipment.createMany({
-    data: [
-      {
-        storeLocationId: locations[0].id,
-        name: "Rooftop HVAC RTU #1 (Carrier 5-Ton WeatherExpert)",
-        category: "HVAC & Refrigeration",
-        modelNumber: "48FC-D06-A2A5",
-        serialNumber: "SN-2018-99410",
-        installYear: 2018,
-        healthScore: 92,
-        lastServicedAt: new Date(Date.now() - 42 * 24 * 60 * 60 * 1000),
-        nextServiceDue: new Date(Date.now() + 48 * 24 * 60 * 60 * 1000),
-        notes: "Spring coil wash completed. Refrigerant R-410A pressure nominal at 118 PSI.",
-      },
-      {
-        storeLocationId: locations[0].id,
-        name: "Display Reach-In Glass Cooler (True Manufacturing)",
-        category: "HVAC & Refrigeration",
-        modelNumber: "GDM-49-HC-TSL01",
-        serialNumber: "SN-2016-44122",
-        installYear: 2016,
-        healthScore: 54,
-        lastServicedAt: new Date(Date.now() - 175 * 24 * 60 * 60 * 1000),
-        nextServiceDue: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
-        notes: "Condenser fan motor making bearing whine. Airflow reduced by lint accumulation.",
-      },
-      {
-        storeLocationId: locations[0].id,
-        name: "Main Distribution Switchboard 480V 3-Phase",
-        category: "Electrical",
-        modelNumber: "Square-D I-Line 800A",
-        serialNumber: "ELEC-2019-8812",
-        installYear: 2019,
-        healthScore: 88,
-        lastServicedAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000),
-        nextServiceDue: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
-        notes: "Infrared thermal scan verified no hotspots across main busbars.",
-      },
-      {
-        storeLocationId: locations[1].id,
-        name: "External 1,000-Gallon Grease Interceptor Pit",
-        category: "Plumbing",
-        modelNumber: "Zurn Z1170 Heavy Commercial",
-        serialNumber: "PLUMB-2017-0091",
-        installYear: 2017,
-        healthScore: 95,
-        lastServicedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-        nextServiceDue: new Date(Date.now() + 88 * 24 * 60 * 60 * 1000),
-        notes: "Vacuum pumped out and line snaked by Apex Mechanical. City inspection tag affixed.",
-      },
-      {
-        storeLocationId: locations[1].id,
-        name: "Commercial Fire Exit Panic Door & Closer Assembly",
-        category: "Locks & Security",
-        modelNumber: "Von Duprin 99 Series Rim Exit Device",
-        serialNumber: "SEC-2020-5541",
-        installYear: 2020,
-        healthScore: 61,
-        lastServicedAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
-        nextServiceDue: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-        notes: "Latch dogging mechanism slipping under thermal expansion. Dispatch in progress.",
-      },
-    ],
-  });
 
   console.log("Seeding jobs, quotes, comments, invoices...");
 

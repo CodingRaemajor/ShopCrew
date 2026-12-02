@@ -83,7 +83,6 @@ export default async function HomePage() {
           "Itemized Side-by-Side Quote Comparison",
           "Contractor License & COI Verification",
           "Automated Net-30 Invoicing",
-          "Facilities & Equipment Asset Health Tracker",
           "Preventative Maintenance Service Agreements",
         ],
       },

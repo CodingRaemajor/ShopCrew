@@ -40,7 +40,7 @@ function NewJobForm() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
-  // Read prefilled query parameters (e.g. from Assistant walkthrough, Cost Estimator, or Equipment Health)
+  // Read prefilled query parameters (e.g. from Assistant walkthrough or Cost Estimator)
   useEffect(() => {
     const cat = searchParams.get("category") || searchParams.get("trade");
     if (cat) {
