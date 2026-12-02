@@ -38,7 +38,7 @@ export async function GET(request: Request) {
           orderBy: { createdAt: "desc" },
           include: {
             customer: {
-              select: { name: true, storeProfile: true },
+              select: { name: true, storeProfile: { select: { companyName: true } } },
             },
           },
         },

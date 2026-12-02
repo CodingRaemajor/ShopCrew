@@ -5,12 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "clean": "node -e \"const fs = require('fs'); fs.rmSync('.next', { recursive: true, force: true }); console.log('Cleaned .next cache');\"",
-    "build": "next build",
-    "postinstall": "prisma generate",
+    "build": "node scripts/prisma-client.mjs generate && next build",
+    "postinstall": "node scripts/prisma-client.mjs generate",
     "start": "next start",
     "lint": "next lint",
-    "db:push": "prisma db push",
-    "db:generate": "prisma generate",
+    "db:push": "node scripts/prisma-client.mjs db push",
+    "db:generate": "node scripts/prisma-client.mjs generate",
     "db:seed": "tsx prisma/seed.ts",
     "test:e2e": "tsx test-e2e.ts"
   },

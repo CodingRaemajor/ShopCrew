@@ -1,14 +1,12 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-const SECRET_KEY = new TextEncoder().encode(
-  process.env.JWT_SECRET || "tradebridge-commercial-secure-jwt-key-32bytes-secret"
-);
+import { sessionKey } from "./key";
 
 export const DEV_COOKIE_NAME = "tradebridge_dev_auth";
 
 export function getDevPasscode(): string {
-  return process.env.DEV_HUB_PASSCODE || "4239";
+  return process.env.DEV_HUB_PASSCODE || (process.env.NODE_ENV === "production" ? "" : "4239");
 }
 
 export async function signDevToken(): Promise<string> {
@@ -16,7 +14,7 @@ export async function signDevToken(): Promise<string> {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("12h")
-    .sign(SECRET_KEY);
+    .sign(sessionKey());
 }
 
 export async function isDevAuthorized(): Promise<boolean> {
@@ -25,7 +23,7 @@ export async function isDevAuthorized(): Promise<boolean> {
   if (!token) return false;
 
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
+    const { payload } = await jwtVerify(token, sessionKey());
     return Boolean(payload.devAuthorized);
   } catch {
     return false;

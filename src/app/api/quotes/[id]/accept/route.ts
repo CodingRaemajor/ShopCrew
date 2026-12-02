@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
+import { arrivalWindow, arrivalLabel } from "@/lib/arrival";
+
 export async function POST(
   request: Request,
   { params }: { params: { id: string } }
@@ -17,9 +19,7 @@ export async function POST(
 
     const quote = await prisma.quote.findUnique({
       where: { id: params.id },
-      include: {
-        job: true,
-      },
+      select: { id: true, earliestEta: true, totalAmount: true, providerId: true, jobId: true, job: { select: { customerId: true } } },
     });
 
     if (!quote) {
@@ -33,78 +33,42 @@ export async function POST(
       );
     }
 
-    if (quote.job.status !== "OPEN" && quote.job.status !== "QUOTED") {
-      return NextResponse.json(
-        { error: `Job has already progressed to ${quote.job.status}.` },
-        { status: 400 }
-      );
-    }
-
-    // Atomically accept this quote, decline competing quotes, and schedule job
-    const result = await prisma.$transaction(async (tx) => {
-      // 1. Accept target quote
-      const acceptedQuote = await tx.quote.update({
-        where: { id: params.id },
-        data: { status: "ACCEPTED" },
-      });
-
-      // 2. Decline other quotes for this job
-      await tx.quote.updateMany({
-        where: {
-          jobId: quote.jobId,
-          id: { not: params.id },
-        },
-        data: { status: "DECLINED" },
-      });
-
-      // 3. Update job status to SCHEDULED
-      const scheduledDate = new Date(Date.now() + 24 * 60 * 60 * 1000); // Default to tomorrow or earliest ETA
-      const updatedJob = await tx.job.update({
-        where: { id: quote.jobId },
-        data: {
-          status: "SCHEDULED",
-          scheduledDate,
-          escrowStatus: "HELD",
-          escrowAmount: quote.totalAmount,
-        },
-        include: {
-          storeLocation: true,
-          quotes: {
-            include: { provider: true },
-          },
-        },
-      });
-
-      // 4. Add system confirmation comment in the thread
-      try {
-        await tx.jobComment.create({
-          data: {
-            jobId: quote.jobId,
-            authorId: session.userId,
-            authorName: session.name || "Customer",
-            authorRole: "CUSTOMER",
-            content: `Accepted quote from contractor ($${quote.totalAmount.toFixed(2)} - ${quote.earliestEta}). Job scheduled!`,
-          },
-        });
-      } catch (commentErr) {
-        console.warn("Could not append accept comment:", commentErr);
+    const result = await prisma.$transaction(async tx => {
+      const window = arrivalWindow(quote.earliestEta);
+      if (window && window.until <= new Date()) {
+        return await tx.quote.count({ where: { id: quote.id, status: "ACCEPTED" } }) > 0;
       }
-
-      return { acceptedQuote, updatedJob };
+      const award = await tx.job.updateMany({
+        where: { id: quote.jobId, customerId: session.userId, status: { in: ["OPEN", "QUOTED"] },
+          quotes: { some: { id: quote.id, status: "PENDING" } },
+          OR: [{ targetProviderId: null }, { targetProviderId: quote.providerId }],
+        },
+        data: { status: "SCHEDULED", scheduledDate: window?.from ?? null,
+          escrowStatus: "HELD", escrowAmount: quote.totalAmount },
+      });
+      if (!award.count) {
+        return await tx.quote.count({ where: { id: quote.id, status: "ACCEPTED" } }) > 0;
+      }
+      const accepted = await tx.quote.updateMany({
+        where: { id: quote.id, status: "PENDING" }, data: { status: "ACCEPTED" },
+      });
+      if (!accepted.count) throw new Error("QUOTE_REVISED");
+      await tx.quote.updateMany({ where: { jobId: quote.jobId, id: { not: quote.id } }, data: { status: "DECLINED" } });
+      await tx.jobComment.create({ data: {
+        jobId: quote.jobId, authorId: session.userId, authorName: session.name, authorRole: "CUSTOMER",
+        content: "Quote accepted. Contractor arrival: " + arrivalLabel(quote.earliestEta),
+      } });
+      return true;
     });
-
-    return NextResponse.json({ success: true, ...result });
-  } catch (error: any) {
-    console.error("Accept quote error:", error);
-    const rawMsg = error?.message || "";
-    let friendlyError = "Failed to accept quote.";
-    if (rawMsg.includes("readonly database")) {
-      friendlyError = "The server database is currently in read-only mode. Please push the latest deployment or connect a production database.";
-    } else if (rawMsg) {
-      friendlyError = rawMsg;
+    return result ? NextResponse.json({ success: true }) :
+      NextResponse.json({ error: "This quote is no longer available. Refresh to see the current booking." }, { status: 409 });
+  } catch (error) {
+    if (error instanceof Error && error.message === "QUOTE_REVISED") {
+      return NextResponse.json({ error: "The contractor revised this quote. Review the latest bid." }, { status: 409 });
     }
+    console.error("Accept quote error:", error);
     return NextResponse.json(
-      { error: friendlyError },
+      { error: "Failed to accept quote." },
       { status: 500 }
     );
   }

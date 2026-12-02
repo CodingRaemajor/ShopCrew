@@ -2,7 +2,7 @@
 
 **TradeBridge Commercial** is a B2B commercial facilities marketplace and dispatch platform built for **Regina and Saskatchewan**, connecting retail store owners, grocery stores, restaurants, and commercial facilities (**Customers**) with vetted local trade contractors (**Contractors**).
 
-The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store management, **TradeBridge Escrow** sign-off protection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
+The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store management, digital work inspection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
 
 ---
 
@@ -26,10 +26,10 @@ The platform eliminates phone tag and emergency dispatch chaos by providing tran
 |  4. Receive Side-by-Side Bids <─────────────────────────────────── 4. Submit Itemized Quote (CAD)       |
 |     (Verified badge, labor, parts estimate, ETA)                      (Labor, parts, ETA, warranty)     |
 |                          |                                                             |                |
-|  5. Accept Quote (1-Click + Escrow Hold) ────────────────────────> 5. Dispatched to Store               |
+|  5. Accept Quote (Confirm arrival window) ────────────────────────> 5. Dispatched to Store               |
 |     (Competing quotes declined automatically)                         (Coordinate via job messages)     |
 |                          |                                                             |                |
-|  6. Digital Inspection Sign-Off & Escrow Release <──────────────── 6. Generate Net-30 SK Tax Invoice    |
+|  6. Digital Inspection Sign-Off <──────────────── 6. Generate Net-30 SK Tax Invoice    |
 |     (GST + SK PST invoice ready for Accounts Payable)                 (Propose Annual PM Agreement)     |
 +---------------------------------------------------------------------------------------------------------+
 ```
@@ -59,8 +59,8 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 * Enter estimated labor, parts & materials, earliest technician ETA, and warranty coverage.
 * **Zero lead fees:** Bid without paying per-lead charges.
 
-#### Step 5: Dispatch, Complete & Release Escrow
-* Once accepted, the job transitions to `SCHEDULED` with **TradeBridge Escrow** protection active.
+#### Step 5: Dispatch, Complete & Inspect
+* Once accepted, the job transitions to `SCHEDULED` with the accepted arrival window.
 * Coordinate gate/dock access in the job message thread, advance status (`SCHEDULED` → `IN_PROGRESS` → `COMPLETED`), and upload completion photos.
 
 #### Step 6: Net-30 Invoicing & Recurring PM Agreements (ARR)
@@ -85,7 +85,7 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 
 #### Step 4: Award with 1-Click & Inspect Before Release
 * Accepting a quote atomically sets the job to `SCHEDULED` and marks competing quotes `DECLINED`.
-* Review completion photos and perform **Digital Sign-Off** to release **TradeBridge Escrow** funds.
+* Review completion photos and perform **Digital Sign-Off** to record approval of completed work.
 
 #### Step 5: Commercial Invoices, Reviews & Directory
 * Review and print audit-ready **Net-30 GST + SK PST Invoices** on `/customer/invoices/[id]`.
@@ -98,7 +98,7 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 ### One-Click Demo Accounts (`/login` or `/login?dev=true`)
 | Role | Email | Password | What You Can Test |
 | :--- | :--- | :--- | :--- |
-| **Customer (Store Owner)** | `customer@metroretail.com` | `password123` | Work orders, quote comparison, escrow sign-off, PM agreements, invoices |
+| **Customer (Store Owner)** | `customer@metroretail.com` | `password123` | Work orders, quote comparison, inspection sign-off, PM agreements, invoices |
 | **Contractor (Verified Hub)** | `admin@apexservice.com` | `password123` | Demand intelligence, leads bidding, dispatch pipeline, invoicing, PM agreements |
 
 ### Developer & Evaluation Gateway (`/dev`)
@@ -159,3 +159,14 @@ npm run test:e2e
 | 🛡️ **Verified Contractor** | `VERIFIED` | TSASK / Red Seal License, $2M+ CGL COI, WCB SK, or verified credentials | Contractor Hub, Quotes, Directory, Job Details |
 | ⏳ **Pending Verification** | `PENDING` | Credentials submitted / awaiting platform review | Developer Ops Console, Contractor Hub |
 | ℹ️ **Unverified Contractor** | `UNVERIFIED` | Small / Independent contractor without uploaded credentials | Marked Unverified with option to upload anytime |
+
+### Database deployment
+
+Production authentication requires a private `JWT_SECRET`. Set `DEV_HUB_PASSCODE` to enable the production developer gateway.
+
+Local development uses SQLite. For serverless deployments, set a shared PostgreSQL
+`DATABASE_URL` in the build and runtime environments. With that URL exported,
+run `npm run db:push` against an empty database, then `npm run build`.
+Both commands derive the PostgreSQL schema from the same Prisma models.
+Existing SQLite records require a separate data migration before switching a live site.
+Uploaded files still require persistent writable storage under `public/uploads`.

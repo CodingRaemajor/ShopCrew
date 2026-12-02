@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { JobActions } from "@/components/JobActions";
 import Link from "next/link";
 import {
   TrendingUp,
@@ -75,6 +76,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
+      <JobActions actions={data.actions} />
       {/* Verification Status Alert Banner */}
       {contractor && !contractor.isVerified && (
         <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/40 border border-amber-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">

@@ -136,6 +136,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (jobId && !await prisma.job.count({ where: {
+      id: jobId, customerId, storeLocationId: storeLocationId || null, status: "COMPLETED",
+      quotes: { some: { providerId: user.providerProfile.id, status: "ACCEPTED" } },
+    } })) return NextResponse.json({ error: "Work order unavailable." }, { status: 403 });
+    if (storeLocationId && !await prisma.storeLocation.count({ where: { id: storeLocationId, storeProfile: { userId: customerId } } })) {
+      return NextResponse.json({ error: "Branch unavailable." }, { status: 400 });
+    }
     let multiplier = 1;
     switch (billingCadence) {
       case "MONTHLY":

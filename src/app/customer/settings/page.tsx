@@ -22,9 +22,9 @@ export default function CustomerSettingsPage() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
-  const [city, setCity] = useState("Metro City");
-  const [state, setState] = useState("IL");
-  const [zipCode, setZipCode] = useState("60601");
+  const [city, setCity] = useState("Regina");
+  const [state, setState] = useState("SK");
+  const [zipCode, setZipCode] = useState("");
   const [contactPerson, setContactPerson] = useState("");
   const [contactPhone, setContactPhone] = useState("");
   const [accessNotes, setAccessNotes] = useState("");
@@ -74,7 +74,8 @@ export default function CustomerSettingsPage() {
       });
 
       if (!res.ok) {
-        throw new Error("Failed to add location.");
+        const failure = await res.json();
+        throw new Error(failure.error || "Failed to add location.");
       }
 
       setName("");
@@ -244,7 +245,7 @@ export default function CustomerSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">State</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Province</label>
                   <input
                     type="text"
                     value={state}
@@ -253,9 +254,10 @@ export default function CustomerSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">ZIP</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Postal code</label>
                   <input
                     type="text"
+                    required autoComplete="postal-code" placeholder="S4P 0A1"
                     value={zipCode}
                     onChange={(e) => setZipCode(e.target.value)}
                     className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs"

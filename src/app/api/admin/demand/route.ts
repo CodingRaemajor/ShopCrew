@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
+import { arrivalLabel } from "@/lib/arrival";
 import { TRADE_CATEGORIES } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -37,18 +38,13 @@ export async function GET() {
 
     // 2. Fetch all jobs for demand calculations
     const allJobs = await prisma.job.findMany({
-      include: {
-        customer: {
-          include: { storeProfile: true },
-        },
-        quotes: true,
-      },
+      select: { tradeCategory: true, status: true, customerId: true, urgency: true, budgetMax: true, budgetMin: true, createdAt: true, targetProviderId: true },
       orderBy: { createdAt: "desc" },
     });
 
     // 3. Matching Jobs and Active Customers Seeking Your Trades
     const matchingJobs = allJobs.filter((job) =>
-      providerTradeNames.includes(job.tradeCategory as any)
+      (!job.targetProviderId || job.targetProviderId === provider.id) && providerTradeNames.includes(job.tradeCategory as any)
     );
 
     const openMatchingJobs = matchingJobs.filter((j) =>
@@ -154,7 +150,21 @@ export async function GET() {
       });
     }
 
+    const pending = await prisma.job.findMany({
+      where: { quotes: { some: { providerId: provider.id, status: "ACCEPTED" } },
+        OR: [{ status: { in: ["SCHEDULED", "IN_PROGRESS"] } }, { status: "COMPLETED", invoice: null }] },
+      select: { id: true, title: true, status: true, completionPhotoUrl: true,
+        storeLocation: { select: { name: true } },
+        quotes: { where: { status: "ACCEPTED", providerId: provider.id }, select: { earliestEta: true } } },
+      orderBy: { scheduledDate: { sort: "asc", nulls: "last" } },
+    });
     return NextResponse.json({
+      actions: pending.map(job => ({
+        id: job.id, title: job.title, branch: job.storeLocation?.name || "Main branch",
+        time: arrivalLabel(job.quotes[0]?.earliestEta),
+        label: job.status === "SCHEDULED" ? "Confirm arrival" : job.status === "IN_PROGRESS" && !job.completionPhotoUrl ? "Upload completion photo" : "Issue invoice",
+        href: "/admin/jobs#" + job.id,
+      })),
       primaryMetrics: {
         totalCustomersInArea,
         activeCustomersSeekingMyTradesCount,

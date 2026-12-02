@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
+import { participant } from "@/lib/jobAccess";
+
 export async function POST(request: Request) {
   try {
     const session = await getSession();
@@ -18,8 +20,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const job = await prisma.job.findUnique({
-      where: { id: jobId },
+    const job = await prisma.job.findFirst({
+      where: { id: jobId, ...participant(session) }, select: { id: true },
     });
 
     if (!job) {

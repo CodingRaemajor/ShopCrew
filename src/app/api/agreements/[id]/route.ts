@@ -17,8 +17,8 @@ export async function GET(
       );
     }
 
-    const agreement = await prisma.serviceAgreement.findUnique({
-      where: { id: params.id },
+    const agreement = await prisma.serviceAgreement.findFirst({
+      where: { id: params.id, ...(session.role === "CUSTOMER" ? { customerId: session.userId } : { provider: { userId: session.userId } }) },
       include: {
         provider: true,
         customer: {
@@ -65,11 +65,11 @@ export async function PATCH(
       );
     }
 
-    const agreement = await prisma.serviceAgreement.findUnique({
-      where: { id: params.id },
+    const agreement = await prisma.serviceAgreement.findFirst({
+      where: { id: params.id, ...(session.role === "CUSTOMER" ? { customerId: session.userId } : { provider: { userId: session.userId } }) },
       include: {
         provider: true,
-        customer: true,
+        customer: { select: { name: true, email: true } },
       },
     });
 
@@ -113,7 +113,7 @@ export async function PATCH(
         },
         include: {
           provider: true,
-          customer: true,
+          customer: { select: { name: true, email: true } },
           storeLocation: true,
         },
       });

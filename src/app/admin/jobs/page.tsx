@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { arrivalLabel } from "@/lib/arrival";
 import Link from "next/link";
 import {
   Clock,
@@ -55,17 +56,50 @@ export default function AdminJobsPage() {
   const [submittingComment, setSubmittingComment] = useState(false);
   const [commentError, setCommentError] = useState("");
 
+  const [threadId, setThreadId] = useState<string | null>(null);
+  const [thread, setThread] = useState<{ id: string; authorName: string; authorRole: string; createdAt: string; content: string }[]>([]);
+  const [uploading, setUploading] = useState(false);
+  useEffect(() => {
+    if (!loading && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [loading]);
+
+  async function loadThread(jobId: string) {
+    const response = await fetch("/api/jobs/" + jobId);
+    if (!response.ok) throw new Error("Could not load this thread.");
+    const { job } = await response.json();
+    setThread(job.comments);
+    setThreadId(jobId);
+  }
+
+  async function uploadPhoto(jobId: string, file?: File) {
+    if (!file) return;
+    setUploading(true);
+    setActionError("");
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const upload = await fetch("/api/upload", { method: "POST", body: form });
+      if (!upload.ok) throw new Error("Photo upload failed.");
+      const { url } = await upload.json();
+      const saved = await fetch("/api/jobs/" + jobId, {
+        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ completionPhotoUrl: url }),
+      });
+      if (!saved.ok) throw new Error("Could not attach the photo to this job.");
+      await loadJobs();
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : "Photo upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
   const loadJobs = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/jobs");
+      const res = await fetch("/api/jobs?queue=dispatch");
       if (res.ok) {
         const data = await res.json();
-        // Filter jobs that are won or active (SCHEDULED, IN_PROGRESS, COMPLETED)
-        const active = (data.jobs || []).filter((j: any) =>
-          ["SCHEDULED", "IN_PROGRESS", "COMPLETED"].includes(j.status)
-        );
-        setJobs(active);
+        setJobs(data.jobs);
       }
     } catch (err) {
       console.error(err);
@@ -249,7 +283,7 @@ export default function AdminJobsPage() {
       if (!res.ok) throw new Error("Failed to send comment.");
 
       setCommentText("");
-      await loadJobs();
+      await loadThread(jobId);
     } catch (err: any) {
       setCommentError(err.message || "Failed to post comment.");
     } finally {
@@ -314,7 +348,7 @@ export default function AdminJobsPage() {
 
             return (
               <div
-                key={job.id}
+                key={job.id} id={job.id}
                 className="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-md space-y-5"
               >
                 {/* Header & Status Progression Actions */}
@@ -346,20 +380,8 @@ export default function AdminJobsPage() {
                       {job.title}
                     </h2>
 
-                    {job.escrowStatus === "HELD" && (
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold">
-                        <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                        <span>${(job.escrowAmount || acceptedQuote?.totalAmount || 0).toFixed(2)} Secured in TradeBridge Escrow (releases upon customer sign-off)</span>
-                      </div>
-                    )}
-                    {job.escrowStatus === "RELEASED" && (
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Escrow Funds Released & Cleared</span>
-                      </div>
-                    )}
-
-                    <div className="text-xs text-slate-400 flex flex-wrap items-center gap-3">
+                    <p className="text-sm text-emerald-300">{arrivalLabel(acceptedQuote?.earliestEta)}</p>
+                    <div className="flex flex-wrap gap-3 text-xs">
                       <span>Store: <strong className="text-slate-200">{job.customer?.storeProfile?.companyName || "Store Owner"}</strong></span>
                       <span>•</span>
                       <span>Location: {job.storeLocation?.name || "Main Branch"} ({job.storeLocation?.address})</span>
@@ -382,6 +404,12 @@ export default function AdminJobsPage() {
                     )}
 
                     {job.status === "IN_PROGRESS" && (
+                      <label className="block text-xs font-semibold">
+                        {job.completionPhotoUrl ? "Replace completion photo" : "Upload completion photo"}
+                        <input type="file" disabled={uploading} accept="image/png,image/jpeg,image/webp,image/gif" className="block mt-1" onChange={e => uploadPhoto(job.id, e.target.files?.[0])} />
+                      </label>
+                    )}
+                    {(job.status === "IN_PROGRESS" || (job.status === "COMPLETED" && !job.invoice)) && (
                       <button
                         onClick={() => openInvoiceModal(job)}
                         className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-3.5 rounded-xl transition-all shadow-xs"
@@ -395,7 +423,7 @@ export default function AdminJobsPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-500/30">
                           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                          <span>Job Completed & Invoiced</span>
+                          <span>{job.invoice ? "Completed and invoiced" : "Completed · invoice pending"}</span>
                         </div>
 
                         {job.agreement ? (
@@ -437,19 +465,16 @@ export default function AdminJobsPage() {
 
                 {/* Direct Job Comment Thread */}
                 <div className="pt-2 border-t border-slate-800/80">
-                  <div className="flex items-center justify-between pb-2 mb-2">
-                    <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Direct Message Thread with Store Manager</span>
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      {job.comments?.length || 0} Messages
-                    </span>
-                  </div>
-
-                  {(job.comments || []).length > 0 && (
+                  <button type="button" className="text-sm font-semibold underline mb-3" aria-expanded={threadId === job.id}
+                    onClick={() => {
+                      setCommentText("");
+                      if (threadId === job.id) setThreadId(null);
+                      else loadThread(job.id).catch(() => setActionError("Could not load this thread."));
+                    }}>Messages with store manager</button>
+                  {threadId === job.id && <>
+                  {thread.length > 0 && (
                     <div className="space-y-2 mb-3 max-h-40 overflow-y-auto pr-1">
-                      {(job.comments || []).map((c: any) => (
+                      {thread.map((c) => (
                         <div
                           key={c.id}
                           className={`p-2.5 rounded-xl text-xs ${
@@ -500,6 +525,7 @@ export default function AdminJobsPage() {
                   {commentError && activeCommentJobId === job.id && (
                     <p className="text-[11px] text-red-400 mt-1 font-medium">{commentError}</p>
                   )}
+                  </>}
                 </div>
               </div>
             );

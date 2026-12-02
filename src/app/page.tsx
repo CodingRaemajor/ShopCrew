@@ -360,9 +360,7 @@ export default async function HomePage() {
                 TradeBridge Peace of Mind & Quality Assurance
               </h3>
               <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-                Every commercial job awarded through TradeBridge is backed by verified contractor workmanship warranties
-                and escrow milestone protection. Payments are secured and only released to the contractor once the store
-                manager conducts before-and-after photo inspection and digital sign-off.
+                Review contractor warranty terms, inspect completion photos, and record approval before settling the invoice.
               </p>
             </div>
 
@@ -378,8 +376,8 @@ export default async function HomePage() {
               <div className="flex items-center gap-3 bg-slate-900/90 px-4 py-3 rounded-2xl border border-teal-500/30 text-xs">
                 <ShieldCheck className="w-6 h-6 text-teal-400 shrink-0" />
                 <div>
-                  <span className="font-extrabold text-white block">Escrow Milestone Protection</span>
-                  <span className="text-[11px] text-slate-400">Funds release upon photo sign-off</span>
+                  <span className="font-extrabold text-white block">Customer inspection</span>
+                  <span className="text-[11px] text-slate-400">Digital work approval</span>
                 </div>
               </div>
             </div>

@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
-const SECRET_KEY = new TextEncoder().encode(
-  process.env.JWT_SECRET || "tradebridge-commercial-secure-jwt-key-32bytes-secret"
-);
+import { sessionKey } from "./lib/auth/key";
 
 const COOKIE_NAME = "tradebridge_session";
 
@@ -15,7 +13,7 @@ export async function middleware(request: NextRequest) {
   let session: { userId: string; role: "CUSTOMER" | "ADMIN" } | null = null;
   if (token) {
     try {
-      const { payload } = await jwtVerify(token, SECRET_KEY);
+      const { payload } = await jwtVerify(token, sessionKey());
       session = payload as unknown as { userId: string; role: "CUSTOMER" | "ADMIN" };
     } catch {
       session = null;

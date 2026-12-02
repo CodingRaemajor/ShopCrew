@@ -2,9 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
-const SECRET_KEY = new TextEncoder().encode(
-  process.env.JWT_SECRET || "tradebridge-commercial-secure-jwt-key-32bytes-secret"
-);
+import { sessionKey } from "./key";
 
 export const COOKIE_NAME = "tradebridge_session";
 
@@ -20,13 +18,15 @@ export async function signToken(payload: SessionPayload): Promise<string> {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(SECRET_KEY);
+    .sign(sessionKey());
 }
 
 export async function verifyToken(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
-    return payload as unknown as SessionPayload;
+    const { payload } = await jwtVerify(token, sessionKey());
+    if (typeof payload.userId !== "string" || !payload.userId || typeof payload.name !== "string" ||
+        typeof payload.email !== "string" || (payload.role !== "CUSTOMER" && payload.role !== "ADMIN")) return null;
+    return { userId: payload.userId, role: payload.role, email: payload.email, name: payload.name };
   } catch {
     return null;
   }

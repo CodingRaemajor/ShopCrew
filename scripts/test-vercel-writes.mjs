@@ -60,7 +60,7 @@ async function testWrites() {
           jobId: testJobId,
           laborCost: 250,
           partsEstimate: 100,
-          earliestEta: "Within 1 Hour",
+          earliestEta: [60, 90].map(minutes => new Date(Date.now() + minutes * 60000).toISOString()).join("/"),
           warrantyNotes: "90-day parts and labor warranty",
           notes: "Testing diagnostic scope",
         }),
@@ -90,14 +90,23 @@ async function testWrites() {
         if (!acceptRes.ok) {
           console.error("🚨 Accept quote error:", acceptData);
         } else {
-          console.log("✓ Quote accepted & escrow locked successfully!", acceptData.success);
+          console.log("✓ Quote accepted and arrival scheduled.", acceptData.success);
         }
       } catch (err) {
         console.error("🚨 Accept quote exception:", err);
       }
     }
 
-    // Test Customer: Digital Sign-off & Escrow Release
+    // The assigned contractor must record arrival and completion before customer inspection.
+    for (const status of ["IN_PROGRESS", "COMPLETED"]) {
+      const progress = await fetch(`${BASE_URL}/api/jobs/${testJobId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Cookie: adminCookie },
+        body: JSON.stringify({ status }),
+      });
+      if (!progress.ok) throw new Error("Dispatch transition failed: " + status);
+    }
+    // Test customer inspection
     console.log(`\n6. Testing Digital Customer Sign-Off (Customer PATCH /api/jobs/${testJobId})...`);
     try {
       const signOffRes = await fetch(`${BASE_URL}/api/jobs/${testJobId}`, {
@@ -110,7 +119,7 @@ async function testWrites() {
       if (!signOffRes.ok) {
         console.error("🚨 Customer sign-off error:", signOffData);
       } else {
-        console.log("✓ Customer sign-off & escrow released successfully!");
+        console.log("✓ Customer inspection recorded.");
       }
     } catch (err) {
       console.error("🚨 Customer sign-off exception:", err);

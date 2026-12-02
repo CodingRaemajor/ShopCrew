@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { canadianPostalCode } from "@/lib/postalCode";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { signToken, COOKIE_NAME } from "@/lib/auth/session";
@@ -35,7 +36,9 @@ export async function POST(request: Request) {
     let newUser;
 
     if (role === "CUSTOMER") {
-      const { companyName, storeType, address, city, state, zipCode, locationName } = data;
+      const { companyName, storeType, address, city, state, locationName } = data;
+      const zipCode = canadianPostalCode(data.zipCode);
+      if (!zipCode) return NextResponse.json({ error: "Enter a valid Canadian postal code." }, { status: 400 });
 
       newUser = await prisma.user.create({
         data: {
@@ -49,18 +52,18 @@ export async function POST(request: Request) {
               companyName: companyName || `${name}'s Commercial Business`,
               storeType: storeType || "Retail / Convenience",
               address: address || "100 Main St",
-              city: city || "Metro City",
-              state: state || "IL",
-              zipCode: zipCode || "60601",
+              city: city || "Regina",
+              state: state || "SK",
+              zipCode: zipCode || "",
               phone: phone || "(555) 000-0000",
               locations: {
                 create: [
                   {
                     name: locationName || "Primary Store Location",
                     address: address || "100 Main St",
-                    city: city || "Metro City",
-                    state: state || "IL",
-                    zipCode: zipCode || "60601",
+                    city: city || "Regina",
+                    state: state || "SK",
+                    zipCode: zipCode || "",
                     contactPerson: name,
                     contactPhone: phone || "(555) 000-0000",
                     accessNotes: "Standard commercial entrance",
@@ -111,9 +114,9 @@ export async function POST(request: Request) {
               companyName: companyName || `${name}'s Commercial Trades`,
               licenseNumber: licenseNumber || (isVerified ? "LIC-COMMERCIAL-VERIFIED" : "UNVERIFIED-INDEPENDENT"),
               insuranceCarrier: insuranceCarrier || (isVerified ? "Commercial General Liability ($1M)" : "Standard Business Operations"),
-              city: city || "Metro City",
-              state: state || "IL",
-              zipCode: zipCode || "60601",
+              city: city || "Regina",
+              state: state || "SK",
+              zipCode: zipCode || "",
               emergencyAvailable: emergencyAvailable !== undefined ? emergencyAvailable : true,
               serviceRadiusMiles: serviceRadiusMiles ? parseInt(serviceRadiusMiles) : 35,
               isVerified,

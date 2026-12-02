@@ -1,3 +1,5 @@
+import { JobActions } from "@/components/JobActions";
+import { arrivalLabel } from "@/lib/arrival";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -63,6 +65,12 @@ export default async function CustomerDashboardPage() {
 
   return (
     <div className="space-y-8 font-sans">
+      <JobActions actions={jobs.filter(job => job.status === "QUOTED" || (job.status === "COMPLETED" && !job.customerSignOff)).map(job => ({
+        id: job.id, title: job.title, branch: job.storeLocation?.name || "Main branch",
+        time: job.status === "QUOTED" ? "Choose an arrival window from the bids" : arrivalLabel(job.quotes.find(q => q.status === "ACCEPTED")?.earliestEta),
+        label: job.status === "QUOTED" ? "Compare quotes" : "Approve finished work",
+        href: "/customer/jobs/" + job.id + (job.status === "QUOTED" ? "#quotes" : "#inspection"),
+      }))} />
       {/* Facilities Operations Banner */}
       <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>

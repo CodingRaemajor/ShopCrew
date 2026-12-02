@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const { passcode } = await request.json();
     const expected = getDevPasscode();
 
-    if (typeof passcode !== "string" || passcode.trim() !== expected) {
+    if (!expected || typeof passcode !== "string" || passcode.trim() !== expected) {
       return NextResponse.json(
         { error: "Invalid passcode. Please enter the correct authorization code." },
         { status: 401 }

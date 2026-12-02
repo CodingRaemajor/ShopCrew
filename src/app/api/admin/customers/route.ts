@@ -26,7 +26,7 @@ export async function GET() {
 
     // Fetch all store owners
     const storeCustomers = await prisma.user.findMany({
-      where: { role: "CUSTOMER" },
+      where: { role: "CUSTOMER", jobs: { some: { quotes: { some: { providerId, status: "ACCEPTED" } } } } },
       include: {
         storeProfile: {
           include: {
@@ -34,6 +34,8 @@ export async function GET() {
           },
         },
         jobs: {
+          where: { quotes: { some: { providerId, status: "ACCEPTED" } } },
+          orderBy: { createdAt: "desc" },
           include: {
             quotes: {
               where: { providerId },

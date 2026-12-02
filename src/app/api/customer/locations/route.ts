@@ -1,3 +1,4 @@
+import { canadianPostalCode } from "@/lib/postalCode";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -59,14 +60,18 @@ export async function POST(request: Request) {
       );
     }
 
+    const postal = canadianPostalCode(zipCode);
+    if (!postal) {
+      return NextResponse.json({ error: "Enter a valid Canadian postal code." }, { status: 400 });
+    }
     const location = await prisma.storeLocation.create({
       data: {
         storeProfileId: user.storeProfile.id,
         name,
         address,
         city,
-        state: state || "IL",
-        zipCode: zipCode || "60601",
+        state: state || "SK",
+        zipCode: postal,
         contactPerson: contactPerson || session.name,
         contactPhone: contactPhone || user.phone || "(555) 000-0000",
         accessNotes: accessNotes || null,

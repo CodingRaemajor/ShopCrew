@@ -58,7 +58,7 @@ function RegisterForm() {
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("Regina");
   const [state, setState] = useState("SK");
-  const [zipCode, setZipCode] = useState("S4P 3Y2");
+  const [zipCode, setZipCode] = useState("");
 
   // Contractor specific
   const [licenseNumber, setLicenseNumber] = useState("");
@@ -408,7 +408,7 @@ function RegisterForm() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">
-                        State
+                        Province
                       </label>
                       <input
                         type="text"
@@ -419,10 +419,11 @@ function RegisterForm() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">
-                        ZIP
+                        Postal code
                       </label>
                       <input
                         type="text"
+                        required placeholder="S4P 0A1"
                         value={zipCode}
                         onChange={(e) => setZipCode(e.target.value)}
                         className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm"

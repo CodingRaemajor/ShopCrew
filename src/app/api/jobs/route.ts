@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
+import { participant } from "@/lib/jobAccess";
+import type { Prisma } from "@prisma/client";
+
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
@@ -10,72 +13,50 @@ export async function GET(request: Request) {
     const status = searchParams.get("status");
     const tradeCategory = searchParams.get("tradeCategory");
     const urgency = searchParams.get("urgency");
-    const customerOnly = searchParams.get("customerOnly") === "true";
-    const adminTradesOnly = searchParams.get("adminTradesOnly") === "true";
-
     const session = await getSession();
-
-    const where: any = {};
-
-    if (status) {
-      where.status = status;
-    }
-
-    if (tradeCategory) {
-      where.tradeCategory = tradeCategory;
-    }
-
-    if (urgency) {
-      where.urgency = urgency;
-    }
-
-    if (customerOnly && session?.userId) {
-      where.customerId = session.userId;
-    }
-
-    if (adminTradesOnly && session?.userId) {
-      const adminUser = await prisma.user.findUnique({
-        where: { id: session.userId },
-        include: {
-          providerProfile: {
-            include: { trades: true },
-          },
-        },
+    if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+    const filters: Prisma.JobWhereInput = {
+      status: status || undefined, tradeCategory: tradeCategory || undefined, urgency: urgency || undefined,
+    };
+    const queue = searchParams.get("queue");
+    if (session.role === "ADMIN" && queue !== "dispatch") {
+      const provider = await prisma.serviceProviderProfile.findUnique({
+        where: { userId: session.userId }, select: { id: true, trades: { select: { tradeCategory: true } } },
       });
-
-      if (adminUser?.providerProfile?.trades) {
-        const trades = adminUser.providerProfile.trades.map((t) => t.tradeCategory);
-        where.tradeCategory = { in: trades };
-      }
+      if (!provider) return NextResponse.json({ jobs: [] });
+      const invitations = queue === "invitations";
+      const matchTrades = !invitations && searchParams.get("adminTradesOnly") === "true";
+      const jobs = await prisma.job.findMany({
+        where: { AND: [filters, { status: { in: ["OPEN", "QUOTED"] },
+          targetProviderId: invitations ? provider.id : null,
+          tradeCategory: matchTrades ? { in: provider.trades.map(t => t.tradeCategory) } : undefined,
+        }] },
+        select: {
+          id: true, title: true, tradeCategory: true, urgency: true, status: true, description: true,
+          createdAt: true, budgetMin: true, budgetMax: true, preferredTimeWindow: true, photoUrl: true,
+          storeLocation: { select: { name: true, city: true, state: true } },
+          customer: { select: { storeProfile: { select: { companyName: true } } } },
+          quotes: { where: { providerId: provider.id }, select: { id: true, status: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+      return NextResponse.json({ jobs });
     }
-
+    const dispatch = session.role === "ADMIN";
     const jobs = await prisma.job.findMany({
-      where,
-      include: {
-        storeLocation: true,
-        customer: {
-          select: {
-            name: true,
-            email: true,
-            phone: true,
-            storeProfile: true,
-          },
-        },
-        quotes: {
-          include: {
-            provider: true,
-          },
-        },
-        comments: {
-          orderBy: { createdAt: "asc" },
-        },
-        invoice: true,
-        review: true,
-        agreement: true,
+      where: { AND: [filters, participant(session), dispatch ? { status: { in: ["SCHEDULED", "IN_PROGRESS", "COMPLETED"] } } : {}] },
+      select: {
+        id: true, title: true, tradeCategory: true, urgency: true, status: true, description: true,
+        accessNotes: true, customerId: true, storeLocationId: true, customerSignOff: true,
+        scheduledDate: true, completedAt: true, createdAt: true, completionPhotoUrl: true,
+        storeLocation: { select: { name: true, address: true } },
+        customer: { select: { name: true, phone: true, storeProfile: { select: { companyName: true } } } },
+        quotes: { where: dispatch ? { provider: { userId: session.userId }, status: "ACCEPTED" } : {},
+          select: { id: true, status: true, laborCost: true, partsEstimate: true, totalAmount: true, earliestEta: true } },
+        invoice: { select: { id: true } }, agreement: { select: { status: true } },
       },
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ completedAt: { sort: "asc", nulls: "first" } }, { scheduledDate: { sort: "asc", nulls: "last" } }, { createdAt: "desc" }],
     });
-
     return NextResponse.json({ jobs });
   } catch (error: any) {
     console.error("Get jobs error:", error);
@@ -132,6 +113,9 @@ export async function POST(request: Request) {
       locationId = user?.storeProfile?.locations[0]?.id || null;
     }
 
+    if (locationId && !await prisma.storeLocation.count({ where: { id: locationId, storeProfile: { userId: session.userId } } })) {
+      return NextResponse.json({ error: "Choose one of your branches." }, { status: 400 });
+    }
     const job = await prisma.job.create({
       data: {
         title,
@@ -148,12 +132,7 @@ export async function POST(request: Request) {
         accessNotes: accessNotes || null,
         photoUrl: photoUrl || null,
       },
-      include: {
-        storeLocation: true,
-        customer: {
-          include: { storeProfile: true },
-        },
-      },
+      select: { id: true },
     });
 
     return NextResponse.json({ success: true, job }, { status: 201 });

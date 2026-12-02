@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
+import { invoiceDetails, invoiceOwner, wonBy } from "@/lib/jobAccess";
+
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
@@ -11,34 +13,9 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
     }
 
-    const where: any = {};
-    if (session.role === "CUSTOMER") {
-      where.customerId = session.userId;
-    } else {
-      const user = await prisma.user.findUnique({
-        where: { id: session.userId },
-        include: { providerProfile: true },
-      });
-      if (user?.providerProfile) {
-        where.providerId = user.providerProfile.id;
-      }
-    }
-
     const invoices = await prisma.invoice.findMany({
-      where,
-      include: {
-        job: {
-          include: {
-            storeLocation: true,
-          },
-        },
-        provider: true,
-        customer: {
-          include: {
-            storeProfile: true,
-          },
-        },
-      },
+      where: invoiceOwner(session),
+      include: invoiceDetails,
       orderBy: { issuedAt: "desc" },
     });
 
@@ -81,8 +58,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const job = await prisma.job.findUnique({
-      where: { id: jobId },
+    const job = await prisma.job.findFirst({
+      where: { id: jobId, ...wonBy(session.userId), status: { in: ["IN_PROGRESS", "COMPLETED"] } },
       include: { invoice: true },
     });
 
@@ -99,6 +76,9 @@ export async function POST(request: Request) {
 
     const labor = parseFloat(laborTotal);
     const parts = parseFloat(partsTotal);
+    if (![labor, parts, Number(taxRate)].every(n => Number.isFinite(n) && n >= 0)) {
+      return NextResponse.json({ error: "Invoice amounts must be nonnegative numbers." }, { status: 400 });
+    }
     const subtotal = labor + parts;
     const tax = Math.round(subtotal * parseFloat(taxRate) * 100) / 100;
     const totalAmount = Math.round((subtotal + tax) * 100) / 100;

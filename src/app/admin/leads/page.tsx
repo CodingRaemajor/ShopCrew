@@ -21,6 +21,7 @@ import { TRADE_CATEGORIES } from "@/lib/constants";
 export default function AdminLeadsPage() {
   const [jobs, setJobs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [queue, setQueue] = useState<"leads" | "invitations">("leads");
   const [filterMyTrades, setFilterMyTrades] = useState(true);
   const [urgencyFilter, setUrgencyFilter] = useState("ALL");
   const [tradeFilter, setTradeFilter] = useState("ALL");
@@ -29,7 +30,8 @@ export default function AdminLeadsPage() {
   const [selectedJobForQuote, setSelectedJobForQuote] = useState<any>(null);
   const [laborCost, setLaborCost] = useState("");
   const [partsEstimate, setPartsEstimate] = useState("");
-  const [earliestEta, setEarliestEta] = useState("");
+  const [arrivalStart, setArrivalStart] = useState("");
+  const [arrivalEnd, setArrivalEnd] = useState("");
   const [warrantyNotes, setWarrantyNotes] = useState("90-day commercial parts and labor guarantee.");
   const [notes, setNotes] = useState("");
   const [submittingQuote, setSubmittingQuote] = useState(false);
@@ -39,7 +41,7 @@ export default function AdminLeadsPage() {
   const loadLeads = async () => {
     try {
       setLoading(true);
-      const url = `/api/jobs?${filterMyTrades ? "adminTradesOnly=true" : ""}`;
+      const url = `/api/jobs?queue=${queue}&${filterMyTrades ? "adminTradesOnly=true" : ""}`;
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
@@ -54,17 +56,14 @@ export default function AdminLeadsPage() {
 
   useEffect(() => {
     loadLeads();
-  }, [filterMyTrades]);
+  }, [filterMyTrades, queue]);
 
   const openQuoteModal = (job: any) => {
     setSelectedJobForQuote(job);
     setLaborCost(job.budgetMin ? String(job.budgetMin * 0.6) : "350");
     setPartsEstimate(job.budgetMin ? String(job.budgetMin * 0.4) : "150");
-    setEarliestEta(
-      job.urgency === "EMERGENCY"
-        ? "Within 45 Minutes (Emergency Tech Dispatched)"
-        : "Tomorrow 7:30 AM before store opening"
-    );
+    setArrivalStart("");
+    setArrivalEnd("");
     setNotes(
       `Includes on-site diagnostic, commercial code compliance inspection, and repairs for ${job.tradeCategory}.`
     );
@@ -86,7 +85,7 @@ export default function AdminLeadsPage() {
           jobId: selectedJobForQuote.id,
           laborCost: parseFloat(laborCost) || 0,
           partsEstimate: parseFloat(partsEstimate) || 0,
-          earliestEta,
+          earliestEta: [arrivalStart, arrivalEnd].map(time => new Date(time + ":00-06:00").toISOString()).join("/"),
           warrantyNotes,
           notes,
         }),
@@ -132,7 +131,7 @@ export default function AdminLeadsPage() {
         </div>
 
         {/* Toggle My Trades vs All Platform Trades */}
-        <div className="flex items-center gap-2 p-1 bg-slate-900 border border-slate-800 rounded-xl">
+        <div hidden={queue !== "leads"} className={queue !== "leads" ? "hidden" : "flex items-center gap-2 p-1 bg-slate-900 border border-slate-800 rounded-xl"}>
           <button
             type="button"
             onClick={() => setFilterMyTrades(true)}
@@ -158,6 +157,11 @@ export default function AdminLeadsPage() {
         </div>
       </div>
 
+      <nav aria-label="Lead queues" className="flex gap-4 text-sm font-semibold">
+        <button aria-pressed={queue === "leads"} onClick={() => setQueue("leads")} className={queue === "leads" ? "text-emerald-400 underline" : ""}>Open leads</button>
+        <button aria-pressed={queue === "invitations"} onClick={() => setQueue("invitations")} className={queue === "invitations" ? "text-emerald-400 underline" : ""}>Direct invitations</button>
+        <a href="/admin/jobs">Won work →</a>
+      </nav>
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center gap-2 pb-2 text-xs">
         <span className="font-bold uppercase tracking-wider text-slate-500 mr-2">Filter:</span>
@@ -287,7 +291,7 @@ export default function AdminLeadsPage() {
                       className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-4 rounded-xl transition-all shadow-sm"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>Submit Itemized Quote</span>
+                      <span>{job.quotes.some((quote: { status: string }) => quote.status === "PENDING") ? "Revise your submitted quote" : "Submit itemized quote"}</span>
                     </button>
                   </div>
                 </div>
@@ -297,17 +301,7 @@ export default function AdminLeadsPage() {
                   {job.description}
                 </p>
 
-                {/* Commercial Access Notes Callout */}
-                {job.accessNotes && (
-                  <div className="p-3 bg-amber-950/20 border border-amber-800/40 rounded-xl text-xs text-amber-200/90 flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-amber-300">Commercial Site Access Notes:</strong>
-                      <span>{job.accessNotes}</span>
-                    </div>
-                  </div>
-                )}
-
+                {job.preferredTimeWindow && <p className="text-sm">Requested arrival · {job.preferredTimeWindow}</p>}
                 {/* Photo Attachment if present */}
                 {job.photoUrl && (
                   <div className="flex items-center gap-3 pt-2">
@@ -402,17 +396,11 @@ export default function AdminLeadsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Earliest Arrival ETA *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={earliestEta}
-                    onChange={(e) => setEarliestEta(e.target.value)}
-                    placeholder="e.g. Within 45 Minutes (Tech: Carlos Mendez)"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
-                  />
+                  <fieldset className="grid gap-2">
+                    <legend className="text-xs font-semibold">Arrival window (Regina time)</legend>
+                    <label>From <input type="datetime-local" required value={arrivalStart} onChange={e => setArrivalStart(e.target.value)} className="bg-slate-950 p-2" /></label>
+                    <label>Until <input type="datetime-local" required min={arrivalStart} value={arrivalEnd} onChange={e => setArrivalEnd(e.target.value)} className="bg-slate-950 p-2" /></label>
+                  </fieldset>
                 </div>
 
                 <div>

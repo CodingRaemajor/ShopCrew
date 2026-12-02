@@ -50,11 +50,10 @@ export async function GET() {
         orderBy: { updatedAt: "desc" },
         select: {
           id: true,
-          title: true,
           tradeCategory: true,
           urgency: true,
           updatedAt: true,
-          storeLocation: { select: { name: true, city: true } },
+          storeLocation: { select: { city: true } },
         },
       }),
       prisma.quote.findMany({
@@ -63,12 +62,11 @@ export async function GET() {
         orderBy: { updatedAt: "desc" },
         select: {
           id: true,
-          totalAmount: true,
           updatedAt: true,
           job: {
             select: {
-              title: true,
-              storeLocation: { select: { name: true, city: true } },
+              tradeCategory: true,
+              storeLocation: { select: { city: true } },
             },
           },
         },
@@ -79,10 +77,10 @@ export async function GET() {
         orderBy: { updatedAt: "desc" },
         select: {
           id: true,
-          title: true,
+          tradeCategory: true,
           billingCadence: true,
           updatedAt: true,
-          storeLocation: { select: { name: true, city: true } },
+          storeLocation: { select: { city: true } },
         },
       }),
       prisma.serviceProviderProfile.findMany({
@@ -105,11 +103,9 @@ export async function GET() {
       recentActivities.push({
         id: `quote-${q.id}`,
         type: "ACCEPTED",
-        title: `Quote Accepted ($${q.totalAmount.toFixed(2)} CAD)`,
-        detail: q.job.title,
-        location: q.job.storeLocation
-          ? `${q.job.storeLocation.name} • ${q.job.storeLocation.city}`
-          : "Regina, SK",
+        title: "Contractor booked",
+        detail: q.job.tradeCategory,
+        location: q.job.storeLocation?.city || "Regina, SK",
         timeAgo: formatRelativeTime(q.updatedAt),
       });
     }
@@ -119,10 +115,8 @@ export async function GET() {
         id: `job-${job.id}`,
         type: "DISPATCH",
         title: `${job.tradeCategory} ${job.urgency === "EMERGENCY" ? "Emergency Dispatch" : "Work Order"}`,
-        detail: job.title,
-        location: job.storeLocation
-          ? `${job.storeLocation.name} • ${job.storeLocation.city}`
-          : "Regina, SK",
+        detail: "Service request received",
+        location: job.storeLocation?.city || "Regina, SK",
         timeAgo: formatRelativeTime(job.updatedAt),
       });
     }
@@ -143,10 +137,8 @@ export async function GET() {
         id: `agr-${agr.id}`,
         type: "AGREEMENT",
         title: `${agr.billingCadence} Preventive Maintenance Active`,
-        detail: agr.title,
-        location: agr.storeLocation
-          ? `${agr.storeLocation.name} • ${agr.storeLocation.city}`
-          : "Regina, SK",
+        detail: agr.tradeCategory,
+        location: agr.storeLocation?.city || "Regina, SK",
         timeAgo: formatRelativeTime(agr.updatedAt),
       });
     }

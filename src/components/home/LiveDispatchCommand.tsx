@@ -286,7 +286,7 @@ export default function LiveDispatchCommand() {
               ? "TECH EN ROUTE"
               : stage === "ON_SITE"
               ? "ON-SITE REPAIR"
-              : "ESCROW RELEASED"}
+              : "WORK APPROVED"}
           </span>
         </div>
       </div>
@@ -456,12 +456,12 @@ export default function LiveDispatchCommand() {
                     {stage === "SIGNED_OFF" ? (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>ESCROW RELEASED</span>
+                        <span>WORK APPROVED</span>
                       </>
                     ) : (
                       <>
                         <Lock className="w-3.5 h-3.5 text-amber-400" />
-                        <span>ESCROW HELD: ${awardedTotal.toFixed(2)} CAD</span>
+                        <span>QUOTE ACCEPTED: ${awardedTotal.toFixed(2)} CAD</span>
                       </>
                     )}
                   </div>
@@ -521,7 +521,7 @@ export default function LiveDispatchCommand() {
                     <div className="text-xs text-slate-300">
                       {stage === "EN_ROUTE"
                         ? "Technician is navigating Regina corridor. You can skip ahead to simulate inspection sign-off:"
-                        : "Repair complete! Inspect before/after photos and release TradeBridge Escrow:"}
+                        : "Repair complete! Inspect before/after photos and approve the completed work:"}
                     </div>
                     <button
                       type="button"

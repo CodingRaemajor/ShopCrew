@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
+import { arrivalWindow } from "@/lib/arrival";
+
 export async function POST(request: Request) {
   try {
     const session = await getSession();
@@ -34,31 +36,30 @@ export async function POST(request: Request) {
       );
     }
 
-    const job = await prisma.job.findUnique({
-      where: { id: jobId },
-    });
-
-    if (!job) {
-      return NextResponse.json({ error: "Job not found." }, { status: 404 });
+    const window = arrivalWindow(earliestEta);
+    if (!window || window.from <= new Date()) {
+      return NextResponse.json({ error: "Choose a future arrival window." }, { status: 400 });
     }
-
-    if (job.status !== "OPEN" && job.status !== "QUOTED") {
-      return NextResponse.json(
-        { error: `Cannot submit quote for job with status ${job.status}.` },
-        { status: 400 }
-      );
-    }
-
     const labor = parseFloat(laborCost);
     const parts = parseFloat(partsEstimate);
     const totalAmount = labor + parts;
 
-    // Create quote and update job status to QUOTED if currently OPEN
+    if (![labor, parts].every(n => Number.isFinite(n) && n >= 0)) {
+      return NextResponse.json({ error: "Quote amounts must be nonnegative numbers." }, { status: 400 });
+    }
+    const providerId = user.providerProfile.id;
     const quote = await prisma.$transaction(async (tx) => {
+      const eligible = await tx.job.updateMany({
+        where: { id: jobId, status: { in: ["OPEN", "QUOTED"] },
+          OR: [{ targetProviderId: null }, { targetProviderId: providerId }],
+        }, data: { status: "QUOTED" },
+      });
+      if (!eligible.count) return null;
+      await tx.quote.updateMany({ where: { jobId, providerId, status: "PENDING" }, data: { status: "DECLINED" } });
       const createdQuote = await tx.quote.create({
         data: {
           jobId,
-          providerId: user.providerProfile!.id,
+          providerId,
           laborCost: labor,
           partsEstimate: parts,
           totalAmount,
@@ -72,16 +73,10 @@ export async function POST(request: Request) {
         },
       });
 
-      if (job.status === "OPEN") {
-        await tx.job.update({
-          where: { id: jobId },
-          data: { status: "QUOTED" },
-        });
-      }
-
       return createdQuote;
     });
 
+    if (!quote) return NextResponse.json({ error: "This job is no longer accepting quotes." }, { status: 409 });
     return NextResponse.json({ success: true, quote }, { status: 201 });
   } catch (error: any) {
     console.error("Submit quote error:", error);

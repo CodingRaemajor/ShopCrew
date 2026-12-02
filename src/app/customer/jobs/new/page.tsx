@@ -68,35 +68,48 @@ function NewJobForm() {
     }
   }, [searchParams]);
 
+  const repeatId = searchParams.get("repeat");
+  const [preparing, setPreparing] = useState(true);
+  const [previousProvider, setPreviousProvider] = useState("");
   // Fetch customer locations
   useEffect(() => {
-    async function fetchLocations() {
+    let active = true;
+    setPreparing(true);
+    async function prepare() {
       try {
-        const res = await fetch("/api/customer/locations");
-        if (res.ok) {
-          const data = await res.json();
-          setLocations(data.locations || []);
-          if (data.locations && data.locations.length > 0) {
-            setStoreLocationId(data.locations[0].id);
-            // Autofill location access notes if present
-            if (data.locations[0].accessNotes) {
-              setAccessNotes(data.locations[0].accessNotes);
-            }
-          }
+        const [locationsRes, jobRes] = await Promise.all([
+          fetch("/api/customer/locations"),
+          repeatId ? fetch("/api/jobs/" + encodeURIComponent(repeatId)) : null,
+        ]);
+        if (!locationsRes.ok || (jobRes && !jobRes.ok)) throw new Error("Could not load booking details.");
+        const { locations } = await locationsRes.json();
+        const prior = jobRes ? (await jobRes.json()).job : null;
+        if (!active) return;
+        setLocations(locations);
+        const branch = prior ? locations.find((location: { id: string }) => location.id === prior.storeLocationId) : locations[0];
+        setStoreLocationId(branch?.id || "");
+        setAccessNotes((branch && prior?.accessNotes) || branch?.accessNotes || "");
+        if (prior?.status === "COMPLETED") {
+          setTitle(prior.title);
+          setTradeCategory(prior.tradeCategory);
+          setDescription(prior.description);
+          const provider = prior.quotes.find((q: { status: string }) => q.status === "ACCEPTED")?.provider;
+          setTargetProviderId(provider?.id || null);
+          setPreviousProvider(provider?.companyName || "");
         }
-      } catch (err) {
-        console.error("Failed to load locations", err);
+      } catch {
+        if (active) setError("Booking details could not be loaded. Review the fields before submitting.");
+      } finally {
+        if (active) setPreparing(false);
       }
     }
-    fetchLocations();
-  }, []);
+    prepare();
+    return () => { active = false; };
+  }, [repeatId]);
 
   const handleLocationChange = (locId: string) => {
     setStoreLocationId(locId);
-    const loc = locations.find((l) => l.id === locId);
-    if (loc?.accessNotes && !accessNotes) {
-      setAccessNotes(loc.accessNotes);
-    }
+    setAccessNotes(locations.find(location => location.id === locId)?.accessNotes || "");
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -192,7 +205,9 @@ function NewJobForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-8">
+      {preparing ? <p role="status">Loading branch and booking details…</p> : null}
+      {previousProvider && targetProviderId && <p>Inviting {previousProvider} · <button type="button" className="underline" onClick={() => setTargetProviderId(null)}>Open to other contractors</button></p>}
+      <form hidden={preparing} onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-8">
         {/* Section 1: Urgency & Trade */}
         <div className="space-y-4">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -261,10 +276,12 @@ function NewJobForm() {
                 Store Location / Branch *
               </label>
               <select
+                required={locations.length > 0}
                 value={storeLocationId}
                 onChange={(e) => handleLocationChange(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               >
+                {!storeLocationId && <option value="">Choose branch</option>}
                 {locations.map((loc) => (
                   <option key={loc.id} value={loc.id}>
                     {loc.name} ({loc.address}, {loc.city})
@@ -439,7 +456,7 @@ function NewJobForm() {
 
           <button
             type="submit"
-            disabled={loading || uploading}
+            disabled={preparing || loading || uploading}
             className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md disabled:opacity-50"
           >
             {loading ? (

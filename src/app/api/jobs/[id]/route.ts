@@ -2,39 +2,26 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
+import { participant, providerSummary, wonBy } from "@/lib/jobAccess";
+
 export async function GET(
   request: Request,
   { params }: { params: { id: string } }
 ) {
   try {
-    const job = await prisma.job.findUnique({
-      where: { id: params.id },
+    const session = await getSession();
+    if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+    const job = await prisma.job.findFirst({
+      where: { id: params.id, ...participant(session) },
       include: {
-        storeLocation: true,
-        customer: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            phone: true,
-            storeProfile: {
-              include: { locations: true },
-            },
-          },
-        },
-        targetProvider: true,
+        storeLocation: { select: { id: true, name: true, address: true, city: true } },
+        targetProvider: { select: providerSummary },
         quotes: {
-          include: {
-            provider: true,
-          },
-          orderBy: { createdAt: "asc" },
+          where: session.role === "ADMIN" ? { provider: { userId: session.userId } } : {},
+          include: { provider: { select: providerSummary } }, orderBy: { createdAt: "asc" },
         },
-        comments: {
-          orderBy: { createdAt: "asc" },
-        },
-        invoice: true,
-        review: true,
-        agreement: true,
+        comments: { orderBy: { createdAt: "asc" } }, invoice: { select: { id: true, totalAmount: true } },
+        review: true, agreement: true,
       },
     });
 
@@ -63,76 +50,51 @@ export async function PATCH(
     }
 
     const data = await request.json();
-    const {
-      status,
-      scheduledDate,
-      completedAt,
-      accessNotes,
-      description,
-      title,
-      completionNotes,
-      beforePhotoUrl,
-      completionPhotoUrl,
-      customerSignOff,
-    } = data;
-
-    const existingJob = await prisma.job.findUnique({
-      where: { id: params.id },
-    });
-
-    if (!existingJob) {
-      return NextResponse.json({ error: "Job not found." }, { status: 404 });
+    const where = { id: params.id, ...participant(session) };
+    if (session.role === "CUSTOMER" && data.customerSignOff === true) {
+      const approved = await prisma.$transaction(async tx => {
+        const result = await tx.job.updateMany({
+          where: { ...where, status: "COMPLETED", customerSignOff: false },
+          data: { customerSignOff: true, customerSignOffAt: new Date(), escrowStatus: "RELEASED" },
+        });
+        if (result.count) await tx.jobComment.create({ data: {
+          jobId: params.id, authorId: session.userId, authorRole: session.role,
+          authorName: session.name, content: "Customer inspected and approved the completed work.",
+        } });
+        return result.count || await tx.job.count({ where: { ...where, status: "COMPLETED", customerSignOff: true } });
+      });
+      if (approved) return NextResponse.json({ success: true });
     }
-
-    const updateData: any = {};
-    if (status) updateData.status = status;
-    if (scheduledDate) updateData.scheduledDate = new Date(scheduledDate);
-    if (completedAt) updateData.completedAt = new Date(completedAt);
-    if (accessNotes !== undefined) updateData.accessNotes = accessNotes;
-    if (description) updateData.description = description;
-    if (title) updateData.title = title;
-    if (completionNotes !== undefined) updateData.completionNotes = completionNotes;
-    if (beforePhotoUrl !== undefined) updateData.beforePhotoUrl = beforePhotoUrl;
-    if (completionPhotoUrl !== undefined) updateData.completionPhotoUrl = completionPhotoUrl;
-
-    if (customerSignOff) {
-      updateData.customerSignOff = true;
-      updateData.customerSignOffAt = new Date();
-      updateData.escrowStatus = "RELEASED";
-    }
-
-    if (status === "COMPLETED" && !completedAt) {
-      updateData.completedAt = new Date();
-    }
-
-    const updatedJob = await prisma.job.update({
-      where: { id: params.id },
-      data: updateData,
-      include: {
-        storeLocation: true,
-        quotes: {
-          include: { provider: true },
+    if (session.role === "CUSTOMER" && data.customerSignOff === undefined &&
+        [data.title, data.description, data.accessNotes].some(value => typeof value === "string")) {
+      const edited = await prisma.job.updateMany({
+        where: { ...where, status: { in: ["OPEN", "QUOTED"] } },
+        data: {
+          title: typeof data.title === "string" && data.title.trim() ? data.title.trim() : undefined,
+          description: typeof data.description === "string" && data.description.trim() ? data.description.trim() : undefined,
+          accessNotes: typeof data.accessNotes === "string" ? data.accessNotes : undefined,
         },
-      },
-    });
-
-    if (customerSignOff) {
-      try {
-        await prisma.jobComment.create({
+      });
+      if (edited.count) return NextResponse.json({ success: true });
+    }
+    if (session.role === "ADMIN") {
+      const start = data.status === "IN_PROGRESS";
+      const complete = data.status === "COMPLETED";
+      const notes = typeof data.completionNotes === "string" ? data.completionNotes : undefined;
+      const photo = typeof data.completionPhotoUrl === "string" && /^\/uploads\/[\w.-]+\.(png|jpe?g|webp|gif)$/i.test(data.completionPhotoUrl);
+      if (start || complete || photo || notes !== undefined) {
+        const result = await prisma.job.updateMany({
+          where: { id: params.id, ...wonBy(session.userId), status: start ? "SCHEDULED" : "IN_PROGRESS" },
           data: {
-            jobId: params.id,
-            authorId: session.userId,
-            authorName: session.name || "Customer",
-            authorRole: session.role || "CUSTOMER",
-            content: "✅ WORK INSPECTED & SIGNED OFF: Digital customer inspection approved. TradeBridge Escrow funds have been officially released to the contractor!",
+            status: start ? "IN_PROGRESS" : complete ? "COMPLETED" : undefined,
+            completedAt: complete ? new Date() : undefined,
+            completionPhotoUrl: photo ? data.completionPhotoUrl : undefined, completionNotes: notes,
           },
         });
-      } catch (commentErr) {
-        console.warn("Could not append signoff comment:", commentErr);
+        if (result.count) return NextResponse.json({ success: true });
       }
     }
-
-    return NextResponse.json({ success: true, job: updatedJob });
+    return NextResponse.json({ error: "This action is unavailable for this job." }, { status: 409 });
   } catch (error: any) {
     console.error("Update job error:", error);
     return NextResponse.json(
@@ -152,25 +114,12 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
     }
 
-    const job = await prisma.job.findUnique({
-      where: { id: params.id },
-    });
-
-    if (!job) {
-      return NextResponse.json({ error: "Job not found." }, { status: 404 });
-    }
-
-    if (job.customerId !== session.userId) {
-      return NextResponse.json({ error: "Forbidden." }, { status: 403 });
-    }
-
-    // Cancel job
-    const updatedJob = await prisma.job.update({
-      where: { id: params.id },
+    const cancelled = await prisma.job.updateMany({
+      where: { id: params.id, customerId: session.userId, status: { in: ["OPEN", "QUOTED"] } },
       data: { status: "CANCELLED" },
     });
-
-    return NextResponse.json({ success: true, job: updatedJob });
+    if (!cancelled.count) return NextResponse.json({ error: "Job cannot be cancelled." }, { status: 409 });
+    return NextResponse.json({ success: true });
   } catch (error: any) {
     console.error("Cancel job error:", error);
     return NextResponse.json(
