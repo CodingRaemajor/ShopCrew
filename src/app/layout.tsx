@@ -7,8 +7,8 @@ const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://shopcrew-tradebridge
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "SaskCrew Commercial | B2B Commercial Services Marketplace",
-    template: "%s | SaskCrew Commercial",
+    default: "TradeBridge Commercial | B2B Commercial Services Marketplace",
+    template: "%s | TradeBridge Commercial",
   },
   description:
     "Connecting retail stores, franchise operators, and small commercial facilities with verified local trade contractors (Plumbing, HVAC, Electrical, Security, and more) with transparent bidding and Net-30 commercial invoicing.",
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     "Net-30 commercial invoicing",
     "emergency commercial repair",
   ],
-  authors: [{ name: "SaskCrew Commercial Technologies" }],
-  creator: "SaskCrew Commercial",
-  publisher: "SaskCrew Commercial",
+  authors: [{ name: "TradeBridge Commercial Technologies" }],
+  creator: "TradeBridge Commercial",
+  publisher: "TradeBridge Commercial",
   robots: {
     index: true,
     follow: true,
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: baseUrl,
-    siteName: "SaskCrew Commercial",
-    title: "SaskCrew Commercial — B2B Facility Services Marketplace",
+    siteName: "TradeBridge Commercial",
+    title: "TradeBridge Commercial — B2B Facility Services Marketplace",
     description:
       "Connecting retail stores and commercial facilities with verified local trade contractors with side-by-side quote comparison, verified credentials, and Net-30 invoicing.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SaskCrew Commercial — B2B Facility Services Marketplace",
+    title: "TradeBridge Commercial — B2B Facility Services Marketplace",
     description:
       "Streamlined commercial facilities repair, multi-location store dispatch, verified contractor trust badges, and automated Net-30 invoicing.",
   },

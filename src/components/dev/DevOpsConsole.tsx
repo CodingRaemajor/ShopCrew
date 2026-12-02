@@ -187,7 +187,7 @@ export default function DevOpsConsole() {
           <div>
             <h2 className="text-base font-extrabold text-white flex items-center gap-2">
               <Database className="w-4 h-4 text-emerald-400" />
-              <span>SaskCrew Platform Ops &amp; Database Console</span>
+              <span>TradeBridge Platform Ops &amp; Database Console</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
               Live SQLite inspection, contractor verification approval queue, and multi-account session switching.

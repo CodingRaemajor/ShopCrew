@@ -1,8 +1,8 @@
-# SaskCrew Commercial — Regina & Saskatchewan B2B Facility Services Marketplace
+# TradeBridge Commercial — Regina & Saskatchewan B2B Facility Services Marketplace
 
-**SaskCrew Commercial** (`ShopCrew`) is a B2B commercial facilities marketplace and dispatch platform built for **Regina and Saskatchewan**, connecting retail store owners, grocery stores, restaurants, and commercial facilities (**Customers**) with vetted local trade contractors (**Contractors**).
+**TradeBridge Commercial** is a B2B commercial facilities marketplace and dispatch platform built for **Regina and Saskatchewan**, connecting retail store owners, grocery stores, restaurants, and commercial facilities (**Customers**) with vetted local trade contractors (**Contractors**).
 
-The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store management, **SaskCrew Escrow** sign-off protection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
+The platform eliminates phone tag and emergency dispatch chaos by providing transparent side-by-side quoting, verified contractor trust badges, multi-location store management, **TradeBridge Escrow** sign-off protection, recurring preventative maintenance (PM) agreements, and **Net-30 commercial invoicing** with Saskatchewan tax (`5% GST + 6% SK PST`).
 
 ---
 
@@ -10,7 +10,7 @@ The platform eliminates phone tag and emergency dispatch chaos by providing tran
 
 ```text
 +---------------------------------------------------------------------------------------------------------+
-|                                         SASKCREW WORKFLOW                                               |
+|                                        TRADEBRIDGE WORKFLOW                                               |
 +---------------------------------------------------------------------------------------------------------+
 |  CUSTOMER (Store Owner)                                            CONTRACTOR (Commercial Trades)       |
 |                                                                                                         |
@@ -60,7 +60,7 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 * **Zero lead fees:** Bid without paying per-lead charges.
 
 #### Step 5: Dispatch, Complete & Release Escrow
-* Once accepted, the job transitions to `SCHEDULED` with **SaskCrew Escrow** protection active.
+* Once accepted, the job transitions to `SCHEDULED` with **TradeBridge Escrow** protection active.
 * Coordinate gate/dock access in the job message thread, advance status (`SCHEDULED` → `IN_PROGRESS` → `COMPLETED`), and upload completion photos.
 
 #### Step 6: Net-30 Invoicing & Recurring PM Agreements (ARR)
@@ -85,7 +85,7 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 
 #### Step 4: Award with 1-Click & Inspect Before Release
 * Accepting a quote atomically sets the job to `SCHEDULED` and marks competing quotes `DECLINED`.
-* Review completion photos and perform **Digital Sign-Off** to release **SaskCrew Escrow** funds.
+* Review completion photos and perform **Digital Sign-Off** to release **TradeBridge Escrow** funds.
 
 #### Step 5: Commercial Invoices, Reviews & Directory
 * Review and print audit-ready **Net-30 GST + SK PST Invoices** on `/customer/invoices/[id]`.
@@ -117,7 +117,7 @@ When registering as a Contractor on `/register?role=admin`, you have two options
 - **Database:** SQLite via Prisma ORM (`prisma/schema.prisma`, `prisma/dev.db`)
 - **Authentication:** Signed HTTP-only cookies (`jose` HS256) & `bcryptjs` password hashing
 - **File Storage:** Local secure uploads (`public/uploads/`) supporting PDF, JPEG, PNG, WebP, and GIF under 10MB
-- **Assistant Bot:** 100% local, zero-API deterministic intent engine (`SaskCrew AI` in `src/lib/assistant/`)
+- **Assistant Bot:** 100% local, zero-API deterministic intent engine (`TradeBridge AI` in `src/lib/assistant/`)
 
 ---
 

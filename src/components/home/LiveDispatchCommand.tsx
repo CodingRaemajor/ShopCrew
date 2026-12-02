@@ -251,7 +251,7 @@ export default function LiveDispatchCommand() {
           <div className="w-3 h-3 rounded-full bg-amber-500/80" />
           <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
           <span className="ml-2 font-mono text-xs text-slate-300 font-semibold">
-            SaskCrew Command • {scenario.woNumber} Interactive Dispatch
+            TradeBridge Command • {scenario.woNumber} Interactive Dispatch
           </span>
         </div>
 
@@ -521,7 +521,7 @@ export default function LiveDispatchCommand() {
                     <div className="text-xs text-slate-300">
                       {stage === "EN_ROUTE"
                         ? "Technician is navigating Regina corridor. You can skip ahead to simulate inspection sign-off:"
-                        : "Repair complete! Inspect before/after photos and release SaskCrew Escrow:"}
+                        : "Repair complete! Inspect before/after photos and release TradeBridge Escrow:"}
                     </div>
                     <button
                       type="button"
@@ -583,7 +583,7 @@ export default function LiveDispatchCommand() {
         </div>
         <div className="text-emerald-400 font-sans font-medium flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4" />
-          <span>SaskCrew Verified Commercial Protocol</span>
+          <span>TradeBridge Verified Commercial Protocol</span>
         </div>
       </div>
     </div>

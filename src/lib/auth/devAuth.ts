@@ -5,7 +5,7 @@ const SECRET_KEY = new TextEncoder().encode(
   process.env.JWT_SECRET || "tradebridge-commercial-secure-jwt-key-32bytes-secret"
 );
 
-export const DEV_COOKIE_NAME = "saskcrew_dev_auth";
+export const DEV_COOKIE_NAME = "tradebridge_dev_auth";
 
 export function getDevPasscode(): string {
   return process.env.DEV_HUB_PASSCODE || "4239";

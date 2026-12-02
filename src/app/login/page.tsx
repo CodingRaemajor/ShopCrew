@@ -290,12 +290,12 @@ export default function LoginPage() {
           <Link href="/" className="inline-flex items-center gap-3 group">
             <img
               src="/icon.svg"
-              alt="SaskCrew Logo"
+              alt="TradeBridge Logo"
               className="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition-transform"
             />
             <div className="flex flex-col">
               <span className="font-extrabold text-2xl text-slate-900 tracking-tight leading-tight">
-                SaskCrew
+                TradeBridge
               </span>
               <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-700">
                 Commercial Marketplace
@@ -331,7 +331,7 @@ export default function LoginPage() {
           {/* Testimonial Box */}
           <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
             <p className="text-xs text-slate-600 italic leading-relaxed">
-              &ldquo;SaskCrew eliminated our emergency dispatch headaches. We manage 14 supermarket
+              &ldquo;TradeBridge eliminated our emergency dispatch headaches. We manage 14 supermarket
               locations and cut refrigeration downtime by over 60%.&rdquo;
             </p>
             <div className="mt-2 text-[11px] font-bold text-slate-800">

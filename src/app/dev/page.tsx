@@ -191,7 +191,7 @@ export default function DevSoftwarePage() {
             <div className="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>SaskCrew Secure Gateway</span>
+                <span>TradeBridge Secure Gateway</span>
               </span>
               <Link href="/" className="hover:text-slate-300 transition-colors flex items-center gap-1">
                 <span>Public Site</span>
@@ -478,13 +478,13 @@ export default function DevSoftwarePage() {
           <div className="flex items-center gap-3">
             <img
               src="/icon.svg"
-              alt="SaskCrew Logo"
+              alt="TradeBridge Logo"
               className="w-8 h-8 rounded-lg shadow-xs"
             />
-            <span className="font-bold text-white text-sm">SaskCrew Commercial (Dev Demo Active)</span>
+            <span className="font-bold text-white text-sm">TradeBridge Commercial (Dev Demo Active)</span>
           </div>
           <div className="text-xs text-slate-500">
-            © 2026 SaskCrew Commercial Technologies. All rights reserved.
+            © 2026 TradeBridge Commercial Technologies. All rights reserved.
           </div>
         </div>
       </footer>

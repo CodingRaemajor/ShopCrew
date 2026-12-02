@@ -88,7 +88,7 @@ const CASE_STUDIES: CaseStudy[] = [
       temperatureOrPressure: "Line Blockage: 0% (Fully Cleared)",
     },
     keyQuote:
-      "Other plumbers gave us vague verbal estimates of $2,000+. SaskCrew gave us an itemized $650 CAD quote with a live jetter truck on-site in under an hour.",
+      "Other plumbers gave us vague verbal estimates of $2,000+. TradeBridge gave us an itemized $650 CAD quote with a live jetter truck on-site in under an hour.",
   },
   {
     id: "electrical",
@@ -135,7 +135,7 @@ export default function BeforeAfterShowcase() {
             Before & After: Commercial Facility Transformations
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Real emergency and routine commercial repairs managed through SaskCrew with digital sign-offs.
+            Real emergency and routine commercial repairs managed through TradeBridge with digital sign-offs.
           </p>
         </div>
 

@@ -13,7 +13,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["walkthrough", "tutorial", "guide", "how to post", "post job guide", "step by step", "first job"],
     synonyms: ["help me post", "instructions for job", "create a request", "start order"],
     answer:
-      "### Step 1 of 4: Picking the Right Trade Category\n\nSaskCrew routes your work order directly to verified commercial trade specialists:\n\n* **Plumbing:** Grease interceptors, RPZ backflow certification, main line jetting, commercial restroom outages.\n* **HVAC & Refrigeration:** Walk-in freezers/coolers, rooftop package units (RTUs), chillers, make-up air & ventilation.\n* **Electrical:** Distribution panels, 3-phase circuits, register POS power, exterior lighting & code compliance.\n* **Locks & Security:** Emergency panic crash bars, magnetic card access, storefront mortise cylinders.\n* **Commercial Cleaning & Maintenance:** NFPA 96 grease hood degreasing, dock bay doors, drywall & fixtures.\n\nNext, let's explore setting the appropriate urgency level.",
+      "### Step 1 of 4: Picking the Right Trade Category\n\nTradeBridge routes your work order directly to verified commercial trade specialists:\n\n* **Plumbing:** Grease interceptors, RPZ backflow certification, main line jetting, commercial restroom outages.\n* **HVAC & Refrigeration:** Walk-in freezers/coolers, rooftop package units (RTUs), chillers, make-up air & ventilation.\n* **Electrical:** Distribution panels, 3-phase circuits, register POS power, exterior lighting & code compliance.\n* **Locks & Security:** Emergency panic crash bars, magnetic card access, storefront mortise cylinders.\n* **Commercial Cleaning & Maintenance:** NFPA 96 grease hood degreasing, dock bay doors, drywall & fixtures.\n\nNext, let's explore setting the appropriate urgency level.",
     followUpIds: ["walkthrough_step2_urgency", "cust_how_to_post"],
     actionLink: {
       label: "Open Work Order Creator",
@@ -143,7 +143,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["arr", "recurring revenue", "annual agreement", "pm contract", "service agreement", "recurring billing", "propose agreement"],
     synonyms: ["predictable cash flow", "maintenance contracts", "client retention", "pm engine"],
     answer:
-      "### Turn One-Off Repairs into High-Margin Recurring Revenue (ARR)\n\nOn SaskCrew, top contractors convert one-off service calls into recurring maintenance contracts on `/admin/agreements`:\n\n* **Custom Billing Cadence:** Propose Monthly, Quarterly, Semi-Annual, or Annual billing (e.g., $375/quarter for grease trap pumping or $450/quarter for commercial HVAC RTU filter & belt servicing).\n* **Sticky Commercial Clients:** Stores with signed agreements remain exclusive to your dispatch fleet for all emergency repairs.\n* **Automatic Dispatch Generation:** When a PM cadence triggers, a scheduled work order is automatically added to your technician dispatch queue.\n* **Guaranteed SLA Commitment:** Contractually lock in < 2-hour emergency dispatch and 15% repair discounts to close deals.",
+      "### Turn One-Off Repairs into High-Margin Recurring Revenue (ARR)\n\nOn TradeBridge, top contractors convert one-off service calls into recurring maintenance contracts on `/admin/agreements`:\n\n* **Custom Billing Cadence:** Propose Monthly, Quarterly, Semi-Annual, or Annual billing (e.g., $375/quarter for grease trap pumping or $450/quarter for commercial HVAC RTU filter & belt servicing).\n* **Sticky Commercial Clients:** Stores with signed agreements remain exclusive to your dispatch fleet for all emergency repairs.\n* **Automatic Dispatch Generation:** When a PM cadence triggers, a scheduled work order is automatically added to your technician dispatch queue.\n* **Guaranteed SLA Commitment:** Contractually lock in < 2-hour emergency dispatch and 15% repair discounts to close deals.",
     followUpIds: ["admin_agreements_propose", "admin_demand_calc", "admin_dispatch_techs"],
     actionLink: {
       label: "Manage Agreements & ARR",
@@ -219,7 +219,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["quotes", "pricing", "labor cost", "parts estimate", "compare", "bid", "bidding"],
     synonyms: ["costs", "estimates", "rate", "quote breakdown"],
     answer:
-      "### Transparent Side-by-Side Quoting\n\nOn SaskCrew, contractors submit structured **Itemized Quotes** instead of vague lump-sum numbers:\n\n* **Labor Cost:** Clear breakdown of estimated technician hours and commercial hourly rates.\n* **Parts & Materials:** Itemized hardware, refrigerant, filters, or pipe fittings.\n* **Earliest Arrival ETA:** Exact arrival window (e.g. *Within 45 Minutes* or *Tomorrow 7:30 AM*).\n* **Warranty Guarantee:** Coverage details (e.g. *90-Day Parts & Labor Guarantee*).\n\nReview competing bids side-by-side on `/customer/jobs/[id]`. Accepting one locks dispatch immediately and declines competing bids.",
+      "### Transparent Side-by-Side Quoting\n\nOn TradeBridge, contractors submit structured **Itemized Quotes** instead of vague lump-sum numbers:\n\n* **Labor Cost:** Clear breakdown of estimated technician hours and commercial hourly rates.\n* **Parts & Materials:** Itemized hardware, refrigerant, filters, or pipe fittings.\n* **Earliest Arrival ETA:** Exact arrival window (e.g. *Within 45 Minutes* or *Tomorrow 7:30 AM*).\n* **Warranty Guarantee:** Coverage details (e.g. *90-Day Parts & Labor Guarantee*).\n\nReview competing bids side-by-side on `/customer/jobs/[id]`. Accepting one locks dispatch immediately and declines competing bids.",
     followUpIds: ["cust_accept_quote", "cust_invoices_tax"],
     actionLink: {
       label: "Review Quotes & Bids",
@@ -255,7 +255,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["vetted", "insurance", "license", "liability", "commercial insurance", "safety", "trust badge"],
     synonyms: ["trust", "background check", "certification", "verified contractor", "coi"],
     answer:
-      "### Rigorous Verification & Trust Standards\n\nEvery contractor profile on SaskCrew displays verified credentials:\n\n* **Saskatchewan Trade Licenses:** Red Seal Journeyperson Plumber, TSASK Licensed Electrician, and SK Halocarbon Refrigeration certifications.\n* **Commercial General Liability Insurance:** Minimum $1,000,000 to $2,000,000 active policies with Certificate of Insurance (COI) & WCB Saskatchewan verification.\n* **Technician Fleet Details:** Fleet vehicle counts, on-call dispatch capacity, and verified store reviews.\n\nBrowse provider credentials anytime in the **Commercial Directory** (`/customer/providers`).",
+      "### Rigorous Verification & Trust Standards\n\nEvery contractor profile on TradeBridge displays verified credentials:\n\n* **Saskatchewan Trade Licenses:** Red Seal Journeyperson Plumber, TSASK Licensed Electrician, and SK Halocarbon Refrigeration certifications.\n* **Commercial General Liability Insurance:** Minimum $1,000,000 to $2,000,000 active policies with Certificate of Insurance (COI) & WCB Saskatchewan verification.\n* **Technician Fleet Details:** Fleet vehicle counts, on-call dispatch capacity, and verified store reviews.\n\nBrowse provider credentials anytime in the **Commercial Directory** (`/customer/providers`).",
     followUpIds: ["cust_locations", "cust_how_to_post"],
     actionLink: {
       label: "Browse Verified Directory",
@@ -309,7 +309,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["dispute", "issue with job", "unsatisfied", "warranty claim", "problem", "re-service"],
     synonyms: ["complaint", "poor work", "fix", "call back"],
     answer:
-      "### Work Quality Guarantee & Resolution\n\nAll jobs booked through SaskCrew include contractor warranty commitments specified in their accepted quote:\n\n1. **Direct Work Order Messaging:** Post a message in the job thread to request a prompt technician return visit under warranty.\n2. **Verified Star Review:** Submit a review reflecting the service experience.\n3. **Platform Mediation:** Contact SaskCrew Commercial Support if you require assistance resolving any scope discrepancy.",
+      "### Work Quality Guarantee & Resolution\n\nAll jobs booked through TradeBridge include contractor warranty commitments specified in their accepted quote:\n\n1. **Direct Work Order Messaging:** Post a message in the job thread to request a prompt technician return visit under warranty.\n2. **Verified Star Review:** Submit a review reflecting the service experience.\n3. **Platform Mediation:** Contact TradeBridge Commercial Support if you require assistance resolving any scope discrepancy.",
     followUpIds: ["gen_human_support", "cust_invoices_tax"],
   },
 
@@ -397,7 +397,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["invoicing", "get paid", "payment", "commercial invoice", "tax rate", "payout", "net 30"],
     synonyms: ["billing customers", "collect payment", "invoice generation"],
     answer:
-      "### Automated Commercial Invoicing\n\nSaskCrew makes commercial billing seamless:\n\n* **Instant Generation:** When marking a work order `COMPLETED` on `/admin/jobs`, click **Generate Invoice**.\n* **Auto-Populated Line Items:** Labor and parts amounts from your accepted quote are pre-filled; adjust hours or additional parts with ease.\n* **Automatic Tax Calculation:** Local sales tax is computed automatically based on store jurisdiction.\n* **Net-30 Standard:** The store owner receives the itemized invoice in their portal with standard commercial Net-30 payment terms.",
+      "### Automated Commercial Invoicing\n\nTradeBridge makes commercial billing seamless:\n\n* **Instant Generation:** When marking a work order `COMPLETED` on `/admin/jobs`, click **Generate Invoice**.\n* **Auto-Populated Line Items:** Labor and parts amounts from your accepted quote are pre-filled; adjust hours or additional parts with ease.\n* **Automatic Tax Calculation:** Local sales tax is computed automatically based on store jurisdiction.\n* **Net-30 Standard:** The store owner receives the itemized invoice in their portal with standard commercial Net-30 payment terms.",
     followUpIds: ["admin_fees_commissions", "admin_service_agreements"],
     actionLink: {
       label: "View Completed Jobs",
@@ -461,7 +461,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["demo account", "test account", "switch roles", "switch user", "demo buttons", "credentials"],
     synonyms: ["testing", "try admin", "try customer", "login as store", "login as contractor"],
     answer:
-      "### Instant One-Click Demo Role Switching\n\nExperience both sides of SaskCrew in seconds:\n\n1. Click **Log Out** in the navigation header.\n2. On the `/login` screen, use the ready-to-test **One-Click Demo Accounts**:\n   * **Store Owner (Metro Retail Group):** `customer@metroretail.com` | `password123` — Manage store branches, post work orders, compare bids, and review Net-30 invoices.\n   * **Commercial Contractor (Apex Commercial Trades):** `admin@apexservice.com` | `password123` — View market demand intelligence, submit itemized quotes, and dispatch technicians.",
+      "### Instant One-Click Demo Role Switching\n\nExperience both sides of TradeBridge in seconds:\n\n1. Click **Log Out** in the navigation header.\n2. On the `/login` screen, use the ready-to-test **One-Click Demo Accounts**:\n   * **Store Owner (Metro Retail Group):** `customer@metroretail.com` | `password123` — Manage store branches, post work orders, compare bids, and review Net-30 invoices.\n   * **Commercial Contractor (Apex Commercial Trades):** `admin@apexservice.com` | `password123` — View market demand intelligence, submit itemized quotes, and dispatch technicians.",
     followUpIds: ["gen_security_privacy", "gen_first_time_setup"],
     actionLink: {
       label: "Go to Login Screen",
@@ -479,7 +479,7 @@ export const BOT_INTENTS: BotIntent[] = [
     keywords: ["security", "privacy", "data safety", "ssl", "passwords", "cookies", "zero api", "local ai"],
     synonyms: ["compliance", "confidentiality", "data egress", "gdpr"],
     answer:
-      "### Enterprise Security & Complete Privacy\n\nSaskCrew Commercial is built with enterprise privacy standards:\n\n* **100% Local Zero-API Assistant:** SaskCrew Bot runs completely in your browser with zero external LLM API egress. Your queries and business data never leave your device.\n* **Signed HTTP-Only Session Cookies:** Protected with modern HS256 tokens signed via `jose`.\n* **Bcrypt Password Encryption:** Enterprise salted and hashed credentials.\n* **Strict Middleware Isolation:** Role-based access control guarding `/customer/*` and `/admin/*` routes.",
+      "### Enterprise Security & Complete Privacy\n\nTradeBridge Commercial is built with enterprise privacy standards:\n\n* **100% Local Zero-API Assistant:** TradeBridge Bot runs completely in your browser with zero external LLM API egress. Your queries and business data never leave your device.\n* **Signed HTTP-Only Session Cookies:** Protected with modern HS256 tokens signed via `jose`.\n* **Bcrypt Password Encryption:** Enterprise salted and hashed credentials.\n* **Strict Middleware Isolation:** Role-based access control guarding `/customer/*` and `/admin/*` routes.",
     followUpIds: ["gen_human_support", "gen_switch_accounts"],
   },
   {
@@ -487,11 +487,11 @@ export const BOT_INTENTS: BotIntent[] = [
     roles: ["GUEST", "CUSTOMER", "ADMIN"],
     category: "ONBOARDING",
     categoryLabel: "Customer Support",
-    title: "How can I contact SaskCrew Commercial Support?",
+    title: "How can I contact TradeBridge Commercial Support?",
     keywords: ["support", "contact", "human support", "help desk", "phone number", "email", "dispatch hotline"],
     synonyms: ["customer service", "agent", "talk to human", "phone", "help"],
     answer:
-      "### 24/7 Commercial Operations & Support\n\n* 📞 **Commercial Priority Hotline:** `1-800-555-CREW` (24/7 for active store emergencies)\n* ✉️ **Operations Email:** `support@saskcrew-commercial.local`\n* 🕒 **Dispatch Hours:** Live operations team monitoring commercial orders 24 hours a day, 365 days a year.",
+      "### 24/7 Commercial Operations & Support\n\n* 📞 **Commercial Priority Hotline:** `1-800-555-0199` (24/7 for active store emergencies)\n* ✉️ **Operations Email:** `support@tradebridge-commercial.local`\n* 🕒 **Dispatch Hours:** Live operations team monitoring commercial orders 24 hours a day, 365 days a year.",
     followUpIds: ["gen_first_time_setup"],
   },
 ];
