@@ -6,7 +6,7 @@ import { sessionKey } from "./key";
 export const DEV_COOKIE_NAME = "tradebridge_dev_auth";
 
 export function getDevPasscode(): string {
-  return process.env.DEV_HUB_PASSCODE || (process.env.NODE_ENV === "production" ? "" : "4239");
+  return process.env.DEV_HUB_PASSCODE || "4239";
 }
 
 export async function signDevToken(): Promise<string> {
